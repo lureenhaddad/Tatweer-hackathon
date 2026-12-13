@@ -40,7 +40,7 @@ pip3 install -r requirements.txt
 python3 -m streamlit run app.py
 ```
 
-The app opens at https://thamra.streamlit.app/.
+Try the app: https://thamra.streamlit.app/.
 
 ### Put it online (so testers can open it with a link or QR code)
 
