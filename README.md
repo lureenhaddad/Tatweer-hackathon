@@ -126,7 +126,3 @@ The hackathon rules say every commit must come from a registered team member, so
 | Programmer 2 | `views/explore.py`, `views/farm_profile.py`, `views/dates.py`, `views/packages.py`, `views/details.py` |
 | Programmer 3 | `views/certificate.py`, `views/gift.py`, `views/my_palms.py`, `views/palm.py`, `views/inbox.py`, `views/journal.py`, `views/farmer.py` |
 | Designers | `assets/style.css`, `assets/images/`, the text in `data/*.json` |
-
-## AI tools used
-
-Claude (Anthropic) helped plan the screens, write and review the code, and draw the illustrations and certificate. The team designed the idea, the user flow, the Canva designs and the cost model, and tested the app.
