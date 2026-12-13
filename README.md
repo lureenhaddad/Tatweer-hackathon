@@ -75,9 +75,6 @@ The app works like one you download: it opens with a short intro, then you **cre
 | Bin Saeed Oasis Farm | binsaeed | thamra123 |
 
 Two ready-made visitor accounts are also there for the demo video: **hala** and **sara** (password thamra123). Sara already has a palm that Hala gifted her.
-
-**Team account:** username **team**, password **ctrlgreen2026**. It opens a Team dashboard with the QR code and link for testers, a printable poster, testing numbers, tester feedback (download as CSV), and the reset button. Testers can't reset anything.
-
 Testers stay logged in when they refresh the page (their login is kept in the link).
 
 **How updates reach a visitor:** each palm gets a story of updates through the season, written for that person and matching their package: the name tag with their name, winter care, pollination, the baby palm (Legacy only), dates forming, ripening, harvest, the box packed, and delivery or pickup. In this prototype the visitor taps **Check for new updates** on their palm to receive the next one. Each update also arrives in the **Inbox** (the tab shows a red number). When a farmer posts from the farmer app, or marks a box as Packed or Shipped, it reaches the adopters the same way.
