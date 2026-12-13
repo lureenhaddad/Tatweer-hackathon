@@ -4,7 +4,7 @@
 
 Visitors to Al Dhafra can adopt a date palm on a small Liwa family farm, or gift one to someone they love. The app gives them a big sister palm. They get photo updates from the farmer all season, an adoption certificate, and a box of the palm's dates at harvest. The Legacy package also plants a baby palm in their name. Farmers have their own app where they see who adopted which palm, post updates and mark boxes packed or shipped.
 
-Team **Ctrl + Green**: Gomana Mohamed Saleh (leader), Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad.
+Team **Thamra**: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad.
 
 > This is a working prototype for testing and the demo. Payment is pretend, and data is saved in small JSON files on the laptop that runs it.
 
