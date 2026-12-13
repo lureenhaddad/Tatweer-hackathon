@@ -25,9 +25,35 @@ A seasonal calendar shows what is in season in Al Dhafra each month so visitors 
 ## Why It Matters
 
 Thamra is a partnership with the community: farmers earn income before the harvest and gain loyal customers, visitors connect with the people behind their dates, and Al Dhafra's heritage is shared well beyond the festival grounds.
+
+--- 
 Team **Thamra**: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad.
 
 > This is a working prototype for testing and the demo. Payment is pretend, and data is saved in small JSON files on the laptop that runs it.
+
+---
+
+## Packages
+
+Adopters choose a package for themselves or as a gift. The options shown depend on who the palm is for.
+
+| Package | For me | As a gift | Dates | Delivery | Price (AED) |
+|---|:---:|:---:|:---:|---|---:|
+| **3 kg Starter, Self Pickup** | ✅ | | 3 kg | Collect at the farm | 300 |
+| **3 kg Starter, Courier Delivery** | ✅ | | 3 kg | Courier to your door | 300 |
+| **3 kg Gift Box** | | ✅ | 3 kg | Sent to your loved one in a gift box with a note card | 300 |
+| **6 kg Family / Gift Box** ⭐ *Best value* | ✅ | ✅ | 6 kg | Delivered in a gift box | 550 |
+| **6 kg Legacy** 🌱 | ✅ | ✅ | 6 kg | Delivered, plus a baby palm planted in your name | 800 |
+
+**Certificate:** every adoption comes with a certificate. A digital one is free and arrives right away, and a printed one costs +AED 20 and comes with the dates.
+
+Every box carries the family's name, and adopters receive photo and video updates from the farm throughout the season.
+
+## Costs
+
+Each adoption is priced by package, from AED 300 (3 kg starter) to AED 800 (6 kg Legacy with a baby palm planted). From each price we subtract the dates (valued at AED 25/kg), packaging (AED 16 standard, AED 28 gift), care, harvest and youth media (AED 28), courier delivery (AED 25, free for farm pickup) and a ~3% payment fee. What remains is the farmer's profit, from AED 135 to AED 302.50 per adoption. At the cap of 15 adoptions per farm, which keeps updates personal, a farm collects about AED 6,750 in gross revenue against AED 3,610.50 in direct package and delivery costs and a fixed AED 450 for festival setup and farm prep. That leaves a **net profit of about AED 2,689.50 per farm (roughly 40% of revenue)**. Half of the revenue (AED 3,375) is paid upfront after the festival, so families have cash before summer, and the rest is paid at harvest.
+
+**Costs:** our estimated farmer budget is in [docs/Thamra_costs.xlsx](docs/Thamra_costs.xlsx).
 
 ---
 
@@ -124,24 +150,3 @@ data/packages.json     Packages and prices (they match our costs sheet)
 data/liwa.json         The "Discover Liwa" stories on the Home screen
 static/fonts/          Poppins and Lora fonts (free to use)
 ```
-## Packages
-
-Adopters choose a package for themselves or as a gift. The options shown depend on who the palm is for.
-
-| Package | For me | As a gift | Dates | Delivery | Price (AED) |
-|---|:---:|:---:|:---:|---|---:|
-| **3 kg Starter, Self Pickup** | ✅ | | 3 kg | Collect at the farm | 300 |
-| **3 kg Starter, Courier Delivery** | ✅ | | 3 kg | Courier to your door | 300 |
-| **3 kg Gift Box** | | ✅ | 3 kg | Sent to your loved one in a gift box with a note card | 300 |
-| **6 kg Family / Gift Box** ⭐ *Best value* | ✅ | ✅ | 6 kg | Delivered in a gift box | 550 |
-| **6 kg Legacy** 🌱 | ✅ | ✅ | 6 kg | Delivered, plus a baby palm planted in your name | 800 |
-
-**Certificate:** every adoption comes with a certificate. A digital one is free and arrives right away, and a printed one costs +AED 20 and comes with the dates.
-
-Every box carries the family's name, and adopters receive photo and video updates from the farm throughout the season.
-
-## Costs
-
-Each adoption is priced by package, from AED 300 (3 kg starter) to AED 800 (6 kg Legacy with a baby palm planted). From each price we subtract the dates (valued at AED 25/kg), packaging (AED 16 standard, AED 28 gift), care, harvest and youth media (AED 28), courier delivery (AED 25, free for farm pickup) and a ~3% payment fee. What remains is the farmer's profit, from AED 135 to AED 302.50 per adoption. At the cap of 15 adoptions per farm, which keeps updates personal, a farm collects about AED 6,750 in gross revenue against AED 3,610.50 in direct package and delivery costs and a fixed AED 450 for festival setup and farm prep. That leaves a **net profit of about AED 2,689.50 per farm (roughly 40% of revenue)**. Half of the revenue (AED 3,375) is paid upfront after the festival, so families have cash before summer, and the rest is paid at harvest.
-
-**Costs:** our estimated farmer budget is in [docs/Thamra_costs.xlsx](docs/Thamra_costs.xlsx).
