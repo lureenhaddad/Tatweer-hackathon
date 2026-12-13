@@ -1,0 +1,94 @@
+{
+  "date_types": {
+    "Khalas": {
+      "ar": "خلاص",
+      "taste": "Soft and golden, with a rich caramel taste",
+      "harvest": "August",
+      "color": "#C8923B"
+    },
+    "Barhi": {
+      "ar": "برحي",
+      "taste": "Crunchy and sweet when fresh and yellow, like honey when soft",
+      "harvest": "July",
+      "color": "#E2B13C"
+    },
+    "Khenaizi": {
+      "ar": "خنيزي",
+      "taste": "Dark red and soft, with a deep, rich sweetness",
+      "harvest": "July",
+      "color": "#7A3B22"
+    },
+    "Lulu": {
+      "ar": "لولو",
+      "taste": "Small and round, gently sweet, perfect with gahwa",
+      "harvest": "August",
+      "color": "#A86A2E"
+    }
+  },
+  "farms": [
+    {
+      "id": "mansouri",
+      "name": "Al Mansouri Family Farm",
+      "name_ar": "مزرعة عائلة المنصوري",
+      "location": "Liwa Oasis, Al Dhafra",
+      "family": "The Al Mansouri family",
+      "since": "Three generations",
+      "story": "Our grandfather planted the first palms here by hand, carrying water from the well. Today three generations of our family still care for every tree, and we pollinate each one ourselves every spring.",
+      "dates": ["Khalas", "Barhi"],
+      "palms": {"Khalas": 40, "Barhi": 25},
+      "season": {"pollination": "Feb – Mar", "harvest": "Jul – Aug"},
+      "visit": "Visitors are welcome for gahwa and fresh dates. Pick up your box at the farm and meet your palm.",
+      "cap": 15,
+      "image": "farm_mansouri.jpg",
+      "art": "sunset",
+      "farmer_contact": "mansouri@thamra.ae",
+      "big_sisters": [
+        {"id": "umm-al-khair", "name": "Umm Al Khair", "name_ar": "أم الخير", "type": "Khalas", "age": 25, "capacity": 8},
+        {"id": "noor", "name": "Noor", "name_ar": "نور", "type": "Barhi", "age": 30, "capacity": 7}
+      ]
+    },
+    {
+      "id": "hameli",
+      "name": "Al Hameli Date Farm",
+      "name_ar": "مزرعة الهاملي للتمور",
+      "location": "Mezaira'a, Liwa",
+      "family": "The Al Hameli family",
+      "since": "Since 1978",
+      "story": "We farm at the edge of the great dunes, where the nights are cool and the dates ripen slowly. Our Khenaizi palms are the pride of the family, and our children help at every harvest.",
+      "dates": ["Khenaizi", "Khalas", "Lulu"],
+      "palms": {"Khenaizi": 30, "Khalas": 20, "Lulu": 15},
+      "season": {"pollination": "Feb – Mar", "harvest": "Jul – Aug"},
+      "visit": "Come during the Liwa Date Festival season and walk through the palm rows with us.",
+      "cap": 15,
+      "image": "farm_hameli.jpg",
+      "art": "dunes",
+      "farmer_contact": "hameli@thamra.ae",
+      "big_sisters": [
+        {"id": "al-ghaf", "name": "Al Ghaf", "name_ar": "الغاف", "type": "Khenaizi", "age": 28, "capacity": 6},
+        {"id": "salama", "name": "Salama", "name_ar": "سلامة", "type": "Khalas", "age": 22, "capacity": 5},
+        {"id": "durra", "name": "Durra", "name_ar": "درة", "type": "Lulu", "age": 18, "capacity": 4}
+      ]
+    },
+    {
+      "id": "binsaeed",
+      "name": "Bin Saeed Oasis Farm",
+      "name_ar": "مزرعة واحة بن سعيد",
+      "location": "Hameem, Al Dhafra",
+      "family": "The Bin Saeed family",
+      "since": "Two generations",
+      "story": "A small family farm with a big heart. Our mother still weaves palm fronds into baskets, and every box of dates we send is packed by hand by the family.",
+      "dates": ["Lulu", "Barhi"],
+      "palms": {"Lulu": 20, "Barhi": 18},
+      "season": {"pollination": "Feb – Mar", "harvest": "Jul – Aug"},
+      "visit": "Visits by appointment. Ask us about a palm-weaving session with Umm Saeed.",
+      "cap": 15,
+      "image": "farm_binsaeed.jpg",
+      "art": "oasis",
+      "farmer_contact": "binsaeed@thamra.ae",
+      "big_sisters": [
+        {"id": "hessa", "name": "Hessa", "name_ar": "حصة", "type": "Lulu", "age": 20, "capacity": 8},
+        {"id": "reem", "name": "Reem", "name_ar": "ريم", "type": "Barhi", "age": 16, "capacity": 7}
+      ]
+    }
+  ]
+}

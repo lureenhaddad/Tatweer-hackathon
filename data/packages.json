@@ -1,0 +1,55 @@
+{
+  "packages": [
+    {
+      "id": "starter-pickup",
+      "name": "3 kg Starter — Self Pickup",
+      "price": 300,
+      "kg": 3,
+      "delivery": "pickup",
+      "gift_box": false,
+      "legacy": false,
+      "includes": ["Name tag on your palm", "Season photo updates", "3 kg of your palm's dates", "Pick up at the farm in Liwa"]
+    },
+    {
+      "id": "starter-courier",
+      "name": "3 kg Starter — Delivered",
+      "price": 300,
+      "kg": 3,
+      "delivery": "courier",
+      "gift_box": false,
+      "legacy": false,
+      "includes": ["Name tag on your palm", "Season photo updates", "3 kg of your palm's dates", "Delivered to your door"]
+    },
+    {
+      "id": "gift-box",
+      "name": "3 kg Gift Box",
+      "price": 300,
+      "kg": 3,
+      "delivery": "courier",
+      "gift_box": true,
+      "legacy": false,
+      "includes": ["Name tag on their palm", "Season photo updates", "3 kg of dates in a gift box", "Personal card, delivered"]
+    },
+    {
+      "id": "family-box",
+      "name": "6 kg Family Box",
+      "price": 550,
+      "kg": 6,
+      "delivery": "courier",
+      "gift_box": true,
+      "legacy": false,
+      "includes": ["Name tag on the palm", "Season photo updates", "6 kg of dates in a gift box", "Delivered to the door"]
+    },
+    {
+      "id": "legacy",
+      "name": "6 kg Legacy — Baby Palm Planted",
+      "price": 800,
+      "kg": 6,
+      "delivery": "courier",
+      "gift_box": true,
+      "legacy": true,
+      "includes": ["A baby palm planted in their name", "Its big sister's dates every season", "6 kg gift box, delivered", "Updates as the baby palm grows"]
+    }
+  ],
+  "certificate": {"digital": 0, "printed": 20}
+}
