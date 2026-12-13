@@ -127,23 +127,24 @@ data/packages.json     Packages and prices (they match our costs sheet)
 data/liwa.json         The "Discover Liwa" stories on the Home screen
 static/fonts/          Poppins and Lora fonts (free to use)
 ```
+## Packages
 
-## For the designers
+Adopters choose a package for themselves or as a gift. The options shown depend on who the palm is for.
 
-- **Colours:** change them at the top of `assets/style.css` (the `:root` part). Every screen updates.
-- **Real photos:** save them in `assets/images/` with these names and the app uses them instead of the drawings:
-  - farms: `farm_mansouri.jpg`, `farm_hameli.jpg`, `farm_binsaeed.jpg`
-  - Discover Liwa: `liwa_oasis.jpg`, `liwa_festival.jpg`, `liwa_moreeb.jpg`, `liwa_palm.jpg`
-  - your own palm artwork: `palm.png`
-- **Words:** farm stories are in `data/farms.json`, the Liwa stories in `data/liwa.json`, prices in `data/packages.json`.
+| Package | For me | As a gift | Dates | Delivery | Price (AED) |
+|---|:---:|:---:|:---:|---|---:|
+| **3 kg Starter, Self Pickup** | ✅ | | 3 kg | Collect at the farm | 300 |
+| **3 kg Starter, Courier Delivery** | ✅ | | 3 kg | Courier to your door | 300 |
+| **3 kg Gift Box** | | ✅ | 3 kg | Sent to your loved one in a gift box with a note card | 300 |
+| **6 kg Family / Gift Box** ⭐ *Best value* | ✅ | ✅ | 6 kg | Delivered in a gift box | 550 |
+| **6 kg Legacy** 🌱 | ✅ | ✅ | 6 kg | Delivered, plus a baby palm planted in your name | 800 |
 
-## Who commits what
+**Certificate:** every adoption comes with a certificate. A digital one is free and arrives right away, and a printed one costs +AED 20 and comes with the dates.
 
-The hackathon rules say every commit must come from a registered team member, so each person commits their own part from their own GitHub account.
+Every box carries the family's name, and adopters receive photo and video updates from the farm throughout the season.
 
-| Person | Files |
-|---|---|
-| Programmer 1 | `app.py`, `core/`, `views/login.py`, `views/home.py`, `views/profile.py`, `views/team.py`, `requirements.txt`, `.streamlit/` |
-| Programmer 2 | `views/explore.py`, `views/farm_profile.py`, `views/dates.py`, `views/packages.py`, `views/details.py` |
-| Programmer 3 | `views/certificate.py`, `views/gift.py`, `views/my_palms.py`, `views/palm.py`, `views/inbox.py`, `views/journal.py`, `views/farmer.py` |
-| Designers | `assets/style.css`, `assets/images/`, the text in `data/*.json` |
+## Costs
+
+Each adoption is priced by package, from AED 300 (3 kg starter) to AED 800 (6 kg Legacy with a baby palm planted). From each price we subtract the dates (valued at AED 25/kg), packaging (AED 16 standard, AED 28 gift), care, harvest and youth media (AED 28), courier delivery (AED 25, free for farm pickup) and a ~3% payment fee. What remains is the farmer's profit, from AED 135 to AED 302.50 per adoption. At the cap of 15 adoptions per farm, which keeps updates personal, a farm collects about AED 6,750 in gross revenue against AED 3,610.50 in direct package and delivery costs and a fixed AED 450 for festival setup and farm prep. That leaves a **net profit of about AED 2,689.50 per farm (roughly 40% of revenue)**. Half of the revenue (AED 3,375) is paid upfront after the festival, so families have cash before summer, and the rest is paid at harvest.
+
+**Costs:** our estimated farmer budget is in [docs/Thamra_costs.xlsx](docs/Thamra_costs.xlsx).
