@@ -1,9 +1,30 @@
-# Thamra · ثمرة
+# Thamra 🌴
 
-**Adopt a date palm on a Liwa family farm.** Thamra is our project for the Tatweer Hackathon (Track 2: From visitors to opportunity).
+**Adopt a palm. Meet a family. Stay connected to Al Dhafra all year.**
 
-Visitors to Al Dhafra can adopt a date palm on a small Liwa family farm, or gift one to someone they love. The app gives them a big sister palm. They get photo updates from the farmer all season, an adoption certificate, and a box of the palm's dates at harvest. The Legacy package also plants a baby palm in their name. Farmers have their own app where they see who adopted which palm, post updates and mark boxes packed or shipped.
+## About
 
+Thamra (ثمرة, "fruit") is a mobile-friendly web app that turns a single visit to the Liwa Festival into a year-long connection with an Al Dhafra farming family.
+
+## The Problem
+
+The festival takes place in winter; however, the date harvest happens in summer, so visitors leave before there is anything to buy, and farmers miss out on income when their audience is largest.
+
+## Our Solution: Adopt a Palm
+
+Thamra fixes this with *Adopt a Palm*. Each participating farm stall displays a QR code that visitors scan to discover the family's story, their farm, and the date varieties they grow, and then adopt a mature palm for the season. Adoption isn't limited to the festival: **palms can be adopted all year round**, so anyone can join at any time, whether or not they visited Liwa.
+
+## How It Works
+
+Throughout the year, adopters receive photo and video updates from the farm: from pollination and first fruit to ripening and harvest. At harvest, the dates from their own palm are delivered in a box carrying the family's name, and adopters are invited back for a harvest visit or the Liwa Date Festival.
+
+## Explore and Gift
+
+A seasonal calendar shows what is in season in Al Dhafra each month so visitors can keep ordering all year, while those who didn't meet a farm can browse by date variety, taste, location, and story. Palms can also be adopted as gifts for loved ones.
+
+## Why It Matters
+
+Thamra is a partnership with the community: farmers earn income before the harvest and gain loyal customers, visitors connect with the people behind their dates, and Al Dhafra's heritage is shared well beyond the festival grounds.
 Team **Thamra**: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad.
 
 > This is a working prototype for testing and the demo. Payment is pretend, and data is saved in small JSON files on the laptop that runs it.
