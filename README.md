@@ -59,7 +59,7 @@ Each adoption is priced by package, from AED 300 (3 kg starter) to AED 800 (6 kg
 
 Thamra earns through a 10% commission on adoption sales, taken per farm, per season. Our estimated yearly running costs total **AED 7,900**: AED 1,200 for hosting and the database, AED 100 for the domain, AED 600 for emails and notifications, and AED 6,000 for part-time support and farm onboarding. A full farm (15 adoptions) generates AED 675 in commission, so Thamra covers its yearly costs with **12 full farms** (AED 7,900 ÷ AED 675 ≈ 11.7), which keeps the model sustainable at a small scale.
 
-**Costs:** our estimated farmer budget and Thamra's yearly running costs are in [docs/Thamra_costs.xlsx](docs/Thamra_costs.xlsx).
+**Costs:** our estimated farmer budget and Thamra's yearly running costs are in [Thamra_costs.xlsx](Thamra_costs.xlsx).
 
 ---
 
