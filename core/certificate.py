@@ -9,7 +9,24 @@ from PIL import Image, ImageDraw, ImageFont, features
 from core import art, qr
 
 FONTS = Path(__file__).resolve().parent.parent / "static" / "fonts"
-HAS_ARABIC = features.check("raqm")  # Arabic letters need the raqm text engine
+HAS_RAQM = features.check("raqm")  # the best engine for Arabic letters
+
+
+def shape_ar(text):
+    """Arabic letters must join and read right to left. Pillow does this with raqm;
+    without it, arabic_reshaper + python-bidi prepare the text instead."""
+    if HAS_RAQM:
+        return text
+    try:
+        import arabic_reshaper
+        from bidi.algorithm import get_display
+        return get_display(arabic_reshaper.reshape(text))
+    except Exception:
+        return text
+
+
+def ar_kw():
+    return {"direction": "rtl", "language": "ar"} if HAS_RAQM else {}
 
 INK = (59, 42, 32)
 GREEN = (61, 90, 58)
@@ -69,19 +86,33 @@ def _fit(draw, text, name, start, max_width, weight=None):
     return _font(name, size, weight)
 
 
-def make_certificate(a, farm, sister, package, link):
-    """a = adoption record, farm/sister/package = dicts, link = text for the QR code."""
-    W, H = 2000, 1414
-    img = Image.new("RGB", (W, H), PAPER)
-    d = ImageDraw.Draw(img)
+MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
-    # frame
+
+def _frame(img, d, W, H):
     d.rounded_rectangle([40, 40, W - 40, H - 40], radius=28, outline=GOLD, width=5)
     d.rounded_rectangle([62, 62, W - 62, H - 62], radius=20, outline=GREEN, width=2)
     star = render_shapes([{"kind": "poly", "pts": art._star(100, 100, 90, 26), "fill": "#C9A24A"}], 44)
     for (x, y) in [(84, 84), (W - 128, 84), (84, H - 128), (W - 128, H - 128)]:
         img.paste(star, (x, y), star)
 
+
+def _qr(img, d, link, W, caption, font):
+    code = qr.make_image(link, box=6, border=2, dark=GREEN).resize((190, 190), Image.NEAREST)
+    qx, qy = W - 200 - 190, 1062
+    d.rounded_rectangle([qx - 12, qy - 12, qx + 202, qy + 202], radius=16, fill=(255, 255, 255), outline=(229, 220, 200), width=2)
+    img.paste(code, (qx, qy))
+    d.text((qx + 95, qy + 216), caption, font=font, fill=SOFT, anchor="mt")
+
+
+def make_certificate(a, farm, package, link, lang="en", farmer_name=None):
+    """a = adoption, farm/package = dicts, link = text for the QR code, lang = 'en' or 'ar'."""
+    if lang == "ar":
+        return _make_ar(a, farm, package, link, farmer_name)
+    W, H = 2000, 1414
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    _frame(img, d, W, H)
     cx = W // 2
     d.text((cx, 108), "T H A M R A   ·   L I W A", font=_font("Poppins-Medium.ttf", 30), fill=GREEN, anchor="mt")
     palm = render_shapes(art.palm_shapes(), 250)
@@ -96,59 +127,105 @@ def make_certificate(a, farm, sister, package, link):
 
     body = _font("Poppins-Regular.ttf", 36)
     bold = _font("Poppins-Bold.ttf", 36)
-    # line 1 mixes bold and regular text, so it is measured and drawn in pieces
-    pieces = [("has adopted ", body), (f"Nakhla #{a['id']}", bold), (f", a {a['date_type']} date palm,", body)]
+    pieces = [("is the adopter of ", body), (f"Nakhla #{a['id']}", bold), (f", a {a['date_type']} date palm", body)]
     total = sum(d.textlength(t, font=f) for t, f in pieces)
     x = cx - total / 2
     for t, f in pieces:
         d.text((x, 772), t, font=f, fill=INK)
         x += d.textlength(t, font=f)
-    line2 = f"with big sister {sister['name']}, at {farm['name']}, {farm['location']}."
+    line2 = f"that carries their name at {farm['name']}, {farm['location']}."
     d.text((cx, 832), line2, font=_fit(d, line2, "Poppins-Regular.ttf", 36, 1600), fill=INK, anchor="mt")
 
-    y = 900
-    if HAS_ARABIC:
-        ar = _font("DejaVuSans-Bold.ttf", 30)
-        d.text((cx, y), farm["name_ar"], font=ar, fill=SOFT, anchor="mt", direction="rtl", language="ar")
-        y += 56
+    y = 905
     if package.get("legacy"):
-        d.text((cx, y), "A baby palm from her offshoots will be planted in this name.",
+        d.text((cx, y), "A baby palm will be planted next to this palm, in this name.",
                font=_font("Poppins-Medium.ttf", 32), fill=GREEN, anchor="mt")
         y += 54
     if a["mode"] == "gift":
         gift = f"A gift from {a['buyer_name']}" + (f"  ·  {a['occasion']}" if a.get("occasion") else "")
         d.text((cx, y), gift, font=_font("Poppins-Italic.ttf", 32), fill=(150, 112, 50), anchor="mt")
 
-    # bottom row: date | farmer signature | QR
     small = _font("Poppins-Regular.ttf", 26)
-    label = _font("Poppins-Medium.ttf", 26)
     adopted = date.fromisoformat(a["created"])
     season = f"{adopted.year} – {adopted.year + 1}" if adopted.month >= 9 else f"{adopted.year - 1} – {adopted.year}"
     d.text((170, 1150), "Adopted on", font=small, fill=SOFT)
     d.text((170, 1186), adopted.strftime("%d %B %Y"), font=_font("Poppins-Bold.ttf", 32), fill=INK)
-    d.text((170, 1236), f"Season {season}", font=label, fill=GREEN)
+    d.text((170, 1236), f"Season {season}", font=_font("Poppins-Medium.ttf", 26), fill=GREEN)
 
-    d.text((cx, 1150), farm["family"].replace("The ", "").replace(" family", " Family"),
-           font=_font("Lora-Italic-Variable.ttf", 50, b"Medium"), fill=GREEN, anchor="mt")
+    d.text((cx, 1150), farmer_name or farm["family"], font=_font("Lora-Italic-Variable.ttf", 50, b"Medium"), fill=GREEN,
+           anchor="mt")
     d.line([(cx - 230, 1222), (cx + 230, 1222)], fill=INK, width=2)
-    d.text((cx, 1236), f"Farmers of {farm['name']}", font=small, fill=SOFT, anchor="mt")
-
-    code = qr.make_image(link, box=6, border=2, dark=GREEN)
-    code = code.resize((190, 190), Image.NEAREST)
-    qx, qy = W - 200 - 190, 1062
-    d.rounded_rectangle([qx - 12, qy - 12, qx + 202, qy + 202], radius=16, fill=(255, 255, 255), outline=(229, 220, 200), width=2)
-    img.paste(code, (qx, qy))
-    d.text((qx + 95, qy + 216), "Scan to visit your palm", font=_font("Poppins-Regular.ttf", 22), fill=SOFT, anchor="mt")
+    d.text((cx, 1236), f"{farm['name']}", font=small, fill=SOFT, anchor="mt")
+    _qr(img, d, link, W, "Scan to visit your palm", _font("Poppins-Regular.ttf", 22))
     return img
 
 
-def certificate_png(a, farm, sister, package, link):
+def _make_ar(a, farm, package, link, farmer_name):
+    W, H = 2000, 1414
+    img = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(img)
+    _frame(img, d, W, H)
+    cx = W // 2
+    kw = ar_kw()
+    # without raqm, DejaVu has the joined Arabic letter shapes that arabic_reshaper uses
+    if HAS_RAQM:
+        B = lambda n: _font("Tajawal-Bold.ttf", n)
+        M = lambda n: _font("Tajawal-Medium.ttf", n)
+    else:
+        B = M = lambda n: ImageFont.truetype(str(FONTS / "DejaVuSans-Bold.ttf"), int(n * .8),
+                                             layout_engine=ImageFont.Layout.BASIC)
+
+    def say(xy, text, font, fill, anchor="mt"):
+        d.text(xy, shape_ar(text), font=font, fill=fill, anchor=anchor, **kw)
+
+    say((cx, 100), "ثمرة · ليوا", M(36), GREEN)
+    palm = render_shapes(art.palm_shapes(), 250)
+    img.paste(palm, (cx - 125, 150), palm)
+    say((cx, 410), "شهادة تبنّي نخلة", B(92), INK)
+    say((cx, 535), "نشهد بأنّ", M(38), SOFT)
+    name = a["owner_name"]
+    size = 112
+    while size > 40 and d.textlength(shape_ar(name), font=B(size), **kw) > 1500:
+        size -= 6
+    say((cx, 585), name, B(size), GREEN)
+    d.line([(cx - 260, 735), (cx + 260, 735)], fill=GOLD, width=3)
+    d.ellipse([cx - 7, 728, cx + 7, 742], fill=GOLD)
+    dt = DATE_AR.get(a["date_type"], a["date_type"])
+    say((cx, 770), f"قد تبنّى النخلة رقم {a['id']} من نوع {dt}", M(42), INK)
+    say((cx, 832), f"وهي تحمل اسمه في {farm['name_ar']}، {farm['location_ar']}.", M(40), INK)
+    y = 905
+    if package.get("legacy"):
+        say((cx, y), "ستُزرع فسيلة صغيرة بجانب هذه النخلة باسمه.", M(36), GREEN)
+        y += 58
+    if a["mode"] == "gift":
+        say((cx, y), f"هدية من {a['buyer_name']}", M(36), (150, 112, 50))
+
+    adopted = date.fromisoformat(a["created"])
+    # the right side is the start in Arabic
+    say((W - 170, 1150), "تاريخ التبنّي", M(28), SOFT, "ra")
+    say((W - 170, 1190), f"{adopted.day} {MONTHS_AR[adopted.month - 1]} {adopted.year}", B(36), INK, "ra")
+    say((cx, 1150), farmer_name or farm["family_ar"], B(50), GREEN)
+    d.line([(cx - 230, 1222), (cx + 230, 1222)], fill=INK, width=2)
+    say((cx, 1236), farm["name_ar"], M(28), SOFT)
+    # QR on the left for Arabic
+    code = qr.make_image(link, box=6, border=2, dark=GREEN).resize((190, 190), Image.NEAREST)
+    qx, qy = 200, 1062
+    d.rounded_rectangle([qx - 12, qy - 12, qx + 202, qy + 202], radius=16, fill=(255, 255, 255), outline=(229, 220, 200), width=2)
+    img.paste(code, (qx, qy))
+    say((qx + 95, qy + 214), "امسح لزيارة نخلتك", M(26), SOFT)
+    return img
+
+
+DATE_AR = {"Khalas": "خلاص", "Barhi": "برحي", "Khenaizi": "خنيزي", "Lulu": "لولو"}
+
+
+def certificate_png(a, farm, package, link, lang="en", farmer_name=None):
     buf = io.BytesIO()
-    make_certificate(a, farm, sister, package, link).save(buf, format="PNG")
+    make_certificate(a, farm, package, link, lang, farmer_name).save(buf, format="PNG")
     return buf.getvalue()
 
 
-def certificate_pdf(a, farm, sister, package, link):
+def certificate_pdf(a, farm, package, link, lang="en", farmer_name=None):
     buf = io.BytesIO()
-    make_certificate(a, farm, sister, package, link).save(buf, format="PDF", resolution=170)
+    make_certificate(a, farm, package, link, lang, farmer_name).save(buf, format="PDF", resolution=170)
     return buf.getvalue()

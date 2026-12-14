@@ -8,6 +8,8 @@
 @font-face { font-family: "Poppins"; font-weight: 600 800; src: url("app/static/fonts/Poppins-Bold.ttf"); }
 @font-face { font-family: "Poppins"; font-style: italic; src: url("app/static/fonts/Poppins-Italic.ttf"); }
 @font-face { font-family: "Lora"; font-weight: 400 700; src: url("app/static/fonts/Lora-Variable.ttf"); }
+@font-face { font-family: "Tajawal"; font-weight: 400 500; src: url("app/static/fonts/Tajawal-Medium.ttf"); }
+@font-face { font-family: "Tajawal"; font-weight: 600 800; src: url("app/static/fonts/Tajawal-Bold.ttf"); }
 
 :root {
   --cream: #F3EEE3;
@@ -105,7 +107,7 @@ button[kind="tertiary"] p { font-size: .85rem !important; }
 
 
 /* top bar of inner screens: round back button + title */
-.st-key-topbar { margin-bottom: -.2rem; }
+.st-key-topbar { margin-bottom: .35rem; }
 .st-key-topbar .stButton button { width: 44px !important; height: 44px; min-height: 44px; border-radius: 50%; padding: 0; background: var(--white); }
 .st-key-topbar [data-testid="stHorizontalBlock"] { align-items: center; }
 
@@ -319,11 +321,6 @@ button[kind="tertiary"] p { font-size: .85rem !important; }
 
 .th-note-item .ic svg { width: 20px; height: 20px; stroke: #8C6A2E; }
 
-/* "Things to try" checklist on Home */
-.th-check { display: flex; align-items: center; gap: 10px; font-size: .88rem; padding: .32rem 0; color: var(--brown); }
-.th-check i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: .7rem; color: #fff; }
-.th-check.ok { color: var(--muted); text-decoration: line-through; }
-.th-check.ok i { background: var(--green); border-color: var(--green); }
 
 /* phones: 16px text in boxes stops the screen zooming in when you type */
 @media (max-width: 640px) {
@@ -338,3 +335,60 @@ button[kind="tertiary"] p { font-size: .85rem !important; }
 [class*="st-key-row_"] [data-testid="stIconMaterial"] { color: var(--green); margin-right: .5rem; }
 [class*="st-key-menu_"] { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 2px 12px; gap: 0 !important; }
 [class*="st-key-menu_"] [class*="st-key-row_"] + [class*="st-key-row_"] { border-top: 1px solid var(--line); }
+
+/* ---------- the welcome tour ---------- */
+.st-key-tourcard { position: fixed; z-index: 1002; left: 50%; transform: translateX(-50%); bottom: 96px; width: min(92vw, 440px);
+  background: #fff; border-radius: 22px; padding: 16px 18px 12px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.st-key-tourcard .stButton button { min-height: 44px; }
+
+/* ⓘ buttons that explain a word */
+[class*="st-key-info_"] [data-testid="stPopover"] button { min-height: 30px; width: 30px; height: 30px; border-radius: 50%; padding: 0;
+  border: 1.5px solid var(--line); background: #fff; color: var(--green); font-weight: 700; }
+[class*="st-key-info_"] [data-testid="stPopover"] button [data-testid="stIconMaterial"] { display: none; }
+[data-testid="stPopoverBody"] { max-width: 320px; font-size: .88rem; }
+
+/* the palm check card */
+.th-pcheck { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: .5rem; }
+.th-pcheck div { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 9px 11px; }
+.th-pcheck small { display: block; color: var(--muted); font-size: .7rem; }
+.th-pcheck b { font-size: .86rem; }
+.th-weekline { display: flex; justify-content: space-between; align-items: center; font-size: .8rem; color: var(--muted); }
+.th-weekline b { color: var(--brown); font-size: .95rem; }
+
+/* intro + language */
+.st-key-introvid video { border-radius: 22px; width: 100%; max-height: 72vh; background: transparent; }
+.th-lang { text-align: center; padding-top: 8vh; }
+.th-lang .word { font-family: "Lora", serif; font-size: 2.4rem; font-weight: 700; color: var(--green); }
+.th-lang .ar { font-family: "Tajawal", sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+
+/* password strength */
+.th-strength { display: flex; gap: 4px; margin: -.3rem 0 .1rem; }
+.th-strength i { flex: 1; height: 5px; border-radius: 3px; background: #ECE3D0; }
+.th-strength.s1 i:nth-child(-n+1) { background: #D9534F; }
+.th-strength.s2 i:nth-child(-n+2) { background: #E3A44C; }
+.th-strength.s3 i:nth-child(-n+3) { background: #8DB255; }
+.th-strength.s4 i { background: var(--green); }
+.th-hint { font-size: .76rem; color: var(--muted); margin-top: -.2rem; }
+.th-hint.bad { color: #C0392B; } .th-hint.ok { color: var(--green); }
+
+/* farmer screens */
+.th-msg { display: flex; gap: 12px; align-items: flex-start; }
+.th-msg .av { width: 40px; height: 40px; border-radius: 50%; background: var(--gold-soft); color: #8C6A2E; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.th-msg b { font-size: .9rem; } .th-msg small { color: var(--muted); font-size: .72rem; }
+.th-msg p { margin: .2rem 0 0; font-size: .88rem; line-height: 1.5; }
+.th-group { display: flex; align-items: center; gap: 8px; margin: .6rem 0 0; font-weight: 700; }
+.th-group i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.th-group span { color: var(--muted); font-weight: 500; font-size: .8rem; }
+[class*="st-key-fpalm_"] button { justify-content: flex-start !important; text-align: start; min-height: 60px; }
+[class*="st-key-fpalm_"] button > div { width: 100%; justify-content: flex-start !important; }
+[class*="st-key-fpalm_"] button p { font-weight: 500 !important; font-size: .88rem !important; white-space: pre-line; text-align: start; }
+.th-warn { color: #B5651D; font-weight: 600; }
+[class*="st-key-quick"] .stButton button { min-height: 58px; }
+.th-screen { margin: .5rem 0 .2rem; }
+.st-key-topbar + div .th-screen, .th-screen:first-child { margin-top: .6rem; }
+[class*="st-key-info_"] { margin-top: .6rem; }
+.st-key-info_check { margin-top: 0; }
+[class*="st-key-fpalm_"] button p { margin: 0 !important; line-height: 1.45; }
+[class*="st-key-fpalm_"] button [data-testid="stMarkdownContainer"] p + p { margin-top: 2px !important; }
+[class*="st-key-quick"] .stButton button p { font-size: .88rem !important; white-space: nowrap; }
+.th-msg p { margin-bottom: .5rem; }

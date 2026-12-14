@@ -1,10 +1,15 @@
-"""Shared pieces every screen uses: styling, tab bar, top bar, small HTML helpers."""
+"""Shared pieces every screen uses: language, styling, navigation, tab bar, tour, small HTML helpers.
+
+Language: every piece of text is written as tr("English", "العربية"). The app shows the one the
+person picked. Data files keep Arabic in fields ending in _ar; L(obj, "name") picks the right one.
+"""
 
 import base64
 import html as _html
 import os
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 import streamlit as st
 
@@ -13,9 +18,185 @@ from core import art, data
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "assets" / "images"
 
+# Every screen file, in one place, so screens can send people to each other.
+PAGE = {
+    "intro": "views/intro.py",
+    "login": "views/login.py",
+    "home": "views/home.py",
+    "explore": "views/explore.py",
+    "farm": "views/farm_profile.py",
+    "dates": "views/dates.py",
+    "packages": "views/packages.py",
+    "details": "views/details.py",
+    "certificate": "views/certificate.py",
+    "gift": "views/gift.py",
+    "my_palms": "views/my_palms.py",
+    "palm": "views/palm.py",
+    "inbox": "views/inbox.py",
+    "journal": "views/journal.py",
+    "profile": "views/profile.py",
+    "account": "views/account.py",
+    "team": "views/team.py",
+    "farmer": "views/farmer.py",
+    "farmer_palm": "views/farmer_palm.py",
+    "pick_farm": "views/pick_farm.py",
+}
+TABS = ["home", "explore", "my_palms", "inbox", "profile"]
+FARMER_TABS = ["farmer"]
+
+
+# ---------- language ----------
+
+def lang():
+    return st.session_state.get("lang", "en")
+
+
+def ar():
+    return lang() == "ar"
+
+
+def tr(en, ar_text):
+    """Pick the English or Arabic version of a piece of text."""
+    return ar_text if ar() else en
+
+
+def L(obj, field):
+    """A field from the data files in the chosen language (falls back to English)."""
+    if ar() and obj.get(f"{field}_ar"):
+        return obj[f"{field}_ar"]
+    return obj.get(field, "")
+
+
+def set_lang(code):
+    st.session_state.lang = code
+    u = user()
+    if u:
+        st.session_state.user = data.set_user_flag(u["contact"], "lang", code)
+
+
+def type_name(dtype):
+    return data.date_types()[dtype]["ar"] if ar() else dtype
+
+
+def palm_label(a):
+    """'Sara · Nakhla #12' — every palm has its own number and its owner's name."""
+    return f"{a['owner_name'].split()[0]} · " + tr(f"Nakhla #{a['id']}", f"نخلة رقم {a['id']}")
+
+
+# ---------- basics ----------
+
+def esc(text):
+    return _html.escape(str(text or ""))
+
+
+def html(markup):
+    """Show a piece of HTML. Lines are joined so Markdown never touches it."""
+    one_line = " ".join(line.strip() for line in markup.splitlines() if line.strip())
+    st.markdown(one_line, unsafe_allow_html=True)
+
+
+def load_css():
+    css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    if ar():
+        st.markdown("""<style>
+        .stApp, [data-testid="stMainBlockContainer"] { direction: rtl; }
+        html, body, .stApp, button, input, textarea, [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] {
+          font-family: "Tajawal", "Poppins", sans-serif !important; }
+        [data-testid="stMarkdownContainer"] { text-align: right; }
+        .th-center, .th-center * { text-align: center; }
+        input, textarea { text-align: right; }
+        .th-tile p, .th-lead, .th-muted { line-height: 1.7; }
+        </style>""", unsafe_allow_html=True)
+
+
+def money(x):
+    return tr(f"AED {x:,.0f}", f"{x:,.0f} درهم")
+
+
+def nice_date(iso):
+    if not iso:
+        return ""
+    d = date.fromisoformat(iso[:10])
+    months_ar = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+    return f"{d.day} {months_ar[d.month - 1]} {d.year}" if ar() else f"{d.day} {d.strftime('%b %Y')}"
+
+
+def user():
+    return st.session_state.get("user")
+
+
+def first_name(u=None):
+    u = u or user()
+    return u["name"].split()[0] if u else ""
+
+
+def order():
+    """The 'backpack': choices carried from screen to screen during an adoption."""
+    if "order" not in st.session_state:
+        st.session_state.order = {}
+    return st.session_state.order
+
+
+def button(label, key=None, primary=False, icon=None, disabled=False):
+    return st.button(label, key=key, type="primary" if primary else "secondary", icon=icon,
+                     disabled=disabled, width="stretch")
+
+
+def need(*keys):
+    """Adoption screens need earlier choices. If they're missing (for example after a refresh), start again."""
+    o = order()
+    if any(k not in o for k in keys):
+        go("home")
+    return o
+
+
+def gifting():
+    return order().get("mode") == "gift"
+
+
+# ---------- signing in and out ----------
+
+def sign_in(u):
+    """Log someone in, and put their token in the link so a refresh keeps them logged in."""
+    st.session_state.user = u
+    st.session_state.lang = u.get("lang") or lang()
+    st.session_state.history = []
+    if not st.session_state.get("no_keep"):
+        st.query_params["s"] = u["token"]
+    st.rerun()
+
+
+def sign_out():
+    keep = {"lang": lang(), "seen_intro": True}
+    for k in list(st.session_state):
+        del st.session_state[k]
+    st.session_state.update(keep)
+    st.query_params.clear()
+    st.rerun()
+
+
+# ---------- moving between screens (back always returns to where you came from) ----------
+
+def go(name, push=True):
+    hist = st.session_state.setdefault("history", [])
+    here = st.session_state.get("page")
+    if name in TABS + FARMER_TABS:
+        hist.clear()                      # tabs start a fresh path
+    elif push and here and here != name:
+        hist.append(here)
+    st.switch_page(PAGE[name])
+
+
+def back(default):
+    hist = st.session_state.get("history") or []
+    target = hist.pop() if hist else default
+    go(target, push=False)
+
+
+# ---------- links ----------
 
 def app_url():
-    """The address people use to open the app (works on a laptop and when it is online)."""
     if os.environ.get("THAMRA_URL"):
         return os.environ["THAMRA_URL"].rstrip("/")
     try:
@@ -34,114 +215,12 @@ def gift_link(a):
     return f"{app_url()}/?gift={a['code']}"
 
 
-def whatsapp_gift(a, label="Send on WhatsApp"):
-    """A button that opens WhatsApp with the gift link and message ready to send."""
-    from urllib.parse import quote
+def whatsapp_gift(a, label=None):
     first = a["owner_name"].split()[0]
-    msg = (f"{first}, I adopted a date palm for you in Liwa 🌴 {a.get('message') or ''}\n"
-           f"Open your gift: {gift_link(a)}")
-    st.link_button(label, f"https://wa.me/?text={quote(msg)}", icon=":material/share:", width="stretch")
-
-# Every screen file, in one place, so screens can send people to each other.
-PAGE = {
-    "login": "views/login.py",
-    "home": "views/home.py",
-    "explore": "views/explore.py",
-    "farm": "views/farm_profile.py",
-    "dates": "views/dates.py",
-    "packages": "views/packages.py",
-    "details": "views/details.py",
-    "certificate": "views/certificate.py",
-    "gift": "views/gift.py",
-    "my_palms": "views/my_palms.py",
-    "palm": "views/palm.py",
-    "profile": "views/profile.py",
-    "inbox": "views/inbox.py",
-    "journal": "views/journal.py",
-    "team": "views/team.py",
-    "account": "views/account.py",
-    "farmer": "views/farmer.py",
-}
-
-# Screens that show the bottom tab bar (the others are steps with a back button)
-TABS = [
-    ("home", "Home", ":material/home:"),
-    ("explore", "Explore", ":material/explore:"),
-    ("my_palms", "My palms", ":material/park:"),
-    ("inbox", "Inbox", ":material/notifications:"),
-    ("profile", "Profile", ":material/person:"),
-]
-FLOW = ["Choose a farm", "Pick your dates", "Choose a package", "Your details", "Done"]
-
-
-# ---------- basics ----------
-
-def esc(text):
-    return _html.escape(str(text or ""))
-
-
-def html(markup):
-    """Show a piece of HTML. Lines are joined so Markdown never touches it."""
-    one_line = " ".join(line.strip() for line in markup.splitlines() if line.strip())
-    st.markdown(one_line, unsafe_allow_html=True)
-
-
-def load_css():
-    css = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
-    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
-
-
-def go(name):
-    st.switch_page(PAGE[name])
-
-
-def money(x):
-    return f"AED {x:,.0f}"
-
-
-def nice_date(iso):
-    if not iso:
-        return ""
-    d = date.fromisoformat(iso)
-    return f"{d.day} {d.strftime('%b %Y')}"
-
-
-def user():
-    return st.session_state.get("user")
-
-
-def sign_in(u):
-    """Log someone in, and put their token in the link so a refresh keeps them logged in."""
-    st.session_state.user = u
-    st.session_state.welcome = "intro"
-    st.query_params["s"] = u["token"]
-    st.rerun()
-
-
-def sign_out():
-    for k in list(st.session_state):
-        if k not in ("welcome", "intro_i"):
-            del st.session_state[k]
-    st.query_params.clear()
-    st.rerun()
-
-
-def first_name(u=None):
-    u = u or user()
-    return u["name"].split()[0] if u else ""
-
-
-def order():
-    """The 'backpack': choices carried from screen to screen during an adoption."""
-    if "order" not in st.session_state:
-        st.session_state.order = {}
-    return st.session_state.order
-
-
-def button(label, key=None, primary=False, icon=None, disabled=False):
-    """A full-width button."""
-    return st.button(label, key=key, type="primary" if primary else "secondary", icon=icon,
-                     disabled=disabled, width="stretch")
+    msg = tr(f"{first}, I adopted a date palm for you in Liwa 🌴 {a.get('message') or ''}\nOpen your gift: {gift_link(a)}",
+             f"{first}، تبنّيت لك نخلة في ليوا 🌴 {a.get('message') or ''}\nافتح هديتك: {gift_link(a)}")
+    st.link_button(label or tr("Send on WhatsApp", "أرسلها عبر واتساب"), f"https://wa.me/?text={quote(msg)}",
+                   icon=":material/share:", width="stretch")
 
 
 # ---------- pictures ----------
@@ -167,72 +246,36 @@ def farm_picture(farm):
     return picture(farm.get("image"), art.farm_scene_svg(farm.get("art", "sunset")))
 
 
-def update_picture(u):
-    if u.get("image"):
-        p = data.UPLOADS / u["image"]
-        if p.exists():
-            return _file_uri(p)
-    return art.data_uri(art.update_svg(u.get("art", "plain")))
+def drawing(kind, a=None):
+    if kind in art.SCENES:
+        return art.farm_scene_svg(kind)
+    if kind == "weaving":
+        return art.update_svg(kind)
+    name = a["owner_name"].split()[0] if a else ""
+    num = tr(f"Nakhla #{a['id']}", f"نخلة {a['id']}") if a else ""
+    colour = data.date_types()[a["date_type"]]["color"] if a else "#C8923B"
+    return art.journey_svg(kind, name, num, colour)
 
 
-def journey_picture(step, a):
-    """Picture for one of the season's updates (a real photo if added, otherwise the drawing)."""
-    if step["kind"] == "post":
-        return update_picture(step["update"])
-    colour = data.date_types()[a["date_type"]]["color"]
-    return picture(f"update_{step['key']}.jpg",
-                   art.journey_svg(step["key"], a["owner_name"].split()[0], f"Nakhla #{a['id']}", colour))
+def update_picture(u, a=None):
+    """Picture for an update: the farmer's photo if they added one, otherwise a drawing."""
+    if u.get("image") and (data.UPLOADS / u["image"]).exists():
+        return _file_uri(data.UPLOADS / u["image"])
+    key = u.get("key", "")
+    return picture(f"update_{key}.jpg", drawing(u.get("art", "plain"), a))
 
 
 def story_picture(s):
-    """Picture for a farm story: the farmer's photo, or a drawing."""
     if s.get("image") and (data.UPLOADS / s["image"]).exists():
         return _file_uri(data.UPLOADS / s["image"])
-    k = s.get("art", "sunset")
-    if k in art.SCENES:
-        return art.data_uri(art.farm_scene_svg(k))
-    if k in ("weaving",):
-        return art.data_uri(art.update_svg(k))
-    return art.data_uri(art.journey_svg(k))
-
-
-def story_card(s, key, show_farm=True):
-    """One story from the farm journal, with a 'like' button."""
-    f = data.farm(s["farm_id"])
-    me = user()["contact"] if user() else ""
-    liked = me in s["likes"]
-    with st.container(key=f"card_story_{key}_{s['id']}"):
-        farm_line = f'{esc(f["name"])} · ' if show_farm else ""
-        html(f"""
-        <div class="th-latest">
-          <img src="{story_picture(s)}" alt="">
-          <div class="meta"><span class="th-chip gold">{esc(s["kind"])}</span><span class="th-muted">{nice_date(s["date"])}</span></div>
-          <h3>{esc(s["title"])}</h3>
-          <p>{esc(s["text"])}</p>
-          <div class="th-from"><i>{esc(s["by"][0])}</i>{farm_line}{esc(s["by"])}</div>
-        </div>""")
-        n = len(s["likes"])
-        if liked:
-            label = "You like this" if n == 1 else f"You and {n - 1} other{'s' if n > 2 else ''} like this"
-        else:
-            label = f"{n} {'person likes' if n == 1 else 'people like'} this" if n else "Like this story"
-        if st.button(label,
-                     key=f"like_{key}_{s['id']}", type="tertiary",
-                     icon=":material/favorite:" if liked else ":material/favorite_border:"):
-            data.toggle_like(s["id"], me)
-            st.rerun()
+    return art.data_uri(drawing(s.get("art", "sunset")))
 
 
 def palm_picture():
     return picture("palm.png", art.palm_svg())
 
 
-def palm_with_confetti(width=260, seed=7):
-    """The palm illustration, centred (the confetti was taken out to keep the look calm)."""
-    return f'<img src="{palm_picture()}" alt="" style="width:{int(width * .6)}px;display:block;margin:0 auto">'
-
-
-# ---------- icons (simple line icons) ----------
+# ---------- icons ----------
 
 _ICONS = {
     "camera": '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
@@ -247,6 +290,8 @@ _ICONS = {
     "truck": '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
     "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
     "check": '<polyline points="20 6 9 17 4 12"/>',
+    "drop": '<path d="M12 2.7s6 6.6 6 11.3a6 6 0 0 1-12 0c0-4.7 6-11.3 6-11.3z"/>',
+    "chat": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
 }
 
 
@@ -256,7 +301,6 @@ def icon(name):
 
 
 def bullet_list(items):
-    """items = [(icon_name, text), ...]"""
     rows = "".join(f"<li>{icon(i)}<span>{t}</span></li>" for i, t in items)
     return f'<ul class="th-list">{rows}</ul>'
 
@@ -265,6 +309,11 @@ def bullet_list(items):
 
 def tab_bar(active):
     """The bar at the bottom of the main screens, like in a phone app."""
+    tabs = [("home", tr("Home", "الرئيسية"), ":material/home:"),
+            ("explore", tr("Explore", "استكشف"), ":material/explore:"),
+            ("my_palms", tr("My palms", "نخيلي"), ":material/park:"),
+            ("inbox", tr("Inbox", "الرسائل"), ":material/notifications:"),
+            ("profile", tr("Profile", "حسابي"), ":material/person:")]
     unread = data.unread_count(user()["contact"]) if user() else 0
     if unread:  # red number on the Inbox tab
         st.markdown(f"""<style>.st-key-tab_inbox button {{ position: relative; }}
@@ -273,107 +322,230 @@ def tab_bar(active):
         border-radius: 9px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }}</style>""",
                     unsafe_allow_html=True)
     with st.container(key="tabbar"):
-        cols = st.columns(len(TABS))
-        for col, (name, label, ic) in zip(cols, TABS):
+        cols = st.columns(len(tabs))
+        for col, (name, label, ic) in zip(cols, tabs):
             with col, st.container(key=f"{'on' if name == active else 'off'}_{name}"):
                 if st.button(label, icon=ic, key=f"tab_{name}", width="stretch") and name != active:
                     go(name)
 
 
-def top_bar(title, back=None, step=None):
-    """Top of an inner screen: round back button, title, and 'Step 2 of 5' for the adoption steps."""
+def top_bar(title, back_to=None, step=None, total=5):
+    """Top of an inner screen: back button (returns to where you came from), title, and step bar."""
     with st.container(key="topbar"):
         c1, c2, c3 = st.columns([1, 4, 1], vertical_alignment="center")
-        if back and c1.button("", icon=":material/arrow_back:", key="back"):
-            go(back)
+        if back_to and c1.button("", icon=":material/arrow_forward:" if ar() else ":material/arrow_back:", key="back"):
+            back(back_to)
         dots = ""
         if step:
             dots = ('<div class="th-dots">' + "".join(
-                f'<i class="{"on" if i <= step else ""}"></i>' for i in range(1, len(FLOW) + 1)) + "</div>"
-                f'<div class="th-step-label">Step {step} of {len(FLOW)}</div>')
+                f'<i class="{"on" if i <= step else ""}"></i>' for i in range(1, total + 1)) + "</div>"
+                f'<div class="th-step-label">{tr(f"Step {step} of {total}", f"الخطوة {step} من {total}")}</div>')
         with c2:
             html(f'<div class="th-title-bar"><b>{esc(title)}</b>{dots}</div>')
 
 
 def screen_title(title, lead="", kicker=""):
-    """Title of a main screen with a one-line explanation of what the screen is for."""
+    """Title of a screen with a short explanation of what it is for."""
     k = f'<div class="th-kicker">{esc(kicker)}</div>' if kicker else ""
-    html(f'{k}<p class="th-t">{esc(title)}</p>' + (f'<div class="th-lead">{lead}</div>' if lead else ""))
+    html(f'<div class="th-screen">{k}<p class="th-t">{esc(title)}</p>' + (f'<div class="th-lead">{lead}</div>' if lead else "") + "</div>")
 
 
 def explain(text, emoji=""):
-    """A green box that explains how something works."""
     lead = f"<span>{emoji}</span>" if emoji else ""
     html(f'<div class="th-explain">{lead}<span>{text}</span></div>')
 
 
-def section(title, note=""):
-    html(f'<div class="th-sec"><b>{esc(title)}</b><span>{esc(note)}</span></div>')
+def section(title, note="", info=None):
+    """A section heading. info=(english, arabic) adds an ⓘ that explains it."""
+    if info:
+        with st.container(horizontal=True, vertical_alignment="center", gap="small",
+                          key=f"info_{abs(hash(title)) % 10**6}"):
+            st.markdown(f'<div class="th-sec" style="margin:0"><b>{esc(title)}</b></div>', unsafe_allow_html=True,
+                        width="content")
+            with st.popover("ⓘ"):
+                st.markdown(tr(*info))
+    else:
+        html(f'<div class="th-sec"><b>{esc(title)}</b><span>{esc(note)}</span></div>')
 
 
 def sticky():
-    """A container fixed to the bottom of the screen, for the main button of a step."""
     return st.container(key="cta")
-
-
-def need(*keys):
-    """Stop the screen politely if someone lands here without the earlier choices."""
-    o = order()
-    if all(o.get(k) for k in keys):
-        return o
-    top_bar("Adopt a palm", back="explore")
-    st.info("Let's start by choosing a farm.")
-    if button("Explore farms", primary=True):
-        go("explore")
-    st.stop()
 
 
 def spots_bar(farm):
     left = data.spots_left(farm["id"])
-    taken = farm["cap"] - left
-    pct = int(taken / farm["cap"] * 100)
-    label = "Fully adopted" if left == 0 else f"{left} of {farm['cap']} spots left"
+    pct = int((farm["cap"] - left) / farm["cap"] * 100)
+    label = tr("Fully adopted", "اكتمل التبني") if left == 0 else tr(f"{left} of {farm['cap']} palms left this season",
+                                                                       f"متبقٍّ {left} من {farm['cap']} نخلة هذا الموسم")
     return (f'<div class="th-progress"><div class="bar"><i style="width:{pct}%"></i></div>'
             f'<small>{label}</small></div>')
 
 
 def palm_row(a, extra=""):
-    """The 'Nakhla #12 · Khalas' row from the Canva design."""
     f = data.farm(a["farm_id"])
     dt = data.date_types()[a["date_type"]]
-    thumb = svg_img(art.palm_svg(face=True, sun=False, sparkles=False))
+    thumb = svg_img(art.palm_svg(sun=False))
     return (f'<div class="th-row"><div class="th-thumb">{thumb}</div><div style="flex:1;min-width:0">'
-            f'<p class="th-h">Nakhla #{a["id"]} · {esc(a["date_type"])}</p>'
-            f'<div class="th-muted">{esc(f["name"])} · Harvest in {dt["harvest"]}</div>{extra}'
-            f'</div></div>')
+            f'<p class="th-h">{esc(palm_label(a))}</p>'
+            f'<div class="th-muted">{esc(type_name(a["date_type"]))} · {esc(L(f, "name"))} · '
+            f'{tr("Harvest in", "الحصاد في")} {esc(L(dt, "harvest"))}</div>{extra}</div></div>')
 
 
-def timeline(stage):
-    i_now = data.TIMELINE.index(stage)
-    parts = []
-    for i, name in enumerate(data.TIMELINE):
-        cls = "done" if i < i_now else ("now" if i == i_now else "")
-        mark = "✓" if i < i_now else ""
-        parts.append(f'<div class="stage {cls}"><div class="dot">{mark}</div>{name}</div>')
-    return f'<div class="th-timeline">{"".join(parts)}</div>'
+def story_card(s, key, show_farm=True):
+    f = data.farm(s["farm_id"])
+    me = user()["contact"] if user() else ""
+    liked = me in s["likes"]
+    kind = data.STORY_TYPES.get(s["kind"], s["kind"]) if ar() else s["kind"]
+    with st.container(key=f"card_story_{key}_{s['id']}"):
+        farm_line = f'{esc(L(f, "name"))} · ' if show_farm else ""
+        html(f"""
+        <div class="th-latest">
+          <img src="{story_picture(s)}" alt="">
+          <div class="meta"><span class="th-chip gold">{esc(kind)}</span><span class="th-muted">{nice_date(s["date"])}</span></div>
+          <h3>{esc(L(s, "title"))}</h3>
+          <p>{esc(L(s, "text"))}</p>
+          <div class="th-from"><i>{esc(L(s, "by")[:1])}</i>{farm_line}{esc(L(s, "by"))}</div>
+        </div>""")
+        n = len(s["likes"])
+        if liked:
+            label = tr("You like this" if n == 1 else f"You and {n - 1} others like this",
+                       "أعجبتك" if n == 1 else f"أعجبتك أنت و{n - 1} آخرين")
+        else:
+            label = tr(f"{n} people like this" if n else "Like this story", f"أعجب {n} شخصًا" if n else "أعجبني")
+        if st.button(label, key=f"like_{key}_{s['id']}", type="tertiary",
+                     icon=":material/favorite:" if liked else ":material/favorite_border:"):
+            data.toggle_like(s["id"], me)
+            st.rerun()
 
 
-def update_item(u, sister_name=None):
-    if u["big_sister_id"] == "all":
-        who = "Whole farm"
+def update_card(g, a, latest=False):
+    """One update in a palm's feed (season story or the farmer's own post)."""
+    who = L(g, "by") or g.get("by", "")
+    when = g.get("month_ar" if ar() else "month", "")
+    if g.get("source") == "farmer":
+        when = nice_date(g["date"])
+    week = tr(f"Week {g['week']}", f"الأسبوع {g['week']}") if g.get("week") else tr("From the farmer", "من المزارع")
+    chip = {"milestone": ("gold", tr("Big moment", "لحظة مهمة")), "care": ("", tr("Care", "رعاية")),
+            "life": ("brown", tr("Farm life", "حياة المزرعة"))}.get(g.get("kind"), ("", tr("Update", "تحديث")))
+    if latest:
+        return f"""
+        <div class="th-latest">
+          <img src="{update_picture(g, a)}" alt="">
+          <div class="meta"><span class="th-chip gold">{tr("Latest", "الأحدث")} · {esc(week)}</span>
+            <span class="th-muted">{esc(when)}</span></div>
+          <h3>{esc(L(g, "title"))}</h3><p>{esc(L(g, "text"))}</p>
+          <div class="th-from"><i>{esc(who[:1])}</i>{esc(who)}</div>
+        </div>"""
+    return (f'<div class="th-earlier"><img src="{update_picture(g, a)}" alt=""><div>'
+            f'<span class="th-chip {chip[0]}">{chip[1]}</span><b>{esc(L(g, "title"))}</b>'
+            f'<small>{esc(week)} · {esc(when)}</small><p>{esc(L(g, "text"))}</p></div></div>')
+
+
+# ---------- the welcome tour (shown once to new people) ----------
+
+TOURS = {
+    "customer": [
+        ("hero", ("Start here", "ابدأ من هنا"),
+         ("Adopt a palm for yourself, or gift one to someone you love.", "تبنَّ نخلة لنفسك، أو أهدِها لمن تحب.")),
+        ("tab_explore", ("Explore", "استكشف"),
+         ("Meet the Liwa family farms, read their stories, and see which dates they grow.",
+          "تعرّف على مزارع العائلات في ليوا، واقرأ قصصها، واعرف أنواع الرطب التي تزرعها.")),
+        ("tab_my_palms", ("My palms", "نخيلي"),
+         ("Your palm lives here: weekly updates from the farmer, its season, and your harvest box.",
+          "هنا نخلتك: تحديثات أسبوعية من المزارع، وموسمها، وصندوق حصادك.")),
+        ("tab_inbox", ("Inbox", "الرسائل"),
+         ("Every new update, photo and message from the farm arrives here. A red number means something new.",
+          "كل تحديث أو صورة أو رسالة جديدة من المزرعة تصل هنا. الرقم الأحمر يعني أن هناك جديدًا.")),
+        ("tab_profile", ("Profile", "حسابي"),
+         ("Your orders, language, notifications and help.", "طلباتك واللغة والإشعارات والمساعدة.")),
+        (None, ("You're all set", "كل شيء جاهز"),
+         ("Enjoy your season in Liwa. You can replay this tour from Profile → Help.",
+          "استمتع بموسمك في ليوا. يمكنك مشاهدة هذه الجولة مجددًا من حسابي ← المساعدة.")),
+    ],
+    "farmer": [
+        ("fsec_messages", ("Messages from adopters", "رسائل المتبنّين"),
+         ("When an adopter writes to you, it shows here first.", "عندما يكتب لك أحد المتبنّين، تظهر رسالته هنا أولًا.")),
+        ("fsec_palms", ("Your adopted palms", "نخيلك المتبنّاة"),
+         ("Every adopted palm, grouped by date type. Each shows the owner's name and palm number. Tap one to send them an update.",
+          "كل نخلة متبنّاة مرتّبة حسب نوع الرطب، مع اسم صاحبها ورقم النخلة. اضغط على أي نخلة لترسل له تحديثًا.")),
+        ("ftab_share", ("Share", "شارك"),
+         ("Send one update to many palms at once, or write a story for your farm journal.",
+          "أرسل تحديثًا واحدًا لعدة نخلات مرة واحدة، أو اكتب قصة في يوميات مزرعتك.")),
+        ("ftab_harvest", ("Harvest", "الحصاد"),
+         ("At harvest, mark each box as packed, shipped or collected.", "في الحصاد، حدّد حالة كل صندوق: جاهز أو مُرسل أو مُستلم.")),
+        (None, ("You're all set", "كل شيء جاهز"),
+         ("Short, regular updates keep your adopters close to your farm.", "التحديثات القصيرة والمنتظمة تقرّب المتبنّين من مزرعتك.")),
+    ],
+}
+
+
+def tour(role):
+    """Dim the screen, light up one part at a time, and explain it. Shown once."""
+    u = user()
+    if not u or u.get("tour_done", True):
+        return
+    steps = TOURS[role]
+    i = st.session_state.get("tour_i", 0)
+    if i >= len(steps):
+        return
+    target, title, text = steps[i]
+    if target:
+        st.markdown(f"""<style>.st-key-{target} {{ position: relative; z-index: 1001 !important; border-radius: 18px;
+            box-shadow: 0 0 0 4px #E3B44C, 0 0 0 9999px rgba(20,15,10,.62) !important; }}</style>""",
+                    unsafe_allow_html=True)
     else:
-        b = data.big_sister(u["farm_id"], u["big_sister_id"])
-        who = sister_name or (b["name"] if b else "")
-    return (f'<div class="th-update"><img src="{update_picture(u)}" alt=""><div>'
-            f'<span class="th-chip">{esc(u["stage"])}</span>'
-            f'<div style="margin-top:.35rem">{esc(u["note"])}</div>'
-            f'<div class="meta">{nice_date(u["date"])} · {esc(u.get("by", ""))} · {esc(who)}</div></div></div>')
+        st.markdown('<style>.st-key-tourcard { box-shadow: 0 0 0 9999px rgba(20,15,10,.62) !important; '
+                    'top: 35%; bottom: auto !important; }</style>', unsafe_allow_html=True)
+    with st.container(key="tourcard"):
+        html(f'<div class="th-muted">{tr(f"{i + 1} of {len(steps)}", f"{i + 1} من {len(steps)}")}</div>'
+             f'<p class="th-h" style="margin:.2rem 0 .3rem">{esc(tr(*title))}</p>'
+             f'<div style="font-size:.9rem">{esc(tr(*text))}</div>')
+        c1, c2 = st.columns(2)
+        last = i == len(steps) - 1
+        if not last and c1.button(tr("Skip", "تخطَّ"), key="tour_skip", type="tertiary", width="stretch"):
+            finish_tour()
+        if c2.button(tr("Let's go", "لنبدأ") if last else tr("Next", "التالي"), key="tour_next", type="primary",
+                     width="stretch"):
+            if last:
+                finish_tour()
+            st.session_state.tour_i = i + 1
+            st.rerun()
+
+
+def finish_tour():
+    st.session_state.user = data.set_user_flag(user()["contact"], "tour_done", True)
+    st.session_state.pop("tour_i", None)
+    st.rerun()
+
+
+# ---------- a little celebration ----------
+
+def confetti():
+    """Confetti in the app's colours that falls once and disappears (pure CSS)."""
+    import random
+    rnd = random.Random(7)
+    colours = ["#E3B44C", "#3D5A3A", "#7FB069", "#C9A24A", "#E9A58F", "#F1D795"]
+    bits = []
+    for i in range(70):
+        left = rnd.uniform(0, 100)
+        delay = rnd.uniform(0, .9)
+        dur = rnd.uniform(2.2, 3.4)
+        size = rnd.uniform(7, 12)
+        rot = rnd.uniform(0, 360)
+        shape = "border-radius:50%;" if i % 3 == 0 else ""
+        bits.append(f'<i style="left:{left:.1f}%;width:{size:.0f}px;height:{size * .55:.0f}px;background:{rnd.choice(colours)};'
+                    f'{shape}animation-delay:{delay:.2f}s;animation-duration:{dur:.2f}s;transform:rotate({rot:.0f}deg)"></i>')
+    html('<style>.th-confetti-rain{position:fixed;inset:0;pointer-events:none;z-index:2000;overflow:hidden}'
+         '.th-confetti-rain i{position:absolute;top:-20px;opacity:0;animation-name:thfall;animation-timing-function:ease-in;'
+         'animation-fill-mode:forwards}'
+         '@keyframes thfall{0%{opacity:1;transform:translateY(0) rotate(0)}85%{opacity:1}'
+         '100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}</style>'
+         f'<div class="th-confetti-rain">{"".join(bits)}</div>')
 
 
 # ---------- inputs that remember their value across screens ----------
 
 def keep(key, default=""):
-    """Call before a widget with key=key, so its value comes back when you return to the screen."""
     if key not in st.session_state:
         st.session_state[key] = order().get(key, default)
 
@@ -384,8 +556,7 @@ def save(*keys):
             order()[k] = st.session_state[k]
 
 
-def choice(label, options, key, pills=False, hide_label=False):
-    """Round option buttons. Returns the chosen option."""
+def choice(label, options, key, pills=False, hide_label=False, format_func=str):
     fn = st.pills if pills else st.segmented_control
     return fn(label, options, key=key, selection_mode="single", width="stretch" if not pills else "content",
-              label_visibility="collapsed" if hide_label else "visible")
+              label_visibility="collapsed" if hide_label else "visible", format_func=format_func)

@@ -1,8 +1,11 @@
-"""Profile: your account at a glance, and a menu for orders, settings and help."""
+"""Profile: your account at a glance, and a menu for orders, language, settings and help."""
+
+from datetime import date
 
 import streamlit as st
 
 from core import data, ui
+from core.ui import esc, tr
 
 user = ui.user()
 mine = data.palms_for_user(user["contact"])
@@ -11,42 +14,44 @@ orders = data.orders_by(user["contact"])
 
 ui.html(f"""
 <div class="th-center" style="margin-top:.6rem">
-  <div class="th-avatar big">{ui.esc(user["name"][0].upper())}</div>
-  <p class="th-t" style="font-size:1.3rem;margin-top:.6rem">{ui.esc(user["name"])}</p>
-  <div class="th-muted">@{ui.esc(user.get("username", ""))} · Member since {ui.nice_date(user.get("joined") or data.date.today().isoformat())}</div>
+  <div class="th-avatar big">{esc(user["name"][0].upper())}</div>
+  <p class="th-t" style="font-size:1.3rem;margin-top:.6rem">{esc(user["name"])}</p>
+  <div class="th-muted">@{esc(user.get("username", ""))} · {tr("Member since", "عضو منذ")} {ui.nice_date(user.get("joined") or date.today().isoformat())}</div>
 </div>
 <div class="th-stat-row">
-  <div class="th-stat"><b>{len(mine)}</b><span>palms growing for you</span></div>
-  <div class="th-stat"><b>{len(sent)}</b><span>palms you gifted</span></div>
+  <div class="th-stat"><b>{len(mine)}</b><span>{tr("palms growing for you", "نخيل تنمو لك")}</span></div>
+  <div class="th-stat"><b>{len(sent)}</b><span>{tr("palms you gifted", "نخيل أهديتها")}</span></div>
 </div>
 """)
 
 
-def menu(group, rows):
+def menu(group, key, rows):
     ui.section(group)
-    with st.container(key=f"menu_{group.lower().replace(' ', '_')}"):
+    with st.container(key=f"menu_{key}"):
         for view, label, icon in rows:
             if st.button(label, key=f"row_{view}", icon=icon, width="stretch"):
                 st.session_state.account_view = view
                 ui.go("account")
 
 
-menu("My Thamra", [
-    ("orders", f"My orders ({len(orders)})", ":material/receipt_long:"),
-    ("notifications", "Notifications", ":material/notifications:"),
-    ("share", "Invite friends", ":material/qr_code_2:"),
+menu(tr("My Thamra", "ثمرة الخاصة بي"), "mine", [
+    ("orders", tr(f"My orders ({len(orders)})", f"طلباتي ({len(orders)})"), ":material/receipt_long:"),
+    ("notifications", tr("Notifications", "الإشعارات"), ":material/notifications:"),
+    ("share", tr("Invite friends", "ادعُ أصدقاءك"), ":material/qr_code_2:"),
 ])
-menu("Account", [
-    ("details", "Edit profile", ":material/person:"),
-    ("password", "Change password", ":material/lock:"),
+menu(tr("Account", "الحساب"), "account", [
+    ("language", tr("Language · English", "اللغة · العربية"), ":material/language:"),
+    ("details", tr("Edit profile", "تعديل الملف"), ":material/person:"),
+    ("password", tr("Change password", "تغيير كلمة المرور"), ":material/lock:"),
 ])
-menu("Support", [
-    ("help", "Help & FAQ", ":material/help:"),
-    ("feedback", "Rate Thamra", ":material/star:"),
-    ("terms", "Terms & privacy", ":material/description:"),
+menu(tr("Help", "المساعدة"), "help", [
+    ("tour", tr("Show the tour again", "اعرض الجولة مجددًا"), ":material/tour:"),
+    ("help", tr("Help & FAQ", "المساعدة والأسئلة"), ":material/help:"),
+    ("feedback", tr("Rate Thamra", "قيّم ثمرة"), ":material/star:"),
+    ("terms", tr("Terms & privacy", "الشروط والخصوصية"), ":material/description:"),
 ])
 
 st.write("")
-if ui.button("Log out", key="signout", icon=":material/logout:"):
+if ui.button(tr("Log out", "تسجيل الخروج"), key="signout", icon=":material/logout:"):
     ui.sign_out()
-ui.html('<div class="th-center th-muted" style="font-size:.72rem;margin-top:.4rem">Thamra · ثمرة · Version 1.0 · Made in the UAE</div>')
+ui.html(f'<div class="th-center th-muted" style="font-size:.72rem;margin-top:.4rem">Thamra · ثمرة · {tr("Version", "الإصدار")} 1.0 · {tr("Made in the UAE", "صُنع في الإمارات")}</div>')

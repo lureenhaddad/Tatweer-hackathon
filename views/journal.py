@@ -3,21 +3,17 @@
 import streamlit as st
 
 from core import data, ui
+from core.ui import L, tr
 
-back = st.session_state.get("journal_back", "home")
-user = ui.user()
-if not user.get("read_journal"):
-    st.session_state.user = data.set_user_flag(user["contact"], "read_journal", True)
-ui.top_bar("Farm journal", back=back)
-ui.html('<div class="th-lead th-center" style="margin-top:-.4rem">Stories the families share: what\'s new on the '
-        'farm, what they discover, and the traditions behind your dates.</div>')
+ui.top_bar(tr("Farm journal", "يوميات المزارع"), back_to="home")
+ui.html(f'<div class="th-lead th-center" style="margin-top:-.4rem">'
+        f'{tr("Stories the families share: what is new on the farm, what they discover, and the traditions behind your dates.", "قصص تشاركها العائلات: جديد المزرعة، وما تكتشفه، والتقاليد وراء رطبك.")}</div>')
 
-names = {f["name"]: f["id"] for f in data.farms()}
-st.session_state.setdefault("journal_farm", "All farms")
-pick = st.pills("Farm", ["All farms"] + list(names), key="journal_farm", label_visibility="collapsed") or "All farms"
-
-found = data.stories(None if pick == "All farms" else names[pick])
+ids = [None] + [f["id"] for f in data.farms()]
+pick = st.pills("farm", ids, key="journal_farm", label_visibility="collapsed",
+                format_func=lambda i: tr("All farms", "كل المزارع") if i is None else L(data.farm(i), "name"))
+found = data.stories(pick)
 if not found:
-    ui.explain("This farm hasn't shared a story yet.")
+    ui.explain(tr("This farm hasn't shared a story yet.", "لم تشارك هذه المزرعة قصة بعد."))
 for s in found:
-    ui.story_card(s, "j", show_farm=pick == "All farms")
+    ui.story_card(s, "j", show_farm=pick is None)

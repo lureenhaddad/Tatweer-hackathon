@@ -11,10 +11,14 @@ data/adoptions.json
 data/updates.json
 data/notifications.json
 data/stories.json
-data/thanks.json
+data/messages.json
 data/feedback.json
 data/.*.tmp
+data/.version
 data/uploads/*
 !data/uploads/.gitkeep
 
 .DS_Store
+
+# Private settings. NEVER put this on GitHub.
+.streamlit/secrets.toml

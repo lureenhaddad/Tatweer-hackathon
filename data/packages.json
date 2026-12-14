@@ -2,53 +2,63 @@
   "packages": [
     {
       "id": "starter-pickup",
-      "name": "3 kg Starter — Self Pickup",
+      "name": "3 kg Starter · Self Pickup",
+      "name_ar": "باقة البداية 3 كغ · استلام من المزرعة",
       "price": 300,
       "kg": 3,
       "delivery": "pickup",
       "gift_box": false,
       "legacy": false,
-      "includes": ["Name tag on your palm", "Season photo updates", "3 kg of your palm's dates", "Pick up at the farm in Liwa"]
+      "includes": ["Your own palm with your name tag", "Weekly updates all season", "3 kg of your palm's dates", "Pick up at the farm in Liwa"],
+      "includes_ar": ["نخلتك الخاصة عليها اسمك", "تحديثات أسبوعية طوال الموسم", "3 كغ من رطب نخلتك", "الاستلام من المزرعة في ليوا"]
     },
     {
       "id": "starter-courier",
-      "name": "3 kg Starter — Delivered",
+      "name": "3 kg Starter · Delivered",
+      "name_ar": "باقة البداية 3 كغ · توصيل",
       "price": 300,
       "kg": 3,
       "delivery": "courier",
       "gift_box": false,
       "legacy": false,
-      "includes": ["Name tag on your palm", "Season photo updates", "3 kg of your palm's dates", "Delivered to your door"]
+      "includes": ["Your own palm with your name tag", "Weekly updates all season", "3 kg of your palm's dates", "Delivered to your door"],
+      "includes_ar": ["نخلتك الخاصة عليها اسمك", "تحديثات أسبوعية طوال الموسم", "3 كغ من رطب نخلتك", "توصيل حتى باب بيتك"]
     },
     {
       "id": "gift-box",
       "name": "3 kg Gift Box",
+      "name_ar": "صندوق هدية 3 كغ",
       "price": 300,
       "kg": 3,
       "delivery": "courier",
       "gift_box": true,
       "legacy": false,
-      "includes": ["Name tag on their palm", "Season photo updates", "3 kg of dates in a gift box", "Personal card, delivered"]
+      "includes": ["Their own palm with their name tag", "Weekly updates all season", "3 kg of dates in a gift box", "Delivered to their door"],
+      "includes_ar": ["نخلة خاصة بهم عليها اسمهم", "تحديثات أسبوعية طوال الموسم", "3 كغ من الرطب في صندوق هدية", "توصيل حتى باب بيتهم"]
     },
     {
       "id": "family-box",
       "name": "6 kg Family Box",
+      "name_ar": "صندوق العائلة 6 كغ",
       "price": 550,
       "kg": 6,
       "delivery": "courier",
       "gift_box": true,
       "legacy": false,
-      "includes": ["Name tag on the palm", "Season photo updates", "6 kg of dates in a gift box", "Delivered to the door"]
+      "includes": ["A palm with a name tag", "Weekly updates all season", "6 kg of dates in a gift box", "Delivered to the door"],
+      "includes_ar": ["نخلة عليها الاسم", "تحديثات أسبوعية طوال الموسم", "6 كغ من الرطب في صندوق هدية", "توصيل حتى الباب"]
     },
     {
       "id": "legacy",
-      "name": "6 kg Legacy — Baby Palm Planted",
+      "name": "6 kg Legacy · Baby Palm Planted",
+      "name_ar": "باقة الإرث 6 كغ · زراعة فسيلة",
       "price": 800,
       "kg": 6,
       "delivery": "courier",
       "gift_box": true,
       "legacy": true,
-      "includes": ["A baby palm planted in their name", "Its big sister's dates every season", "6 kg gift box, delivered", "Updates as the baby palm grows"]
+      "includes": ["A palm with a name tag", "A baby palm planted in this name", "6 kg gift box, delivered", "Updates as the baby palm grows"],
+      "includes_ar": ["نخلة عليها الاسم", "فسيلة تُزرع بهذا الاسم", "صندوق هدية 6 كغ مع التوصيل", "تحديثات عن نمو الفسيلة"]
     }
   ],
   "certificate": {"digital": 0, "printed": 20}

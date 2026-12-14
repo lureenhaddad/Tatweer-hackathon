@@ -1,54 +1,67 @@
-"""Farm profile: the family's story, their palms, the season, visiting and news."""
+"""Farm profile: the family's story, their dates, visiting, and their journal."""
 
 import streamlit as st
 
 from core import art, data, ui
+from core.ui import L, esc, tr
 
-o = ui.need("farm_id")
-f = data.farm(o["farm_id"])
+f = data.farm(st.session_state.get("farm_view") or "")
+if not f:
+    ui.go("explore")
 types = data.date_types()
 left = data.spots_left(f["id"])
 
-ui.top_bar("The farm", back="explore", step=1)
+ui.top_bar(tr("The farm", "المزرعة"), back_to="explore")
+ui.html(f'<div class="th-lead th-center">{tr("Meet the family who will look after your palm.", "تعرّف على العائلة التي سترعى نخلتك.")}</div>')
 
+fu = data.farmer_of(f["id"]) or {}
 ui.html(f"""
 <img class="th-photo tall" src="{ui.farm_picture(f)}" alt="">
-<div class="th-between" style="margin-top:.8rem">
-  <p class="th-t" style="font-size:1.35rem">{ui.esc(f["name"])}</p>
-</div>
-<div class="th-muted" style="margin:.1rem 0 .3rem">{ui.esc(f["name_ar"])}</div>
-<div class="th-note">{ui.icon("pin")}<span>{ui.esc(f["location"])}</span></div>
-<span class="th-chip">{ui.esc(f["family"])}</span><span class="th-chip gold">{ui.esc(f["since"])}</span>
+<p class="th-t" style="font-size:1.35rem;margin-top:.8rem">{esc(L(f, "name"))}</p>
+<div class="th-note">{ui.icon("pin")}<span>{esc(L(f, "location"))}</span></div>
+<span class="th-chip">{esc(L(f, "family"))}</span><span class="th-chip gold">{esc(L(f, "since"))}</span>
 """)
-
 with st.container(key="soft_story"):
-    ui.html(f'<div class="th-quote">{ui.esc(f["story"])}</div><div class="th-sign">— {ui.esc(f["family"])}</div>')
+    ui.html(f'<div class="th-quote">{esc(L(f, "story"))}</div>'
+            f'<div class="th-sign">— {esc(L(fu, "name") or L(f, "family"))}</div>')
 
-ui.section("Our palms", "a big sister is picked for you")
-tiles = "".join(
-    f'<div class="th-tile date"><img src="{art.data_uri(art.date_fruit_svg(types[d]["color"]))}" alt="">'
-    f'<div><b>{d}</b><small>{f["palms"][d]} palms</small><p>Harvest in {types[d]["harvest"]}</p></div></div>'
-    for d in f["dates"])
+ui.section(tr("Dates grown here", "الرطب في هذه المزرعة"), tr("swipe →", "← اسحب"))
+def tile(d):
+    n = f["palms"][d]
+    count = tr(f"{n} palms", f"{n} نخلة")
+    return (f'<div class="th-tile date"><img src="{art.data_uri(art.date_fruit_svg(types[d]["color"]))}" alt="">'
+            f'<div><b>{esc(ui.type_name(d))}</b><small>{count}</small>'
+            f'<p>{tr("Harvest in", "الحصاد في")} {esc(L(types[d], "harvest"))}</p></div></div>')
+
+
+tiles = "".join(tile(d) for d in f["dates"])
 ui.html(f'<div class="th-scroll">{tiles}</div>')
 
-ui.section("Visit the farm")
+ui.section(tr("Visit the farm", "زُر المزرعة"))
 with st.container(key="card_visit"):
-    ui.html(ui.bullet_list([("sun", ui.esc(f["visit"])), ("users", f"Questions? {ui.esc(f['farmer_contact'])}")]))
+    ui.html(ui.bullet_list([("sun", esc(L(f, "visit"))),
+                            ("users", tr("Questions? ", "أسئلة؟ ") + esc(f["farmer_contact"]))]))
 
 tales = data.stories(f["id"])
 if tales:
-    ui.section("Farm journal", "stories from the family")
+    ui.section(tr("Farm journal", "يوميات المزرعة"), tr("stories from the family", "قصص من العائلة"))
     ui.story_card(tales[0], "farm", show_farm=False)
-    if len(tales) > 1 and ui.button(f"Read all {len(tales)} stories from this farm", key="all_stories",
-                                    icon=":material/menu_book:"):
-        st.session_state.journal_farm = f["name"]
-        st.session_state.journal_back = "farm"
+    if len(tales) > 1 and ui.button(tr(f"Read all {len(tales)} stories from this farm", f"اقرأ كل القصص ({len(tales)})"),
+                                    key="all_stories", icon=":material/menu_book:"):
+        st.session_state.journal_farm = f["id"]
         ui.go("journal")
-    st.write("")
-    st.write("")
+st.write("")
+st.write("")
 
 with ui.sticky():
     ui.html(ui.spots_bar(f))
-    if ui.button("Adopt a palm here" if left else "Fully adopted this season", key="adopt", primary=True,
-                 disabled=left == 0):
+    c1, c2 = st.columns(2)
+    if c1.button(tr("Adopt here", "تبنَّ هنا"), key="adopt", type="primary", disabled=left == 0, width="stretch"):
+        ui.order().clear()
+        ui.order().update({"mode": "self", "farm_id": f["id"], "from_farm": True})
+        ui.go("dates")
+    if c2.button(tr("Gift from here", "أهدِ من هنا"), key="giftfarm", icon=":material/redeem:", disabled=left == 0,
+                 width="stretch"):
+        ui.order().clear()
+        ui.order().update({"mode": "gift", "farm_id": f["id"], "from_farm": True})
         ui.go("dates")

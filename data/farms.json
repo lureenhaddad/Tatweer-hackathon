@@ -3,25 +3,33 @@
     "Khalas": {
       "ar": "خلاص",
       "taste": "Soft and golden, with a rich caramel taste",
+      "taste_ar": "طري وذهبي، بطعم الكراميل الغني",
       "harvest": "August",
+      "harvest_ar": "أغسطس",
       "color": "#C8923B"
     },
     "Barhi": {
       "ar": "برحي",
       "taste": "Crunchy and sweet when fresh and yellow, like honey when soft",
+      "taste_ar": "مقرمش وحلو وهو أصفر طازج، وكالعسل حين يلين",
       "harvest": "July",
+      "harvest_ar": "يوليو",
       "color": "#E2B13C"
     },
     "Khenaizi": {
       "ar": "خنيزي",
       "taste": "Dark red and soft, with a deep, rich sweetness",
+      "taste_ar": "أحمر داكن وطري، بحلاوة عميقة وغنية",
       "harvest": "July",
+      "harvest_ar": "يوليو",
       "color": "#7A3B22"
     },
     "Lulu": {
       "ar": "لولو",
       "taste": "Small and round, gently sweet, perfect with gahwa",
+      "taste_ar": "صغير ومستدير، حلاوته خفيفة، ورفيق مثالي للقهوة",
       "harvest": "August",
+      "harvest_ar": "أغسطس",
       "color": "#A86A2E"
     }
   },
@@ -31,64 +39,63 @@
       "name": "Al Mansouri Family Farm",
       "name_ar": "مزرعة عائلة المنصوري",
       "location": "Liwa Oasis, Al Dhafra",
+      "location_ar": "واحة ليوا، الظفرة",
       "family": "The Al Mansouri family",
+      "family_ar": "عائلة المنصوري",
       "since": "Three generations",
+      "since_ar": "ثلاثة أجيال",
       "story": "Our grandfather planted the first palms here by hand, carrying water from the well. Today three generations of our family still care for every tree, and we pollinate each one ourselves every spring.",
+      "story_ar": "زرع جدّنا أول النخيل هنا بيديه، وكان يحمل الماء من البئر. واليوم ما زالت ثلاثة أجيال من عائلتنا ترعى كل نخلة، ونلقّحها بأنفسنا كل ربيع.",
       "dates": ["Khalas", "Barhi"],
       "palms": {"Khalas": 40, "Barhi": 25},
-      "season": {"pollination": "Feb – Mar", "harvest": "Jul – Aug"},
       "visit": "Visitors are welcome for gahwa and fresh dates. Pick up your box at the farm and meet your palm.",
+      "visit_ar": "نرحّب بالزوار على القهوة والرطب. استلم صندوقك من المزرعة وتعرّف على نخلتك.",
       "cap": 15,
       "image": "farm_mansouri.jpg",
       "art": "sunset",
-      "farmer_contact": "mansouri@thamra.ae",
-      "big_sisters": [
-        {"id": "umm-al-khair", "name": "Umm Al Khair", "name_ar": "أم الخير", "type": "Khalas", "age": 25, "capacity": 8},
-        {"id": "noor", "name": "Noor", "name_ar": "نور", "type": "Barhi", "age": 30, "capacity": 7}
-      ]
+      "farmer_contact": "mansouri@thamra.ae"
     },
     {
       "id": "hameli",
       "name": "Al Hameli Date Farm",
       "name_ar": "مزرعة الهاملي للتمور",
       "location": "Mezaira'a, Liwa",
+      "location_ar": "مزيرعة، ليوا",
       "family": "The Al Hameli family",
+      "family_ar": "عائلة الهاملي",
       "since": "Since 1978",
+      "since_ar": "منذ عام 1978",
       "story": "We farm at the edge of the great dunes, where the nights are cool and the dates ripen slowly. Our Khenaizi palms are the pride of the family, and our children help at every harvest.",
+      "story_ar": "نزرع عند طرف الكثبان الكبيرة، حيث الليالي باردة والرطب ينضج على مهل. نخيل الخنيزي فخر عائلتنا، وأطفالنا يساعدون في كل حصاد.",
       "dates": ["Khenaizi", "Khalas", "Lulu"],
       "palms": {"Khenaizi": 30, "Khalas": 20, "Lulu": 15},
-      "season": {"pollination": "Feb – Mar", "harvest": "Jul – Aug"},
-      "visit": "Come during the Liwa Date Festival season and walk through the palm rows with us.",
+      "visit": "Come during the Liwa Dates Festival season and walk through the palm rows with us.",
+      "visit_ar": "زورونا في موسم مهرجان ليوا للرطب وتمشّوا معنا بين صفوف النخيل.",
       "cap": 15,
       "image": "farm_hameli.jpg",
       "art": "dunes",
-      "farmer_contact": "hameli@thamra.ae",
-      "big_sisters": [
-        {"id": "al-ghaf", "name": "Al Ghaf", "name_ar": "الغاف", "type": "Khenaizi", "age": 28, "capacity": 6},
-        {"id": "salama", "name": "Salama", "name_ar": "سلامة", "type": "Khalas", "age": 22, "capacity": 5},
-        {"id": "durra", "name": "Durra", "name_ar": "درة", "type": "Lulu", "age": 18, "capacity": 4}
-      ]
+      "farmer_contact": "hameli@thamra.ae"
     },
     {
       "id": "binsaeed",
       "name": "Bin Saeed Oasis Farm",
       "name_ar": "مزرعة واحة بن سعيد",
       "location": "Hameem, Al Dhafra",
+      "location_ar": "حميم، الظفرة",
       "family": "The Bin Saeed family",
+      "family_ar": "عائلة بن سعيد",
       "since": "Two generations",
+      "since_ar": "جيلان",
       "story": "A small family farm with a big heart. Our mother still weaves palm fronds into baskets, and every box of dates we send is packed by hand by the family.",
+      "story_ar": "مزرعة عائلية صغيرة بقلب كبير. ما زالت والدتنا تنسج سعف النخيل سلالاً، وكل صندوق رطب نرسله تعبّئه العائلة بأيديها.",
       "dates": ["Lulu", "Barhi"],
       "palms": {"Lulu": 20, "Barhi": 18},
-      "season": {"pollination": "Feb – Mar", "harvest": "Jul – Aug"},
       "visit": "Visits by appointment. Ask us about a palm-weaving session with Umm Saeed.",
+      "visit_ar": "الزيارة بموعد مسبق. اسألونا عن جلسة سفّ الخوص مع أم سعيد.",
       "cap": 15,
       "image": "farm_binsaeed.jpg",
       "art": "oasis",
-      "farmer_contact": "binsaeed@thamra.ae",
-      "big_sisters": [
-        {"id": "hessa", "name": "Hessa", "name_ar": "حصة", "type": "Lulu", "age": 20, "capacity": 8},
-        {"id": "reem", "name": "Reem", "name_ar": "ريم", "type": "Barhi", "age": 16, "capacity": 7}
-      ]
+      "farmer_contact": "binsaeed@thamra.ae"
     }
   ]
 }

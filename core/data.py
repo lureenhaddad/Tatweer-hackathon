@@ -2,78 +2,40 @@
 
 Everything the app saves lives in small JSON files in the data/ folder.
 This file has no Streamlit code, so it can be tested on its own.
+
+Every adopter gets their OWN palm (Nakhla #id) with their name on its tag.
+Text that people read is stored in English and Arabic (fields ending in _ar).
 """
 
 import hashlib
 import json
 import os
+import random
 import secrets
 import threading
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 UPLOADS = DATA / "uploads"
 
-# ---------- the season of a date palm ----------
-# Each stage: when it happens, what the farmer does, and what the adopter should look out for.
-TIMELINE = ["Adopted", "Pollination", "Dates growing", "Harvest", "Delivered"]
-STAGE_INFO = {
-    "Adopted": {
-        "when": "Right away",
-        "icon": "🏷️",
-        "what": "The family ties a name tag on your palm and adds you to their list of adopters.",
-        "look": "A welcome photo from the farm in your Inbox.",
-    },
-    "Pollination": {
-        "when": "Feb – Mar",
-        "icon": "🌼",
-        "what": "The farmer climbs the palm and pollinates the flowers by hand, one strand at a time.",
-        "look": "Photos of the flowers and the farmer at work.",
-    },
-    "Dates growing": {
-        "when": "Apr – Jun",
-        "icon": "🟢",
-        "what": "Small green dates appear, then grow and turn yellow or red as the summer heat arrives.",
-        "look": "Photos of the date bunches changing colour.",
-    },
-    "Harvest": {
-        "when": "Jul – Aug",
-        "icon": "🧺",
-        "what": "The dates ripen into soft rutab. The family picks them and packs your box by hand.",
-        "look": "A message when your box is packed.",
-    },
-    "Delivered": {
-        "when": "Aug",
-        "icon": "📦",
-        "what": "Your box of dates is delivered, or waiting for you to collect at the farm.",
-        "look": "Enjoy your dates!",
-    },
-}
-# What a farmer can post. Some move the timeline forward, some are just news.
-UPDATE_STAGES = ["Winter care", "Pollination", "Dates growing", "Harvest", "Baby palm planted", "Farm news"]
-UPDATE_STAGES_AR = {
-    "Winter care": "العناية الشتوية",
-    "Pollination": "التلقيح",
-    "Dates growing": "نمو التمر",
-    "Harvest": "الحصاد",
-    "Baby palm planted": "زراعة الفسيلة",
-    "Farm news": "أخبار المزرعة",
-}
-STAGE_ART = {"Winter care": "care", "Pollination": "pollination", "Dates growing": "harvest",
-             "Harvest": "harvest", "Baby palm planted": "baby", "Farm news": "plain"}
-
-# The harvest box, step by step
 STATUSES = ["Adopted", "Packed", "Shipped", "Picked up"]
-STATUS_TEXT = {
-    "Adopted": "Waiting for harvest",
-    "Packed": "Packed at the farm",
-    "Shipped": "On its way to you",
-    "Picked up": "Collected from the farm",
-}
+STATUS_TEXT = {"Adopted": ("Waiting for harvest", "بانتظار الحصاد"), "Packed": ("Packed at the farm", "جاهز في المزرعة"),
+               "Shipped": ("On its way to you", "في الطريق إليك"), "Picked up": ("Collected", "تم الاستلام")}
+STORY_TYPES = {"What's new": "جديد المزرعة", "Discovery": "اكتشاف", "Tradition": "من تراثنا",
+               "Recipe": "وصفة", "Behind the scenes": "من قلب المزرعة"}
+COLOURS = {"Khalas": ("golden", "الذهبي"), "Barhi": ("yellow", "الأصفر"), "Khenaizi": ("deep red", "الأحمر الداكن"),
+           "Lulu": ("amber", "الكهرماني")}
+
+
+def now():
+    return datetime.now().isoformat(timespec="seconds")
 
 
 # ---------- reading and writing files ----------
+
+_lock = threading.Lock()   # many people can use the app at once
+
 
 def _load(name):
     path = DATA / name
@@ -81,9 +43,6 @@ def _load(name):
         return {}
     with open(path, encoding="utf-8") as f:
         return json.load(f)
-
-
-_lock = threading.Lock()   # many testers can use the app at once
 
 
 def _save(name, value):
@@ -100,6 +59,12 @@ def hash_password(password):
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
+def fill(text, values):
+    for k, v in values.items():
+        text = text.replace("{" + k + "}", str(v))
+    return text
+
+
 # ---------- users ----------
 
 def users():
@@ -107,22 +72,13 @@ def users():
 
 
 def find_user(contact):
-    """Find by email or phone."""
-    contact = contact.strip().lower()
+    contact = (contact or "").strip().lower()
     return next((u for u in users() if u["contact"].lower() == contact), None)
 
 
 def find_username(username):
-    username = username.strip().lower()
+    username = (username or "").strip().lower()
     return next((u for u in users() if u.get("username", "").lower() == username), None)
-
-
-def check_login(identifier, password):
-    """Log in with a username, or an email / phone."""
-    user = find_username(identifier) or find_user(identifier)
-    if user and user["password"] == hash_password(password):
-        return user
-    return None
 
 
 def find_token(token):
@@ -130,70 +86,78 @@ def find_token(token):
     return next((u for u in users() if token and u.get("token") == token), None)
 
 
-def set_user_flag(contact, key, value):
+def check_login(identifier, password):
+    """Log in with a username, or an email."""
+    user = find_username(identifier) or find_user(identifier)
+    if user and user["password"] == hash_password(password):
+        return user
+    return None
+
+
+def _edit_user(contact, change):
     data = _load("users.json")
     for u in data["users"]:
         if u["contact"] == contact.lower():
-            u[key] = value
+            change(u)
     _save("users.json", data)
     return find_user(contact)
 
 
-def create_user(name, username, contact, password):
+def set_user_flag(contact, key, value):
+    return _edit_user(contact, lambda u: u.__setitem__(key, value))
+
+
+def update_user_name(contact, name):
+    return set_user_flag(contact, "name", name.strip())
+
+
+def create_user(name, username, contact, password, lang="en"):
     data = _load("users.json")
     user = {
-        "name": name.strip(),
-        "username": username.strip().lower(),
-        "contact": contact.strip().lower(),
-        "password": hash_password(password),
-        "role": "customer",
-        "joined": date.today().isoformat(),
-        "token": secrets.token_urlsafe(12),
+        "name": name.strip(), "username": username.strip().lower(), "contact": contact.strip().lower(),
+        "password": hash_password(password), "role": "customer", "joined": date.today().isoformat(),
+        "token": secrets.token_urlsafe(12), "lang": lang, "tour_done": False,
     }
     data["users"].append(user)
     _save("users.json", data)
-    notify(user["contact"], "welcome", "Welcome to Thamra",
-           "Adopt a palm on a Liwa family farm and the family's updates will arrive here in your Inbox.")
-    # someone may have sent this person a palm before they had an account
-    for a in palms_for_user(user["contact"]):
+    notify(user["contact"], "welcome", "Welcome to Thamra", "أهلًا بك في ثمرة",
+           "Adopt a palm on a Liwa family farm. The family's updates about it will arrive here in your Inbox.",
+           "تبنَّ نخلة في مزرعة عائلية في ليوا، وستصلك تحديثات العائلة عنها هنا في صندوق الرسائل.")
+    for a in palms_for_user(user["contact"]):   # a palm someone sent before they had an account
         if a["mode"] == "gift":
-            notify(user["contact"], "gift", f"{a['buyer_name']} sent you a palm",
-                   f"Nakhla #{a['id']} is growing for you. Open it to meet its big sister.", a["id"])
+            notify(user["contact"], "gift", f"{a['buyer_name']} sent you a palm", f"{a['buyer_name']} أهداك نخلة",
+                   f"Nakhla #{a['id']} is growing for you.", f"النخلة رقم {a['id']} تنمو من أجلك.", a["id"])
     return user
 
 
 def change_password(contact, old, new):
-    data = _load("users.json")
-    for u in data["users"]:
-        if u["contact"] == contact.lower():
-            if u["password"] != hash_password(old):
-                return False
-            u["password"] = hash_password(new)
-    _save("users.json", data)
+    u = find_user(contact)
+    if not u or u["password"] != hash_password(old):
+        return False
+    set_user_flag(contact, "password", hash_password(new))
     return True
 
 
-def order_number(a):
-    return f"TH-{date.fromisoformat(a['created']).strftime('%y%m')}-{a['id']:04d}"
+def start_reset(contact):
+    """Forgot password: make a 6-digit code that works for 15 minutes."""
+    u = find_user(contact)
+    if not u:
+        return None
+    code = f"{random.randint(0, 999999):06d}"
+    set_user_flag(contact, "reset", {"code": code, "until": (datetime.now() + timedelta(minutes=15)).isoformat()})
+    return code
 
 
-def orders_by(contact):
-    """Everything this person paid for (their own palms and the gifts they sent)."""
-    contact = contact.lower()
-    return sorted([a for a in adoptions() if a["buyer_contact"] == contact], key=lambda a: a["id"], reverse=True)
-
-
-def update_user_name(contact, name):
-    data = _load("users.json")
-    for u in data["users"]:
-        if u["contact"] == contact.lower():
-            u["name"] = name.strip()
-    _save("users.json", data)
-    return find_user(contact)
+def finish_reset(contact, code, new_password):
+    u = find_user(contact)
+    r = (u or {}).get("reset") or {}
+    if not r or r.get("code") != code.strip() or datetime.fromisoformat(r["until"]) < datetime.now():
+        return False
+    _edit_user(contact, lambda x: (x.__setitem__("password", hash_password(new_password)), x.pop("reset", None)))
+    return True
 
 
 def liwa():
-    """The 'Discover Liwa' stories on the Home screen."""
     return _load("liwa.json")["stories"]
 
 
@@ -211,11 +175,12 @@ def date_types():
     return _load("farms.json")["date_types"]
 
 
-def big_sister(farm_id, sister_id):
-    f = farm(farm_id)
-    if not f:
-        return None
-    return next((b for b in f["big_sisters"] if b["id"] == sister_id), None)
+def farms_growing(date_type):
+    return [f for f in farms() if date_type in f["dates"]]
+
+
+def farmer_of(farm_id):
+    return next((u for u in users() if u.get("farm_id") == farm_id), None)
 
 
 def packages():
@@ -230,10 +195,15 @@ def certificate_fee(kind):
     return _load("packages.json")["certificate"].get(kind, 0)
 
 
+def order_total(package_id, certificate_kind):
+    return package(package_id)["price"] + certificate_fee(certificate_kind)
+
+
 # ---------- notifications (the Inbox) ----------
+NOTIFY_SETTING = {"update": "updates", "story": "stories", "status": "harvest", "gift": "gifts", "gift_sent": "gifts"}
+
 
 def notifications_for(contact):
-    """Newest first."""
     contact = contact.lower()
     found = [n for n in _load("notifications.json").get("notifications", []) if n["to"] == contact]
     return sorted(found, key=lambda n: n["id"], reverse=True)
@@ -243,48 +213,41 @@ def unread_count(contact):
     return sum(1 for n in notifications_for(contact) if not n["read"])
 
 
-# Which notification setting each kind of message belongs to (see Profile → Notifications)
-NOTIFY_SETTING = {"update": "updates", "story": "stories", "status": "harvest", "gift": "gifts", "gift_sent": "gifts"}
-
-
-def notify(to, kind, title, text, adoption_id=None, update_id=None):
+def notify(to, kind, title, title_ar, text, text_ar, adoption_id=None):
     u = find_user(to)
     if u and u.get("prefs", {}).get(NOTIFY_SETTING.get(kind, ""), True) is False:
-        return  # the person switched this kind of message off
+        return   # the person switched this kind of message off
     data = _load("notifications.json") or {"notifications": []}
     new_id = max([n["id"] for n in data["notifications"]] + [0]) + 1
-    data["notifications"].append({
-        "id": new_id, "to": to.lower(), "kind": kind, "title": title, "text": text,
-        "adoption_id": adoption_id, "update_id": update_id,
-        "date": date.today().isoformat(), "read": False,
-    })
+    data["notifications"].append({"id": new_id, "to": to.lower(), "kind": kind, "title": title, "title_ar": title_ar,
+                                  "text": text, "text_ar": text_ar, "adoption_id": adoption_id,
+                                  "date": date.today().isoformat(), "read": False})
     _save("notifications.json", data)
 
 
 def mark_read(contact, adoption_id=None):
-    """Mark a person's notifications as read (all of them, or only those about one palm)."""
     data = _load("notifications.json") or {"notifications": []}
-    changed = False
     for n in data["notifications"]:
-        if n["to"] == contact.lower() and not n["read"] and (adoption_id is None or n["adoption_id"] == adoption_id):
+        if n["to"] == contact.lower() and (adoption_id is None or n["adoption_id"] == adoption_id):
             n["read"] = True
-            changed = True
-    if changed:
-        _save("notifications.json", data)
+    _save("notifications.json", data)
 
 
-# ---------- adoptions ----------
+# ---------- adoptions (one palm per person) ----------
 
 def adoptions():
     return _load("adoptions.json")["adoptions"]
 
 
 def adoption(nakhla_id):
-    return next((a for a in adoptions() if a["id"] == int(nakhla_id)), None)
+    try:
+        return next((a for a in adoptions() if a["id"] == int(nakhla_id)), None)
+    except (TypeError, ValueError):
+        return None
 
 
 def adoption_by_code(code):
-    return next((a for a in adoptions() if a["code"] == code), None)
+    return next((a for a in adoptions() if code and a["code"] == code), None)
 
 
 def adoptions_for_farm(farm_id):
@@ -292,71 +255,18 @@ def adoptions_for_farm(farm_id):
 
 
 def spots_left(farm_id):
-    f = farm(farm_id)
-    return max(0, f["cap"] - len(adoptions_for_farm(farm_id)))
+    return max(0, farm(farm_id)["cap"] - len(adoptions_for_farm(farm_id)))
 
 
-def assign_big_sister(farm_id, date_type):
-    """Pick the big sister of this date type with the most room left."""
-    f = farm(farm_id)
-    taken = {}
-    for a in adoptions_for_farm(farm_id):
-        taken[a["big_sister_id"]] = taken.get(a["big_sister_id"], 0) + 1
-    options = [b for b in f["big_sisters"] if b["type"] == date_type]
-    options.sort(key=lambda b: b["capacity"] - taken.get(b["id"], 0), reverse=True)
-    return options[0] if options else f["big_sisters"][0]
+def next_palm_number():
+    return max([a["id"] for a in adoptions()] + [0]) + 1
 
 
-def create_adoption(order):
-    """Turn the choices from the backpack into a saved adoption.
-
-    order needs: buyer_name, buyer_contact, mode ('self' or 'gift'), farm_id, date_type, package_id,
-    owner_name, and for gifts: owner_contact, occasion, message, send_when.
-    """
-    data = _load("adoptions.json")
-    sister = assign_big_sister(order["farm_id"], order["date_type"])
-    new_id = max([a["id"] for a in data["adoptions"]] + [0]) + 1
-    gift = order["mode"] == "gift"
-    record = {
-        "id": new_id,
-        "code": secrets.token_urlsafe(6),
-        "created": date.today().isoformat(),
-        "buyer_name": order["buyer_name"],
-        "buyer_contact": order["buyer_contact"].lower(),
-        "owner_name": order["owner_name"],
-        "owner_contact": (order["owner_contact"] if gift else order["buyer_contact"]).strip().lower(),
-        "mode": order["mode"],
-        "occasion": order.get("occasion", "") if gift else "",
-        "message": order.get("message", "") if gift else "",
-        "send_when": order.get("send_when", "Now") if gift else "",
-        "farm_id": order["farm_id"],
-        "big_sister_id": sister["id"],
-        "date_type": order["date_type"],
-        "package_id": order["package_id"],
-        "certificate": order.get("certificate", "digital"),
-        "address": order.get("address", ""),
-        "status": "Adopted",
-        "baby_planted": None,
-    }
-    data["adoptions"].append(record)
-    _save("adoptions.json", data)
-
-    f = farm(order["farm_id"])
-    if gift:
-        notify(record["buyer_contact"], "gift_sent", f"Your gift to {record['owner_name']} is on its way",
-               f"Nakhla #{new_id} at {f['name']}. You'll see when they open it in My palms → Gifts I sent.", new_id)
-        if find_user(record["owner_contact"]):
-            notify(record["owner_contact"], "gift", f"{record['buyer_name']} sent you a palm",
-                   f"Nakhla #{new_id} is growing for you at {f['name']}. Open it to meet its big sister.", new_id)
-    else:
-        notify(record["owner_contact"], "adopted", f"Nakhla #{new_id} is yours",
-               f"Your palm's big sister is {sister['name']} at {f['name']}. The family's photos will arrive here.",
-               new_id)
-    return record
+def order_number(a):
+    return f"TH-{date.fromisoformat(a['created']).strftime('%y%m')}-{a['id']:04d}"
 
 
 def palms_for_user(contact):
-    """Palms this person owns: adopted for themselves or received as a gift."""
     contact = contact.lower()
     return [a for a in adoptions() if a["owner_contact"] == contact]
 
@@ -366,144 +276,122 @@ def gifts_sent_by(contact):
     return [a for a in adoptions() if a["buyer_contact"] == contact and a["mode"] == "gift"]
 
 
+def orders_by(contact):
+    contact = contact.lower()
+    return sorted([a for a in adoptions() if a["buyer_contact"] == contact], key=lambda a: a["id"], reverse=True)
+
+
+def create_adoption(order):
+    data = _load("adoptions.json")
+    new_id = max([a["id"] for a in data["adoptions"]] + [0]) + 1
+    gift = order["mode"] == "gift"
+    record = {
+        "id": new_id, "code": secrets.token_urlsafe(6), "created": date.today().isoformat(), "created_at": now(),
+        "buyer_name": order["buyer_name"], "buyer_contact": order["buyer_contact"].lower(),
+        "owner_name": order["owner_name"].strip(),
+        "owner_contact": (order["owner_contact"] if gift else order["buyer_contact"]).strip().lower(),
+        "mode": order["mode"], "occasion": order.get("occasion", "") if gift else "",
+        "message": order.get("message", "") if gift else "", "send_when": order.get("send_when", "Now") if gift else "",
+        "farm_id": order["farm_id"], "date_type": order["date_type"], "package_id": order["package_id"],
+        "certificate": order.get("certificate", "digital"), "cert_lang": order.get("cert_lang", "en"),
+        "address": order.get("address", ""), "status": "Adopted", "baby_planted": None, "journey": [],
+    }
+    data["adoptions"].append(record)
+    _save("adoptions.json", data)
+    f = farm(order["farm_id"])
+    if gift:
+        notify(record["buyer_contact"], "gift_sent", f"Your gift to {record['owner_name']} is on its way",
+               f"هديتك إلى {record['owner_name']} في الطريق",
+               f"Nakhla #{new_id} at {f['name']}. You'll see when they open it in My palms.",
+               f"النخلة رقم {new_id} في {f['name_ar']}. سترى متى يفتحها في «نخيلي».", new_id)
+        if find_user(record["owner_contact"]):
+            notify(record["owner_contact"], "gift", f"{record['buyer_name']} sent you a palm",
+                   f"{record['buyer_name']} أهداك نخلة", f"Nakhla #{new_id} is growing for you at {f['name']}.",
+                   f"النخلة رقم {new_id} تنمو من أجلك في {f['name_ar']}.", new_id)
+    else:
+        notify(record["owner_contact"], "adopted", f"Nakhla #{new_id} is yours", f"النخلة رقم {new_id} أصبحت لك",
+               f"Your {record['date_type']} palm at {f['name']} has your name on it. The family's updates will arrive here.",
+               f"نخلتك في {f['name_ar']} تحمل اسمك الآن. ستصلك تحديثات العائلة هنا.", new_id)
+    return record
+
+
 def set_status(nakhla_id, status):
     data = _load("adoptions.json")
     for a in data["adoptions"]:
         if a["id"] == int(nakhla_id) and a["status"] != status:
             a["status"] = status
-            notify(a["owner_contact"], "status", f"Harvest box: {STATUS_TEXT[status]}",
-                   f"Your box from Nakhla #{a['id']} is now: {STATUS_TEXT[status].lower()}.", a["id"])
+            en, ar = STATUS_TEXT[status]
+            notify(a["owner_contact"], "status", f"Harvest box: {en}", f"صندوق الحصاد: {ar}",
+                   f"Your box from Nakhla #{a['id']} is now: {en.lower()}.",
+                   f"صندوقك من النخلة رقم {a['id']}: {ar}.", a["id"])
     _save("adoptions.json", data)
 
 
-# ---------- farmer updates ----------
+# ---------- the season's updates ----------
+# Each palm gets about 28 weekly updates (care, farm life and big moments), written for that palm
+# and matching its package. In the prototype, "Check for new updates" delivers the next one.
 
-def updates():
-    return _load("updates.json")["updates"]
-
-
-def updates_for(farm_id, sister_id):
-    """Updates on this big sister, plus farm-wide news. Newest first."""
-    found = [
-        u for u in updates()
-        if u["farm_id"] == farm_id and (u["big_sister_id"] in (sister_id, "all"))
-    ]
-    return sorted(found, key=lambda u: (u["date"], u["id"]), reverse=True)
-
-
-def add_update(farm_id, sister_id, stage, note, image_bytes=None, image_name=None, by=""):
-    """A farmer posts an update. Every adopter of that palm gets it in their Inbox."""
-    data = _load("updates.json")
-    new_id = max([u["id"] for u in data["updates"]] + [0]) + 1
-    image = None
-    if image_bytes:
-        suffix = Path(image_name or "photo.jpg").suffix.lower() or ".jpg"
-        image = f"update_{new_id}{suffix}"
-        UPLOADS.mkdir(parents=True, exist_ok=True)
-        (UPLOADS / image).write_bytes(image_bytes)
-    record = {
-        "id": new_id,
-        "farm_id": farm_id,
-        "big_sister_id": sister_id,
-        "stage": stage,
-        "note": note.strip(),
-        "date": date.today().isoformat(),
-        "image": image,
-        "art": STAGE_ART.get(stage, "plain"),  # drawn picture shown when there is no photo
-        "by": by,
-        "posted_at": datetime.now().isoformat(timespec="seconds"),
-    }
-    data["updates"].append(record)
-    _save("updates.json", data)
-
-    f = farm(farm_id)
-    reached = []
-    for a in adoptions_for_farm(farm_id):
-        if sister_id in ("all", a["big_sister_id"]):
-            reached.append(a)
-            notify(a["owner_contact"], "update", f"{stage} · {f['name']}", note.strip(), a["id"], new_id)
-
-    # Planting a baby palm is recorded on the Legacy adoptions of that big sister
-    if stage == "Baby palm planted":
-        adopt = _load("adoptions.json")
-        for a in adopt["adoptions"]:
-            if a["farm_id"] == farm_id and a["big_sister_id"] == sister_id and package(a["package_id"])["legacy"]:
-                a["baby_planted"] = a["baby_planted"] or date.today().isoformat()
-        _save("adoptions.json", adopt)
-    return len(reached)
-
-
-# ---------- the season's updates, as a story ----------
-# For the prototype, each tap on "Check for updates" shows the next update the family
-# would send during the season. Only the steps that match the person's package are used.
-
-def journey_steps(a):
-    """The updates this palm will get this season, in order, written for this person."""
+def _palm_values(a, lang):
     f = farm(a["farm_id"])
-    b = big_sister(a["farm_id"], a["big_sister_id"])
     p = package(a["package_id"])
     t = date_types()[a["date_type"]]
-    farmer = next((u["name"] for u in users() if u.get("farm_id") == f["id"]), f["family"])
-    first = farmer.split()[0]
-    owner = a["owner_name"].split()[0]
-    colour = {"Khalas": "golden", "Barhi": "yellow", "Khenaizi": "deep red", "Lulu": "amber"}.get(a["date_type"], "golden")
-    box = f'{p["kg"]} kg of {a["date_type"]} dates' + (", in a gift box" if p["gift_box"] else "")
-    if a.get("certificate") == "printed":
-        box += ", with your printed certificate"
-    steps = [
-        ("tag", "Your name is on your palm", "Day 1",
-         f"{first} tied a name tag reading “{owner} · Nakhla #{a['id']}” on {b['name']}, your big sister palm. "
-         f"From today, her season is yours to follow."),
-        ("care", "Winter care", "December",
-         f"The family cleared the old fronds from {b['name']} and gave her a deep watering. "
-         f"Strong roots in winter mean sweeter dates in summer."),
-        ("pollination", "Pollinated by hand", "February",
-         f"{first} climbed {b['name']} and pollinated her flowers by hand, one strand at a time. "
-         f"Every date in your box starts here."),
-    ]
-    if p["legacy"]:
-        steps.append(("baby", "A new palm in your name", "March",
-                      f"An offshoot of {b['name']} was planted beside her, with a tag that reads “{owner}”. "
-                      f"It will keep growing on the farm for years to come."))
-    steps += [
-        ("forming", "Your dates are forming", "April",
-         f"Small green dates have appeared on {b['name']}. Over the next weeks they will grow "
-         f"and slowly change colour."),
-        ("ripening", f"Turning {colour}", "June",
-         f"Your {a['date_type']} dates are turning {colour}. The family has covered the bunches "
-         f"with nets to protect them from birds."),
-        ("harvest", "Harvest day", t["harvest"],
-         f"The dates are ripe. {first} picked your share from {b['name']} this morning, at first light "
-         f"before the heat."),
-        ("packed", "Your box is packed", t["harvest"],
-         f"{box}, packed by hand at {f['name']}."),
-    ]
-    if p["delivery"] == "courier":
-        where = a.get("address") or "your address"
-        steps.append(("delivery", "On its way to you", t["harvest"],
-                      f"Your box has left Liwa and is on its way to {where}. Enjoy your dates!"))
+    fu = farmer_of(f["id"]) or {"name": f["family"], "name_ar": f["family_ar"]}
+    ar = lang == "ar"
+    farmer = (fu.get("name_ar") if ar else fu["name"]).split()[0]
+    colour = COLOURS.get(a["date_type"], ("golden", "الذهبي"))[1 if ar else 0]
+    if ar:
+        box = f"{p['kg']} كغ من رطب {t['ar']}" + (" في صندوق هدية" if p["gift_box"] else "")
+        if a.get("certificate") == "printed":
+            box += " مع شهادتك المطبوعة"
     else:
-        steps.append(("pickup", "Ready to collect", t["harvest"],
-                      f"Your box is waiting for you at {f['name']}. Drop by any day this week. "
-                      f"The family will have gahwa ready."))
-    return [{"key": k, "title": ti, "when": w, "text": tx, "by": farmer} for k, ti, w, tx in steps]
+        box = f"{p['kg']} kg of {a['date_type']} dates" + (", in a gift box" if p["gift_box"] else "")
+        if a.get("certificate") == "printed":
+            box += ", with your printed certificate"
+    return {"owner": a["owner_name"].split()[0], "farmer": farmer, "n": a["id"],
+            "type": t["ar"] if ar else a["date_type"], "colour": colour, "farm": f["name_ar"] if ar else f["name"],
+            "box": box, "address": a.get("address") or ("عنوانك" if ar else "your address"),
+            "harvest": t["harvest_ar"] if ar else t["harvest"]}
 
 
-def journey(a):
-    """Updates already received (in order) and how many there are in the whole season."""
-    steps = {s["key"]: s for s in journey_steps(a)}
+def season_steps(a):
+    """The updates this palm will get this season, in order, in both languages."""
+    p = package(a["package_id"])
+    out = []
+    for s in _load("season.json")["updates"]:
+        only = s.get("only")
+        if only == "legacy" and not p["legacy"]:
+            continue
+        if only in ("courier", "pickup") and p["delivery"] != only:
+            continue
+        en, ar = _palm_values(a, "en"), _palm_values(a, "ar")
+        out.append(dict(s, title=fill(s["title"], en), title_ar=fill(s["title_ar"], ar), text=fill(s["text"], en),
+                        text_ar=fill(s["text_ar"], ar), month=fill(s["month"], en), month_ar=fill(s["month_ar"], ar)))
+    return out
+
+
+def quick_updates():
+    return _load("season.json")["quick"]
+
+
+def feed(a):
+    """Every update this palm has received, oldest first: the season story plus the farmer's own posts."""
+    steps = {s["key"]: s for s in season_steps(a)}
+    fu = farmer_of(a["farm_id"]) or {}
     got = []
-    for r in a.get("journey", []):
+    for i, r in enumerate(a.get("journey", [])):
         if r["key"] in steps:
-            got.append(dict(steps[r["key"]], at=r["at"], kind="story"))
-    # live posts the farmer made from the farmer app after this palm was adopted
+            got.append(dict(steps[r["key"]], at=r["at"], week=i + 1, source="season",
+                            by=fu.get("name", ""), by_ar=fu.get("name_ar", fu.get("name", ""))))
+    since = a.get("created_at") or a["created"]
     for u in updates():
-        if u.get("posted_at") and u["farm_id"] == a["farm_id"] and u["big_sister_id"] in ("all", a["big_sister_id"]) \
-                and u["date"] >= a["created"]:
-            got.append({"key": "post", "title": u["stage"], "when": u["date"], "text": u["note"], "by": u["by"],
-                        "at": u["posted_at"], "kind": "post", "update": u})
+        if u["farm_id"] != a["farm_id"] or u.get("posted_at", u["date"]) < since:
+            continue
+        tgt = u.get("target", "all")
+        if tgt == "all" or tgt == f"type:{a['date_type']}" or tgt == f"palm:{a['id']}":
+            got.append(dict(u, at=u.get("posted_at", u["date"]), source="farmer", key=f"post{u['id']}",
+                            month=u["date"], month_ar=u["date"]))
     got.sort(key=lambda g: g["at"])
-    return got, len(steps)
+    return got
 
 
 def reveal_next(nakhla_id):
@@ -511,57 +399,105 @@ def reveal_next(nakhla_id):
     data = _load("adoptions.json")
     a = next(x for x in data["adoptions"] if x["id"] == int(nakhla_id))
     done = {r["key"] for r in a.get("journey", [])}
-    nxt = next((s for s in journey_steps(a) if s["key"] not in done), None)
+    nxt = next((s for s in season_steps(a) if s["key"] not in done), None)
     if not nxt:
         return None
-    a.setdefault("journey", []).append({"key": nxt["key"], "at": datetime.now().isoformat(timespec="seconds")})
+    a.setdefault("journey", []).append({"key": nxt["key"], "at": now()})
     if nxt["key"] == "baby":
         a["baby_planted"] = date.today().isoformat()
-    if nxt["key"] in ("packed", "delivery"):
-        a["status"] = {"packed": "Packed", "delivery": "Shipped"}[nxt["key"]]
+    if nxt.get("status"):
+        a["status"] = nxt["status"]
     _save("adoptions.json", data)
-    notify(a["owner_contact"], "update", f"Nakhla #{a['id']} · {nxt['title']}", nxt["text"], a["id"])
+    notify(a["owner_contact"], "update", f"Nakhla #{a['id']} · {nxt['title']}", f"النخلة رقم {a['id']} · {nxt['title_ar']}",
+           nxt["text"], nxt["text_ar"], a["id"])
     return nxt
 
 
-def current_stage(a):
-    """Where this palm is on the season timeline."""
-    if a["status"] in ("Shipped", "Picked up"):
-        return "Delivered"
-    if a["status"] == "Packed":
-        return "Harvest"
-    reached = 0
-    for u in updates_for(a["farm_id"], a["big_sister_id"]):
-        if u["stage"] in TIMELINE:
-            reached = max(reached, TIMELINE.index(u["stage"]))
-    return TIMELINE[reached]
+def palm_check(a):
+    """A quick health card: last watered, week of the season, what's next, days to harvest."""
+    items = feed(a)
+    steps = season_steps(a)
+    done = {r["key"] for r in a.get("journey", [])}
+    last_water = next((g for g in reversed(items) if g.get("water")), None)
+    nxt = next((s for s in steps if s["key"] not in done and s["kind"] == "milestone"), None)
+    return {"week": len(a.get("journey", [])), "total_weeks": len(steps), "last_water": last_water,
+            "next": nxt, "updates": len(items), "last": items[-1] if items else None}
 
 
-def next_palm_number():
-    return max([a["id"] for a in adoptions()] + [0]) + 1
+# ---------- farmer posts ----------
+
+def updates():
+    return _load("updates.json").get("updates", [])
 
 
-def order_total(package_id, certificate_kind):
-    return package(package_id)["price"] + certificate_fee(certificate_kind)
+def add_update(farm_id, target, title, title_ar, text, text_ar, art="plain", image_bytes=None, image_name=None,
+               by="", by_ar="", water=False):
+    """A farmer posts an update to one palm ('palm:12'), one date type ('type:Khalas') or the whole farm ('all').
+    Each matching adopter gets it in their Inbox and on their palm's page. Returns how many palms it reached."""
+    data = _load("updates.json") or {"updates": []}
+    new_id = max([u["id"] for u in data["updates"]] + [0]) + 1
+    image = None
+    if image_bytes:
+        suffix = Path(image_name or "photo.jpg").suffix.lower() or ".jpg"
+        image = f"update_{new_id}{suffix}"
+        UPLOADS.mkdir(parents=True, exist_ok=True)
+        (UPLOADS / image).write_bytes(image_bytes)
+    data["updates"].append({"id": new_id, "farm_id": farm_id, "target": target, "title": title, "title_ar": title_ar,
+                            "text": text.strip(), "text_ar": (text_ar or text).strip(), "art": art, "image": image,
+                            "by": by, "by_ar": by_ar or by, "water": water, "date": date.today().isoformat(),
+                            "posted_at": now()})
+    _save("updates.json", data)
+    reached = [a for a in adoptions_for_farm(farm_id)
+               if target == "all" or target == f"type:{a['date_type']}" or target == f"palm:{a['id']}"]
+    for a in reached:
+        notify(a["owner_contact"], "update", f"Nakhla #{a['id']} · {title}", f"النخلة رقم {a['id']} · {title_ar}",
+               text.strip(), (text_ar or text).strip(), a["id"])
+    return len(reached)
 
 
-def season_value(farm_id):
-    """Money the farm receives this season (before the farm's own costs)."""
-    return sum(order_total(a["package_id"], a["certificate"]) for a in adoptions_for_farm(farm_id))
+def last_update_days(a):
+    items = feed(a)
+    if not items:
+        return None
+    last = datetime.fromisoformat(items[-1]["at"][:19] if "T" in items[-1]["at"] else items[-1]["at"] + "T00:00:00")
+    return (datetime.now() - last).days
 
 
-# ---------- the farm journal: stories farmers share with everyone ----------
+# ---------- messages from adopters to the farm ----------
 
-STORY_TYPES = ["What's new", "Discovery", "Tradition", "Recipe", "Behind the scenes"]
+def messages_for_farm(farm_id):
+    found = [m for m in _load("messages.json").get("messages", []) if m["farm_id"] == farm_id]
+    return sorted(found, key=lambda m: m["id"], reverse=True)
 
+
+def messages_for_palm(nakhla_id):
+    return [m for m in _load("messages.json").get("messages", []) if m["adoption_id"] == int(nakhla_id)]
+
+
+def add_message(a, from_name, text):
+    data = _load("messages.json") or {"messages": []}
+    new_id = max([m["id"] for m in data["messages"]] + [0]) + 1
+    data["messages"].append({"id": new_id, "farm_id": a["farm_id"], "adoption_id": a["id"], "from_name": from_name,
+                             "text": text.strip(), "date": date.today().isoformat(), "read": False})
+    _save("messages.json", data)
+
+
+def mark_messages_read(nakhla_id):
+    data = _load("messages.json") or {"messages": []}
+    for m in data["messages"]:
+        if m["adoption_id"] == int(nakhla_id):
+            m["read"] = True
+    _save("messages.json", data)
+
+
+# ---------- the farm journal ----------
 
 def stories(farm_id=None):
-    """Newest first. All farms, or one farm."""
     found = [s for s in _load("stories.json").get("stories", []) if farm_id in (None, s["farm_id"])]
     return sorted(found, key=lambda s: (s["date"], s["id"]), reverse=True)
 
 
-def add_story(farm_id, title, kind, text, image_bytes=None, image_name=None, by=""):
+def add_story(farm_id, title, kind, text, image_bytes=None, image_name=None, by="", by_ar=""):
     data = _load("stories.json") or {"stories": []}
     new_id = max([s["id"] for s in data["stories"]] + [0]) + 1
     image = None
@@ -570,15 +506,14 @@ def add_story(farm_id, title, kind, text, image_bytes=None, image_name=None, by=
         image = f"story_{new_id}{suffix}"
         UPLOADS.mkdir(parents=True, exist_ok=True)
         (UPLOADS / image).write_bytes(image_bytes)
-    data["stories"].append({
-        "id": new_id, "farm_id": farm_id, "title": title.strip(), "kind": kind, "text": text.strip(),
-        "image": image, "art": {"Recipe": "gahwa", "Tradition": "weaving", "Discovery": "drip"}.get(kind, "sunset"),
-        "date": date.today().isoformat(), "by": by, "likes": [],
-    })
+    data["stories"].append({"id": new_id, "farm_id": farm_id, "title": title.strip(), "title_ar": title.strip(),
+                            "kind": kind, "text": text.strip(), "text_ar": text.strip(), "image": image,
+                            "art": {"Recipe": "gahwa", "Tradition": "weaving", "Discovery": "drip"}.get(kind, "sunset"),
+                            "date": date.today().isoformat(), "by": by, "by_ar": by_ar or by, "likes": []})
     _save("stories.json", data)
     f = farm(farm_id)
     for contact in {a["owner_contact"] for a in adoptions_for_farm(farm_id)}:
-        notify(contact, "story", f"New story from {f['name']}", title.strip())
+        notify(contact, "story", f"New story from {f['name']}", f"قصة جديدة من {f['name_ar']}", title, title)
     return new_id
 
 
@@ -586,26 +521,8 @@ def toggle_like(story_id, contact):
     data = _load("stories.json")
     for s in data["stories"]:
         if s["id"] == story_id:
-            if contact in s["likes"]:
-                s["likes"].remove(contact)
-            else:
-                s["likes"].append(contact)
+            s["likes"].remove(contact) if contact in s["likes"] else s["likes"].append(contact)
     _save("stories.json", data)
-
-
-# ---------- thank-you notes from adopters to the farm ----------
-
-def thanks_for(farm_id):
-    found = [t for t in _load("thanks.json").get("thanks", []) if t["farm_id"] == farm_id]
-    return sorted(found, key=lambda t: t["id"], reverse=True)
-
-
-def add_thanks(a, from_name, text):
-    data = _load("thanks.json") or {"thanks": []}
-    new_id = max([t["id"] for t in data["thanks"]] + [0]) + 1
-    data["thanks"].append({"id": new_id, "farm_id": a["farm_id"], "adoption_id": a["id"],
-                           "from_name": from_name, "text": text.strip(), "date": date.today().isoformat()})
-    _save("thanks.json", data)
 
 
 # ---------- tester feedback (for the team) ----------
@@ -621,3 +538,7 @@ def add_feedback(user, stars, liked, confusing):
                              "stars": stars, "liked": liked.strip(), "confusing": confusing.strip(),
                              "date": date.today().isoformat()})
     _save("feedback.json", data)
+
+
+def season_value(farm_id):
+    return sum(order_total(a["package_id"], a["certificate"]) for a in adoptions_for_farm(farm_id))

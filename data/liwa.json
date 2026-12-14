@@ -2,29 +2,33 @@
   "stories": [
     {
       "title": "The Liwa Oasis",
-      "ar": "واحة ليوا",
+      "title_ar": "واحة ليوا",
       "text": "A crescent of villages and palm groves that stretches over 100 km along the edge of the Empty Quarter, the world's largest sand desert.",
+      "text_ar": "هلالٌ من القرى وبساتين النخيل يمتد أكثر من 100 كم على طرف الربع الخالي، أكبر صحراء رملية في العالم.",
       "image": "liwa_oasis.jpg",
       "art": "oasis"
     },
     {
       "title": "Liwa Dates Festival",
-      "ar": "مهرجان ليوا للرطب",
+      "title_ar": "مهرجان ليوا للرطب",
       "text": "Every July, Liwa celebrates the harvest. Farmers compete for the finest rutab, and visitors taste dates fresh from the palm.",
+      "text_ar": "في كل يوليو تحتفل ليوا بالحصاد. يتنافس المزارعون على أجود الرطب، ويتذوق الزوار التمر طازجًا من النخلة.",
       "image": "liwa_festival.jpg",
       "art": "sunset"
     },
     {
       "title": "Tal Moreeb",
-      "ar": "تل مرعب",
+      "title_ar": "تل مرعب",
       "text": "South of the oasis rises Moreeb Dune, the tallest in the UAE. Watch the sunset paint the sand gold and red.",
+      "text_ar": "جنوب الواحة يرتفع تل مرعب، أعلى كثيب في الإمارات. شاهد الغروب وهو يلوّن الرمال بالذهبي والأحمر.",
       "image": "liwa_moreeb.jpg",
       "art": "dunes"
     },
     {
       "title": "The palm in Emirati life",
-      "ar": "النخلة",
+      "title_ar": "النخلة في حياة الإماراتيين",
       "text": "For generations the palm gave families food, shade, and fronds for weaving baskets, mats, and the walls of their homes.",
+      "text_ar": "على مدى أجيال منحت النخلةُ العائلاتِ الغذاءَ والظلَّ، والسعفَ لنسج السلال والحصير وجدران البيوت.",
       "image": "liwa_palm.jpg",
       "art": "weaving"
     }
