@@ -1,6 +1,9 @@
 """The first thing people see: the intro film over the whole screen, with music,
 a Skip button and a sound button (no pause or seek). Then they choose their language."""
 
+import base64
+from pathlib import Path
+
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -8,6 +11,12 @@ from core import ui
 
 ss = st.session_state
 step = ss.setdefault("intro_step", "video")
+
+
+@st.cache_data
+def film_page():
+    video = Path(__file__).resolve().parents[1] / "static" / "intro.mp4"
+    return FILM.replace("__VIDEO__", base64.b64encode(video.read_bytes()).decode())
 
 
 def finish(code):
@@ -32,8 +41,8 @@ FILM = """
   @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,.55);} 50% { box-shadow: 0 0 0 10px rgba(255,255,255,0);} }
   #bar { position: fixed; left: 0; bottom: 0; height: 4px; background: #E3B44C; width: 0; z-index: 5; }
 </style></head><body>
-<video id="bg" src="/app/static/intro.mp4" playsinline webkit-playsinline muted preload="auto"></video>
-<video id="v" src="/app/static/intro.mp4" playsinline webkit-playsinline preload="auto"></video>
+<video id="bg" playsinline webkit-playsinline muted preload="auto"></video>
+<video id="v" playsinline webkit-playsinline preload="auto"></video>
 <button class="btn" id="sound">🔇</button>
 <button class="btn" id="skip">Skip · تخطَّ</button>
 <div id="bar"></div>
@@ -49,6 +58,11 @@ FILM = """
     if (b) b.click();
   }
   function showSound() { snd.textContent = v.muted ? "🔇" : "🔊"; snd.classList.toggle("pulse", v.muted); }
+  // The film is packed into the page, so it doesn't depend on the web address the app is served from.
+  const raw = atob("__VIDEO__");
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  v.src = bg.src = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
   // Try with music first. Phones block sound until the person taps, so then play muted and offer the sound button.
   v.muted = false;
   v.play().then(showSound).catch(() => { v.muted = true; v.play().catch(() => {}); showSound(); });
@@ -70,7 +84,7 @@ if step == "video":
         height: 100dvh !important; z-index: 5000; border: 0; }
       .st-key-intro_done { position: fixed; left: -9999px; }
     </style>""", unsafe_allow_html=True)
-    components.html(FILM, height=600)
+    components.html(film_page(), height=600)
     if st.button("next", key="intro_done"):
         ss.intro_step = "lang"
         st.rerun()
