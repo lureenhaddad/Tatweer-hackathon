@@ -1,14 +1,65 @@
-# Thamra · ثمرة
+# Thamra 🌴
 
-**Adopt a date palm on a Liwa family farm.** Thamra is our project for the Tatweer Hackathon (Track 2: From visitors to opportunity).
+**Adopt a palm. Meet a family. Stay connected to Al Dhafra all year.**
 
-Visitors to Al Dhafra can adopt a date palm on a small Liwa family farm, or gift one to someone they love. Every adopter gets **their own palm** with a name tag, like "Sara · Nakhla #12". They get weekly updates from the farmer all season, an adoption certificate (English or Arabic), and a box of the palm's dates at harvest. The Legacy package also plants a baby palm next to their palm, in their name. Farmers have their own app: messages from adopters come first, then every adopted palm grouped by date type, with one-tap updates.
+## About
 
-The whole app works in **Arabic and English** (Arabic is right to left).
+Thamra (ثمرة, "fruit") is a mobile-friendly web app that turns a single visit to the Liwa Festival into a year-long connection with an Al Dhafra farming family.
 
-Team **Ctrl + Green**: Gomana Mohamed Saleh (leader), Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad.
+## The Problem
 
-> Payment is in test mode (nobody is charged), and data is saved in small JSON files on the computer that runs the app.
+The festival takes place in winter; however, the date harvest happens in summer, so visitors leave before there is anything to buy, and farmers miss out on income when their audience is largest.
+
+## Our Solution: Adopt a Palm
+
+Thamra fixes this with *Adopt a Palm*. Each participating farm stall displays a QR code that visitors scan to discover the family's story, their farm, and the date varieties they grow, and then adopt a mature palm for the season. Adoption isn't limited to the festival: **palms can be adopted all year round**, so anyone can join at any time, whether or not they visited Liwa.
+
+## How It Works
+
+Throughout the year, adopters receive photo and video updates from the farm: from pollination and first fruit to ripening and harvest. At harvest, the dates from their own palm are delivered in a box carrying the family's name, and adopters are invited back for a harvest visit or the Liwa Date Festival.
+
+## Explore and Gift
+
+A seasonal calendar shows what is in season in Al Dhafra each month so visitors can keep ordering all year, while those who didn't meet a farm can browse by date variety, taste, location, and story. Palms can also be adopted as gifts for loved ones.
+
+## Why It Matters
+
+Thamra is a partnership with the community: farmers earn income before the harvest and gain loyal customers, visitors connect with the people behind their dates, and Al Dhafra's heritage is shared well beyond the festival grounds.
+
+--- 
+Team **Thamra**: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad.
+
+> This is a working prototype for testing and the demo. Payment is pretend, and data is saved in small JSON files on the laptop that runs it.
+
+---
+
+## Packages
+
+Adopters choose a package for themselves or as a gift. The options shown depend on who the palm is for.
+
+| Package | For me | As a gift | Dates | Delivery | Price (AED) |
+|---|:---:|:---:|:---:|---|---:|
+| **3 kg Starter, Self Pickup** | ✅ | | 3 kg | Collect at the farm | 300 |
+| **3 kg Starter, Courier Delivery** | ✅ | | 3 kg | Courier to your door | 300 |
+| **3 kg Gift Box** | | ✅ | 3 kg | Sent to your loved one in a gift box with a note card | 300 |
+| **6 kg Family / Gift Box** ⭐ *Best value* | ✅ | ✅ | 6 kg | Delivered in a gift box | 550 |
+| **6 kg Legacy** 🌱 | ✅ | ✅ | 6 kg | Delivered, plus a baby palm planted in your name | 800 |
+
+**Certificate:** every adoption comes with a certificate. A digital one is free and arrives right away, and a printed one costs +AED 20 and comes with the dates.
+
+Every box carries the family's name, and adopters receive photo and video updates from the farm throughout the season.
+
+## Costs
+
+### Farmer Budget
+
+Each adoption is priced by package, from AED 300 (3 kg starter) to AED 800 (6 kg Legacy with a baby palm planted). From each price we subtract the dates (valued at AED 25/kg), packaging (AED 16 standard, AED 28 gift), care, harvest and youth media (AED 28), courier delivery (AED 25, free for farm pickup) and a ~3% payment fee. What remains is the farmer's profit, from AED 135 to AED 302.50 per adoption. At the cap of 15 adoptions per farm, which keeps updates personal, a farm collects about AED 6,750 in gross revenue against AED 3,610.50 in direct package and delivery costs and a fixed AED 450 for festival setup and farm prep. That leaves a net profit of about AED 2,689.50 per farm before Thamra's 10% commission (AED 675), so the family keeps **about AED 2,014.50 (roughly 30% of revenue)**. Half of the revenue (AED 3,375) is paid upfront after the festival, so families have cash before summer, and the rest is paid at harvest.
+
+### Running Costs
+
+Thamra earns through a 10% commission on adoption sales, taken per farm, per season. Our estimated yearly running costs total **AED 7,900**: AED 1,200 for hosting and the database, AED 100 for the domain, AED 600 for emails and notifications, and AED 6,000 for part-time support and farm onboarding. A full farm (15 adoptions) generates AED 675 in commission, so Thamra covers its yearly costs with **12 full farms** (AED 7,900 ÷ AED 675 ≈ 11.7), which keeps the model sustainable at a small scale.
+
+**Costs:** our estimated farmer budget and Thamra's yearly running costs are in [Thamra_costs.xlsx](Thamra_costs.xlsx).
 
 ---
 
@@ -21,7 +72,7 @@ pip3 install -r requirements.txt
 python3 -m streamlit run app.py
 ```
 
-The app opens at http://localhost:8501.
+Try the app: https://thamra.streamlit.app/.
 
 ### Put it online (so testers can open it with a link or QR code)
 
@@ -45,11 +96,9 @@ When the app starts, the terminal also shows a **Network URL** such as `http://1
 
 ## Signing in
 
-When the app opens it plays the short intro film over the whole screen (21 seconds, with Gulf-style oud and drum music, a sound button and a Skip button; there is no pause or seek), then asks for the language (العربية or English), then shows the log in page. People **create an account** with their name, username, email and password (the app checks the username is free, the email looks right, and shows how strong the password is). They log in with their username or email. **Forgot password?** gives a 6-digit code to set a new password (shown on screen, marked TEST MODE). After 5 wrong passwords, log in is paused for a minute.
+The app works like one you download: it opens with a short intro, then you **create an account** with your own name, username, email and password, and log in with your username (or email) and password.
 
-New people get a short **tour** that lights up each part of the app. They can watch it again from Profile → Help → Show the tour again. Farmers get their own tour too.
-
-**Farmers** don't sign up. On the log in page tap **I'm a partner farmer** and log in with the farm's account (give these to testers who should try the farmer side; they're also on the Team dashboard):
+**Farmers** don't sign up. On the welcome screen tap **I'm a partner farmer** and log in with the farm's account (give these to testers who should try the farmer side; they're also on the Team dashboard):
 
 | Farm | Username | Password |
 |---|---|---|
@@ -57,15 +106,10 @@ New people get a short **tour** that lights up each part of the app. They can wa
 | Al Hameli Date Farm | hameli | thamra123 |
 | Bin Saeed Oasis Farm | binsaeed | thamra123 |
 
-Two ready-made visitor accounts are also there for the demo video: **hala** and **sara** (password thamra123). Sara already has a palm that Hala gifted her (Nakhla #12).
-
-**Team account:** username **team**, password **ctrlgreen2026**. It opens a Team dashboard with the QR code and link for testers, a printable poster, testing numbers, tester feedback (download as CSV), and the reset button. Testers can't reset anything.
-
+Two ready-made visitor accounts are also there for the demo video: **hala** and **sara** (password thamra123). Sara already has a palm that Hala gifted her.
 Testers stay logged in when they refresh the page (their login is kept in the link).
 
-**How updates reach a visitor:** each palm gets about **28 weekly updates** through the season (they are in `data/season.json`, in English and Arabic): big moments (the name tag, first flowers, pollination, dates forming, ripening, harvest, the box), care (watering, trimming, compost, checks) and farm life (rain, the festival, a storm). They are written for that person and match their package (the baby palm only for Legacy, delivery or pickup). Each palm page shows a **palm check** card: the week of the season, last watered, what is happening now, the next big moment and the days to harvest. Tapping **Check for new updates** moves the palm one week forward. On top of that, the farmer can send **one-tap updates** (💧 Watered, ✂️ Trimmed, 🌼 Pollinated...) or their own photo and message, to one person or to all palms of a date type. Every update also arrives in the **Inbox** (the tab shows a red number).
-
-**Gifts:** after paying, the sender gets a gift link to send (copy it, or share it on WhatsApp). The link opens the same intro film, then a page saying who sent the palm, then "Create my account" (their email is already filled in). After that they see confetti, their message and certificate, and the app opens with their palm and the tour.
+**How updates reach a visitor:** each palm gets a story of updates through the season, written for that person and matching their package: the name tag with their name, winter care, pollination, the baby palm (Legacy only), dates forming, ripening, harvest, the box packed, and delivery or pickup. In this prototype the visitor taps **Check for new updates** on their palm to receive the next one. Each update also arrives in the **Inbox** (the tab shows a red number). When a farmer posts from the farmer app, or marks a box as Packed or Shipped, it reaches the adopters the same way.
 
 To put everything back to the start (for example before a new round of testing or before recording the video), log in as **team** and use **Reset the demo data**, or run `python3 -m core.seed`. This also removes accounts made while testing.
 
@@ -75,28 +119,23 @@ Visitors have a tab bar at the bottom: **Home, Explore, My palms, Inbox, Profile
 
 | Screen | File | What it does |
 |---|---|---|
-| Intro | views/intro.py | The intro film, then choose Arabic or English |
-| Log in | views/login.py | Log in, create an account, forgot password, farmer log in |
-| Home | views/home.py | Adopt or gift, your palm, Discover Liwa, farm journal, Dates of Liwa, the families, the tour |
+| Welcome | views/login.py | Intro slides, create an account, log in, farmer log in |
+| Home | views/home.py | Adopt or gift, your palm, Discover Liwa, Dates of Liwa, the families, how it works |
 | Explore | views/explore.py | All farms, with a filter by date type |
-| Farm | views/farm_profile.py | The family's story, their dates, visiting, journal; adopt or gift from this farm |
-| Which dates? | views/dates.py | Step 1: pick the dates you love (or "Not sure") |
-| Choose a farm | views/pick_farm.py | Step 2: the farms that grow those dates |
-| Choose a package | views/packages.py | Step 3: package, certificate (digital or printed) and its language |
-| Details | views/details.py | Step 4: name on the tag or gift details, address, summary, payment |
-| It's official | views/certificate.py | Step 5: confetti, the certificate, the gift link to send |
+| Farm | views/farm_profile.py | Story, palms, season, visiting, news (step 1) |
+| Pick your dates | views/dates.py | The farm's date types (step 2) |
+| Choose a package | views/packages.py | For me or as a gift, box size, certificate (step 3) |
+| Details | views/details.py | Gift details or your name, summary, payment (step 4) |
+| It's official | views/certificate.py | Big sister reveal, certificate, gift link (step 5) |
 | Gift | views/gift.py | What the person who gets a palm sees |
 | My palms | views/my_palms.py | Palms growing for you, and gifts you sent |
-| Palm | views/palm.py | Palm check, weekly updates, message the farmer, harvest box, certificate |
-| Inbox | views/inbox.py | Farmer updates, harvest box, gifts, new farm stories |
+| Palm | views/palm.py | The big sister explained, the season and what to look out for, farmer's updates, harvest box, certificate |
+| Inbox | views/inbox.py | Messages: farmer updates, harvest box, gifts, new farm stories |
 | Farm journal | views/journal.py | Stories the farmers share with everyone, with likes |
-| Profile | views/profile.py | Orders, notifications, invite friends, language, edit profile, password, tour, help, rate, terms |
-| Account screens | views/account.py | The screens behind the Profile menu |
+| Profile | views/profile.py | Your account and a menu: orders, notifications, invite friends, edit profile, password, help, rate, terms |
+| Account screens | views/account.py | The screens behind the Profile menu (orders and receipts, notification settings, QR invite with WhatsApp, FAQ...) |
 | Team dashboard | views/team.py | Team only: invite QR and poster, testing numbers, feedback, reset |
-| Farmer app | views/farmer.py | Tabs: Home (messages first, then palms by date type), Share, Harvest, Farm |
-| Farmer palm | views/farmer_palm.py | One palm: owner, their messages, one-tap updates, photo and message, box status |
-
-The back button always returns to the screen you came from.
+| Farmer app | views/farmer.py | Tabs: Overview (with thank-you notes), Share (palm update or farm story), Harvest, Farm |
 
 ## How the files fit together
 
@@ -104,50 +143,16 @@ The back button always returns to the screen you came from.
 app.py                 Login check, which screens each person may open, the tab bar
 core/data.py           Reading and saving users, farms, adoptions and updates
 core/seed.py           The demo data, the farmer accounts, and the reset
-core/ui.py             Shared pieces: language, back button, tab bar, tour, confetti, cards, icons
-core/art.py            The palm and the farm pictures, drawn with code
-core/certificate.py    Draws the certificate in English or Arabic (PNG and PDF)
+core/ui.py             Shared pieces: tab bar, top bar, cards, icons, timeline
+core/art.py            The smiling palm and the farm pictures, drawn with code
+core/certificate.py    Draws the certificate (PNG and PDF)
 core/qr.py             Makes QR codes (certificate, invite)
 core/poster.py         The printable 'Scan to try Thamra' poster
 views/                 One file per screen
 assets/style.css       Colours, fonts, buttons, cards (the Canva look)
 assets/images/         Put real photos here (see below)
-data/farms.json        The farms, their stories and date types (English and Arabic)
+data/farms.json        The farms, their stories, big sisters and date types
 data/packages.json     Packages and prices (they match our costs sheet)
-data/season.json       The weekly updates of a season, and the farmer's one-tap updates
 data/liwa.json         The "Discover Liwa" stories on the Home screen
-static/intro.mp4       The intro film with its music
-static/fonts/          Poppins, Lora and Tajawal (Arabic) fonts (free to use)
+static/fonts/          Poppins and Lora fonts (free to use)
 ```
-
-## For the designers
-
-- **Colours:** change them at the top of `assets/style.css` (the `:root` part). Every screen updates.
-- **Real photos:** save them in `assets/images/` with these names and the app uses them instead of the drawings:
-  - farms: `farm_mansouri.jpg`, `farm_hameli.jpg`, `farm_binsaeed.jpg`
-  - Discover Liwa: `liwa_oasis.jpg`, `liwa_festival.jpg`, `liwa_moreeb.jpg`, `liwa_palm.jpg`
-  - your own palm artwork: `palm.png`
-- **Words:** farm stories are in `data/farms.json`, the Liwa stories in `data/liwa.json`, the weekly updates in `data/season.json`, prices in `data/packages.json`. Each text has an English version and an Arabic one (the field ending in `_ar`).
-
-## Example numbers
-
-The numbers in the app are **examples** that match our cost sheet:
-
-- Each farm takes **15 adoptions per season**. We chose 15 so a family can look after every adopted palm properly and send real weekly updates. A farm can take more or fewer: change `cap` for that farm in `data/farms.json`.
-- Prices: AED 300 for the 3 kg packages, AED 550 for the 6 kg Family Box, AED 800 for Legacy, and AED 20 for a printed certificate (`data/packages.json`).
-- Half of each payment goes to the family straight away, the other half at harvest.
-
-## Who commits what
-
-The hackathon rules say every commit must come from a registered team member, so each person commits their own part from their own GitHub account.
-
-| Person | Files |
-|---|---|
-| Programmer 1 | `app.py`, `core/`, `views/intro.py`, `views/login.py`, `views/home.py`, `views/profile.py`, `views/account.py`, `views/team.py`, `requirements.txt`, `.streamlit/config.toml` |
-| Programmer 2 | `views/explore.py`, `views/farm_profile.py`, `views/dates.py`, `views/pick_farm.py`, `views/packages.py`, `views/details.py` |
-| Programmer 3 | `views/certificate.py`, `views/gift.py`, `views/my_palms.py`, `views/palm.py`, `views/inbox.py`, `views/journal.py`, `views/farmer.py`, `views/farmer_palm.py` |
-| Designers | `assets/style.css`, `assets/images/`, the text in `data/*.json` |
-
-## AI tools used
-
-Claude (Anthropic) helped plan the screens, write and review the code, translate the app into Arabic, and draw the illustrations, the intro film and the certificate. The team designed the idea, the user flow, the Canva designs and the cost model, and tested the app.
