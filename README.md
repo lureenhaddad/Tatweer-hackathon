@@ -117,25 +117,29 @@ To put everything back to the start (for example before a new round of testing o
 
 Visitors have a tab bar at the bottom: **Home, Explore, My palms, Inbox, Profile**.
 
+
 | Screen | File | What it does |
 |---|---|---|
-| Welcome | views/login.py | Intro slides, create an account, log in, farmer log in |
-| Home | views/home.py | Adopt or gift, your palm, Discover Liwa, Dates of Liwa, the families, how it works |
+| Intro | views/intro.py | The intro film, then choose Arabic or English |
+| Log in | views/login.py | Log in, create an account, forgot password, farmer log in |
+| Home | views/home.py | Adopt or gift, your palm, Discover Liwa, farm journal, Dates of Liwa, the families, the tour |
 | Explore | views/explore.py | All farms, with a filter by date type |
-| Farm | views/farm_profile.py | Story, palms, season, visiting, news (step 1) |
-| Pick your dates | views/dates.py | The farm's date types (step 2) |
-| Choose a package | views/packages.py | For me or as a gift, box size, certificate (step 3) |
-| Details | views/details.py | Gift details or your name, summary, payment (step 4) |
-| It's official | views/certificate.py | Big sister reveal, certificate, gift link (step 5) |
+| Farm | views/farm_profile.py | The family's story, their dates, visiting, journal; adopt or gift from this farm |
+| Which dates? | views/dates.py | Step 1: pick the dates you love (or "Not sure") |
+| Choose a farm | views/pick_farm.py | Step 2: the farms that grow those dates |
+| Choose a package | views/packages.py | Step 3: package, certificate (digital or printed) and its language |
+| Details | views/details.py | Step 4: name on the tag or gift details, address, summary, payment |
+| It's official | views/certificate.py | Step 5: confetti, the certificate, the gift link to send |
 | Gift | views/gift.py | What the person who gets a palm sees |
 | My palms | views/my_palms.py | Palms growing for you, and gifts you sent |
-| Palm | views/palm.py | The big sister explained, the season and what to look out for, farmer's updates, harvest box, certificate |
-| Inbox | views/inbox.py | Messages: farmer updates, harvest box, gifts, new farm stories |
+| Palm | views/palm.py | Palm check, weekly updates, message the farmer, harvest box, certificate |
+| Inbox | views/inbox.py | Farmer updates, harvest box, gifts, new farm stories |
 | Farm journal | views/journal.py | Stories the farmers share with everyone, with likes |
-| Profile | views/profile.py | Your account and a menu: orders, notifications, invite friends, edit profile, password, help, rate, terms |
-| Account screens | views/account.py | The screens behind the Profile menu (orders and receipts, notification settings, QR invite with WhatsApp, FAQ...) |
+| Profile | views/profile.py | Orders, notifications, invite friends, language, edit profile, password, tour, help, rate, terms |
+| Account screens | views/account.py | The screens behind the Profile menu |
 | Team dashboard | views/team.py | Team only: invite QR and poster, testing numbers, feedback, reset |
-| Farmer app | views/farmer.py | Tabs: Overview (with thank-you notes), Share (palm update or farm story), Harvest, Farm |
+| Farmer app | views/farmer.py | Tabs: Home (messages first, then palms by date type), Share, Harvest, Farm |
+| Farmer palm | views/farmer_palm.py | One palm: owner, their messages, one-tap updates, photo and message, box status |
 
 ## How the files fit together
 
@@ -143,16 +147,18 @@ Visitors have a tab bar at the bottom: **Home, Explore, My palms, Inbox, Profile
 app.py                 Login check, which screens each person may open, the tab bar
 core/data.py           Reading and saving users, farms, adoptions and updates
 core/seed.py           The demo data, the farmer accounts, and the reset
-core/ui.py             Shared pieces: tab bar, top bar, cards, icons, timeline
-core/art.py            The smiling palm and the farm pictures, drawn with code
-core/certificate.py    Draws the certificate (PNG and PDF)
+core/ui.py             Shared pieces: language, back button, tab bar, tour, confetti, cards, icons
+core/art.py            The palm and the farm pictures, drawn with code
+core/certificate.py    Draws the certificate in English or Arabic (PNG and PDF)
 core/qr.py             Makes QR codes (certificate, invite)
 core/poster.py         The printable 'Scan to try Thamra' poster
 views/                 One file per screen
 assets/style.css       Colours, fonts, buttons, cards (the Canva look)
 assets/images/         Put real photos here (see below)
-data/farms.json        The farms, their stories, big sisters and date types
+data/farms.json        The farms, their stories and date types (English and Arabic)
 data/packages.json     Packages and prices (they match our costs sheet)
+data/season.json       The weekly updates of a season, and the farmer's one-tap updates
 data/liwa.json         The "Discover Liwa" stories on the Home screen
-static/fonts/          Poppins and Lora fonts (free to use)
+static/intro.mp4       The intro film with its music
+static/fonts/          Poppins, Lora and Tajawal (Arabic) fonts (free to use)
 ```
