@@ -46,11 +46,17 @@
       "since_ar": "ثلاثة أجيال",
       "story": "Our grandfather planted the first palms here by hand, carrying water from the well. Today three generations of our family still care for every tree, and we pollinate each one ourselves every spring.",
       "story_ar": "زرع جدّنا أول النخيل هنا بيديه، وكان يحمل الماء من البئر. واليوم ما زالت ثلاثة أجيال من عائلتنا ترعى كل نخلة، ونلقّحها بأنفسنا كل ربيع.",
-      "dates": ["Khalas", "Barhi"],
-      "palms": {"Khalas": 40, "Barhi": 25},
+      "dates": [
+        "Khalas",
+        "Barhi"
+      ],
+      "palms": {
+        "Khalas": 40,
+        "Barhi": 25
+      },
       "visit": "Visitors are welcome for gahwa and fresh dates. Pick up your box at the farm and meet your palm.",
       "visit_ar": "نرحّب بالزوار على القهوة والرطب. استلم صندوقك من المزرعة وتعرّف على نخلتك.",
-      "cap": 15,
+      "cap": 17,
       "image": "farm_mansouri.jpg",
       "art": "sunset",
       "farmer_contact": "mansouri@thamra.ae"
@@ -67,11 +73,19 @@
       "since_ar": "منذ عام 1978",
       "story": "We farm at the edge of the great dunes, where the nights are cool and the dates ripen slowly. Our Khenaizi palms are the pride of the family, and our children help at every harvest.",
       "story_ar": "نزرع عند طرف الكثبان الكبيرة، حيث الليالي باردة والرطب ينضج على مهل. نخيل الخنيزي فخر عائلتنا، وأطفالنا يساعدون في كل حصاد.",
-      "dates": ["Khenaizi", "Khalas", "Lulu"],
-      "palms": {"Khenaizi": 30, "Khalas": 20, "Lulu": 15},
+      "dates": [
+        "Khenaizi",
+        "Khalas",
+        "Lulu"
+      ],
+      "palms": {
+        "Khenaizi": 30,
+        "Khalas": 20,
+        "Lulu": 15
+      },
       "visit": "Come during the Liwa Dates Festival season and walk through the palm rows with us.",
       "visit_ar": "زورونا في موسم مهرجان ليوا للرطب وتمشّوا معنا بين صفوف النخيل.",
-      "cap": 15,
+      "cap": 17,
       "image": "farm_hameli.jpg",
       "art": "dunes",
       "farmer_contact": "hameli@thamra.ae"
@@ -88,11 +102,17 @@
       "since_ar": "جيلان",
       "story": "A small family farm with a big heart. Our mother still weaves palm fronds into baskets, and every box of dates we send is packed by hand by the family.",
       "story_ar": "مزرعة عائلية صغيرة بقلب كبير. ما زالت والدتنا تنسج سعف النخيل سلالاً، وكل صندوق رطب نرسله تعبّئه العائلة بأيديها.",
-      "dates": ["Lulu", "Barhi"],
-      "palms": {"Lulu": 20, "Barhi": 18},
+      "dates": [
+        "Lulu",
+        "Barhi"
+      ],
+      "palms": {
+        "Lulu": 20,
+        "Barhi": 18
+      },
       "visit": "Visits by appointment. Ask us about a palm-weaving session with Umm Saeed.",
       "visit_ar": "الزيارة بموعد مسبق. اسألونا عن جلسة سفّ الخوص مع أم سعيد.",
-      "cap": 15,
+      "cap": 17,
       "image": "farm_binsaeed.jpg",
       "art": "oasis",
       "farmer_contact": "binsaeed@thamra.ae"
