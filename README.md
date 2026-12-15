@@ -26,6 +26,10 @@ A seasonal calendar shows what is in season in Al Dhafra each month so visitors 
 
 Thamra is a partnership with the community: farmers earn income before the harvest and gain loyal customers, visitors connect with the people behind their dates, and Al Dhafra's heritage is shared well beyond the festival grounds.
 
+## What makes Thamra different
+
+*Adopt a tree* platforms already exist around the world, such as *CrowdFarming*, but Thamra doesn't just sell dates. It gives people a family, a farm and a reason to come back. Our connection begins face to face at the Liwa Festival, where a visitor meets the family, hears their story and adopts a palm on the spot, and it fills the gap between the winter festival and the summer harvest, when farmers need income most. Our Legacy package goes further with the *sister palm*: an offshoot of the adopted palm, planted and cared for in the adopter's name, which is exactly how farmers have always grown new date palms. Adopters don't just receive a box, they help plant the next generation of Al Dhafra's palms, while local youth tell the farm's story and every box carries the name of the family who grew it. With Thamra, one festival visit becomes a lasting bond with the land and the people who care for it.
+
 --- 
 Team **Thamra**: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad.
 
@@ -141,6 +145,7 @@ Visitors have a tab bar at the bottom: **Home, Explore, My palms, Inbox, Profile
 | Farmer app | views/farmer.py | Tabs: Home (messages first, then palms by date type), Share, Harvest, Farm |
 | Farmer palm | views/farmer_palm.py | One palm: owner, their messages, one-tap updates, photo and message, box status |
 
+
 ## How the files fit together
 
 ```
@@ -162,3 +167,6 @@ data/liwa.json         The "Discover Liwa" stories on the Home screen
 static/intro.mp4       The intro film with its music
 static/fonts/          Poppins, Lora and Tajawal (Arabic) fonts (free to use)
 ```
+## Use of AI
+
+AI was used to help us paraphrase and structure our written content and to give us feedback on our code. The idea, design, planning, and code were created by our team.
