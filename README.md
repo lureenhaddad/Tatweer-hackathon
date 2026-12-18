@@ -106,10 +106,6 @@ Good to know:
 - When the app restarts, the test data is lost and the demo data comes back. Download feedback from the Team dashboard regularly.
 - Every change you push to GitHub updates the online app within a minute.
 
-### Try it on a phone without putting it online
-
-When the app starts, the terminal also shows a **Network URL** such as `http://192.168.1.23:8501`. If the phone is on the **same Wi-Fi** as the laptop, open that address in the phone's browser. Keep the laptop running the whole time.
-
 ## Signing in
 
 The app works like one you download: it opens with a short intro, then you **create an account** with your own name, username, email and password, and log in with your username (or email) and password.
@@ -157,6 +153,43 @@ Visitors have a tab bar at the bottom: **Home, Explore, My palms, Inbox, Profile
 | Farmer app | views/farmer.py | Tabs: Home (messages first, then palms by date type), Share, Harvest, Farm |
 | Farmer palm | views/farmer_palm.py | One palm: owner, their messages, one-tap updates, photo and message, box status |
 
+## Thamra — User Testing & Feedback Notes
+
+We tested the Thamra prototype (`https://thamra.streamlit.app/`) with three types of real reviewers and updated our pricing, budget model, and roadmap directly based on what we learned.
+
+### 1. ADAFSA Agricultural Engineer (Eng. Mamoon Haddadin)
+* **Who:** Agricultural Engineer, Plant Extension & Health Services Division, Abu Dhabi Agriculture and Food Safety Authority (ADAFSA)
+* **Date:** 18 December 2026
+* **Proof:** See `ADAFSA_feedback.pdf` in this folder.
+* **Key feedback:**
+  * Run a limited field pilot with a few Al Dhafra farms before scaling.
+  * Design realistic, transparent packages accounting for yield variability, palm care, harvesting, packaging, and delivery.
+  * Include regular palm-care updates, photos, and videos inside the package cost and price rather than treating them as free.
+  * Clarify financial and operational responsibilities between farmers, the platform, and delivery providers.
+* **What we changed:**
+  * Moved from draft pricing (3 kg / 6 kg at AED 300–800) to clearer value tiers (5 kg at AED 260, 10 kg Family at AED 420, 10 kg Legacy at AED 650) with a 17-adoption cap per farm.
+  * Separated tree maintenance onto its own `Palm Yield & Care` sheet and prorated it by harvest share (AED 5 for 5 kg, AED 10 for 10 kg) alongside AED 28/adoption for harvest labour and youth media updates.
+  * Moved the AED 450 Liwa festival setup and QR signage cost off the farmer budget and into Thamra’s operating costs so farmers profit from adoption #1 (+AED 92.75 net per adoption; +AED 1,576.75 at 17).
+
+### 2. WhatsApp Prototype Tester (Liwa / Customer Perspective)
+* **Who:** Early user who tested the live Streamlit app and date experience (anonymous).
+* **Proof:** Screenshot included in `evidence/`.
+* **What they said:**
+  * *"The app itself is so easy to use giving a very big advantage for all people to be able to use whether they are up to date in technology or not."*
+  * *"The price is the only thing that they might need to reconsider cuz it's a bit higher than all other competing companies..."*
+* **What we changed / learned:**
+  * Validated that the bilingual UI and gifting/adoption flow are intuitive for non-technical users.
+  * Addressed price sensitivity by keeping prices unchanged while **increasing the date quantities** from our earlier draft (3 kg → 5 kg at AED 260, 6 kg → 10 kg at AED 420, Legacy 6 kg → 10 kg at AED 650).
+
+### 3. Reddit Community Reviewer (Business Model & Logistics Critique)
+* **Who:** Anonymous reviewer on Reddit (`That-Monk-3225`).
+* **Proof:** Screenshot included in `evidence/`.
+* **What they said:**
+  * Flagged that food logistics/shipping for small quantities per farm is hard—especially internationally—and questioned whether a 10% fee generates enough revenue per farm compared to wholesale date selling (noting low per-farm margin at small scale).
+* **What we changed / how we addressed it:**
+  * **Domestic-only & pickup-first scope:** Kept delivery strictly within the UAE (AED 15 courier flat estimate) and offered a **Self Pickup** option (AED 0 delivery) at Liwa farms to avoid international food shipping complexity.
+  * **Updated unit economics:** Showed exact revenue math in `Thamra_costs_final.xlsx`: at the 17-adoption cap (avg. AED 370), 10% commission equals **AED 629 per farm per season** (not AED 270)—covering Thamra's AED 8,350 yearly operating cost with **14 full farms**.
+  * **Positioning:** Thamra is intentionally *not* a wholesale date broker; it turns seasonal festival visits into recurring, year-round community connections and extra income for Al Dhafra farming families.
 
 ## How the files fit together
 
