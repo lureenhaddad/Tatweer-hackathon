@@ -67,7 +67,7 @@ Thamra earns through a 10% commission on adoption sales, taken per farm, per sea
 
 ### Changes since Milestone 3
 
-* **ADAFSA engineer feedback:** Validated yield (60 kg/year per mature palm) and care assumptions with an ADAFSA agricultural engineer, separating tree maintenance onto its own `Palm Yield & Care` tab.
+* **ADAFSA engineer feedback:** Validated yield (60 kg/year per mature palm) and care assumptions with an ADAFSA agricultural engineer (see Partnership below), separating tree maintenance onto its own `Palm Yield & Care` tab.
 * **Prices & package sizes:** Kept the 17-adoption cap and existing tiers unchanged (5 kg Starter/Gift at AED 260, 10 kg Family at AED 420, 10 kg Legacy at AED 650; avg. AED 370).
 * **Prorated tree maintenance:** Added AED 60/year per palm maintenance, prorated by harvest share (AED 5 for 5 kg, AED 10 for 10 kg) instead of double-charging per adoption—lowering avg. direct cost from AED 293.25 to AED 240.25.
 * **Farmer-first budget & 1–17 case table:** Moved the AED 450 Liwa festival setup/QR sign cost to Thamra’s running costs (AED 8,350/year; break-even at 14 full farms) and added a `Case Table (1-17)` tab. Farmers now profit from adoption #1 (+AED 92.75 net per adoption; +AED 1,576.75 at 17).
