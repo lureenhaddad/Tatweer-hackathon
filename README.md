@@ -65,7 +65,8 @@ Thamra earns through a 10% commission on adoption sales, taken per farm, per sea
 
 **Costs:** our estimated farmer budget and Thamra's yearly running costs are in [Thamra_costs.xlsx](Thamra_costs.xlsx).
 
-
+## Partnership
+We shared Thamra with Eng. Mamoon Haddadin, an agricultural engineer in the Plant Extension and Health Services Division at the Abu Dhabi Agriculture and Food Safety Authority (ADAFSA). He reviewed our proposal and prototype and replied on 18 December 2026 with written recommendations for farms in Al Dhafra: run a limited field pilot, design realistic and transparent packages, include palm-care updates, photos and videos in the price, and test feasibility before scaling. He also offered technical guidance on our packages and field pilot.
 
 ---
 
