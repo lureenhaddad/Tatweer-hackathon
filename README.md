@@ -153,7 +153,7 @@ Visitors have a tab bar at the bottom: **Home, Explore, My palms, Inbox, Profile
 | Farmer app | views/farmer.py | Tabs: Home (messages first, then palms by date type), Share, Harvest, Farm |
 | Farmer palm | views/farmer_palm.py | One palm: owner, their messages, one-tap updates, photo and message, box status |
 
-## Thamra — User Testing & Feedback Notes
+## Thamra - User Testing & Feedback Notes
 
 We tested the Thamra prototype (`https://thamra.streamlit.app/`) with three types of real reviewers and updated our pricing, budget model, and roadmap directly based on what we learned.
 
