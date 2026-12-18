@@ -173,7 +173,7 @@ We tested the Thamra prototype (`https://thamra.streamlit.app/`) with three type
 
 ### 2. WhatsApp Prototype Tester (Liwa / Customer Perspective)
 * **Who:** Liwa festival visitor who tested the live Streamlit app and date experience (anonymous).
-* **Proof:** Screenshot included in `evidence/`.
+* **Proof:** Screenshot included in `Evidence_of_testing_with_users/`.
 * **What they said:**
   * *"The app itself is so easy to use giving a very big advantage for all people to be able to use whether they are up to date in technology or not."*
   * *"The price is the only thing that they might need to reconsider cuz it's a bit higher than all other competing companies..."*
@@ -183,7 +183,7 @@ We tested the Thamra prototype (`https://thamra.streamlit.app/`) with three type
 
 ### 3. Reddit Community Reviewer (Business Model & Logistics Critique)
 * **Who:** Anonymous reviewer on Reddit (`That-Monk-3225`).
-* **Proof:** Screenshot included in `evidence/`.
+* **Proof:** Screenshot included in `Evidence_of_testing_with_users/`.
 * **What they said:**
   * Flagged that food logistics/shipping for small quantities per farm is hard—especially internationally—and questioned whether a 10% fee generates enough revenue per farm compared to wholesale date selling (noting low per-farm margin at small scale).
 * **What we changed / how we addressed it:**
