@@ -172,7 +172,7 @@ We tested the Thamra prototype (`https://thamra.streamlit.app/`) with three type
   * Moved the AED 450 Liwa festival setup and QR signage cost off the farmer budget and into Thamra’s operating costs so farmers profit from adoption #1 (+AED 92.75 net per adoption; +AED 1,576.75 at 17).
 
 ### 2. WhatsApp Prototype Tester (Liwa / Customer Perspective)
-* **Who:** Early user who tested the live Streamlit app and date experience (anonymous).
+* **Who:** Liwa festival visitor who tested the live Streamlit app and date experience (anonymous).
 * **Proof:** Screenshot included in `evidence/`.
 * **What they said:**
   * *"The app itself is so easy to use giving a very big advantage for all people to be able to use whether they are up to date in technology or not."*
