@@ -73,6 +73,7 @@ Thamra earns through a 10% commission on adoption sales, taken per farm, per sea
 * **Farmer-first budget & 1–17 case table:** Moved the AED 450 Liwa festival setup/QR sign cost to Thamra’s running costs (AED 8,350/year; break-even at 14 full farms) and added a `Case Table (1-17)` tab. Farmers now profit from adoption #1 (+AED 92.75 net per adoption; +AED 1,576.75 at 17).
 ## Partnership
 We shared Thamra with Eng. Mamoon Haddadin, an agricultural engineer in the Plant Extension and Health Services Division at the Abu Dhabi Agriculture and Food Safety Authority (ADAFSA). He reviewed our proposal and prototype and replied on 18 December 2026 with written recommendations for farms in Al Dhafra: run a limited field pilot, design realistic and transparent packages, include palm-care updates, photos and videos in the price, and test feasibility before scaling. He also offered technical guidance on our packages and field pilot. 
+
 Proof: [ADAFSA Engineer Feedback Email (18 Dec 2026)](ADAFSA_feedback.pdf)
 ---
 
