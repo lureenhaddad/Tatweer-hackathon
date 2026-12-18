@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta
 
 from core.data import DATA, UPLOADS, hash_password
 
-DATA_VERSION = "2"           # change this when the shape of the data changes, so old data is rebuilt
+DATA_VERSION = "3"           # change this when the shape of the data changes, so old data is rebuilt
 PASSWORD = "thamra123"            # password for every demo account below
 TEAM_PASSWORD = "ctrlgreen2026"   # for the team page: tester numbers, feedback, invite QR, reset
 

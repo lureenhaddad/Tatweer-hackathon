@@ -441,6 +441,27 @@ def update_card(g, a, latest=False):
             f'<small>{esc(week)} · {esc(when)}</small><p>{esc(L(g, "text"))}</p></div></div>')
 
 
+# ---------- the harvest box ----------
+
+def box_steps(way):
+    """The steps a harvest box goes through, depending on what happens to the dates."""
+    return ["Adopted", "Packed", {"courier": "Shipped", "send": "Shipped", "pickup": "Picked up", "donate": "Donated"}[way]]
+
+
+def box_label(status, way):
+    return {"Adopted": tr("Waiting for harvest", "بانتظار الحصاد"),
+            "Packed": tr("Ready to collect", "جاهز للاستلام") if way == "pickup" else tr("Packed", "جاهز"),
+            "Shipped": tr("On its way", "في الطريق"), "Picked up": tr("Collected", "تم الاستلام"),
+            "Donated": tr("Donated", "تم التبرع")}.get(status, status)
+
+
+def way_label(way):
+    return {"pickup": tr("Pick up at the farm", "الاستلام من المزرعة"),
+            "courier": tr("Delivered to me (UAE)", "التوصيل إليّ (داخل الإمارات)"),
+            "send": tr("Send to someone in the UAE", "الإرسال لشخص داخل الإمارات"),
+            "donate": tr("Donate to families in Al Dhafra", "التبرع لعائلات في الظفرة")}[way]
+
+
 # ---------- the welcome tour (shown once to new people) ----------
 
 TOURS = {

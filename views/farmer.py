@@ -178,7 +178,9 @@ elif tab == "harvest":
                     tr("Change a box's status and its owner gets a message straight away.",
                        "غيّر حالة أي صندوق وسيصل لصاحبه إشعار فورًا."))
     names = {"Adopted": tr("Waiting", "بالانتظار"), "Packed": tr("Packed", "جاهز"), "Shipped": tr("Shipped", "أُرسل"),
-             "Picked up": tr("Collected", "استُلم")}
+             "Picked up": tr("Collected", "استُلم"), "Donated": tr("Donated", "تم التبرع")}
+    hows = {"pickup": tr("Pick up at farm", "استلام من المزرعة"), "courier": tr("Courier", "توصيل"),
+            "send": tr("Courier · gift to someone", "توصيل · لشخص آخر"), "donate": tr("Donate (Thamra collects)", "تبرّع (ثمرة تستلمه)")}
 
     def change(nid):
         new = st.session_state[f"status_{nid}"]
@@ -200,14 +202,15 @@ elif tab == "harvest":
         ui.html(f'<div class="th-group"><i style="background:{types[dtype]["color"]}"></i>{esc(ui.type_name(dtype))}</div>')
         for a in group:
             p = data.package(a["package_id"])
-            how = tr("Pick up at farm", "استلام من المزرعة") if p["delivery"] == "pickup" else tr("Courier", "توصيل")
+            way = data.harvest_way(a)
+            how = hows[way]
             with st.container(key=f"card_box_{a['id']}"):
                 c1, c2 = st.columns([1.3, 1], vertical_alignment="center")
                 with c1:
                     ui.html(f'<p class="th-h" style="font-size:.95rem">{esc(ui.palm_label(a))}</p>'
-                            f'<div class="th-muted">{p["kg"]} {tr("kg", "كغ")}{tr(" gift box", " صندوق هدية") if p["gift_box"] else ""} · {how}</div>')
+                            f'<div class="th-muted">{data.total_kg(a)} {tr("kg", "كغ")}{tr(" gift box", " صندوق هدية") if p["gift_box"] else ""} · {how}</div>')
                 st.session_state.setdefault(f"status_{a['id']}", a["status"])
-                opts = ["Adopted", "Packed", "Shipped" if p["delivery"] == "courier" else "Picked up"]
+                opts = ui.box_steps(way)
                 if st.session_state[f"status_{a['id']}"] not in opts:
                     st.session_state[f"status_{a['id']}"] = a["status"] if a["status"] in opts else "Adopted"
                 c2.selectbox("status", opts, key=f"status_{a['id']}", label_visibility="collapsed",

@@ -73,14 +73,20 @@ with st.form("own_update", clear_on_submit=True, border=False):
 
 # ---- their harvest box ----
 ui.section(tr("Harvest box", "صندوق الحصاد"))
-courier = p["delivery"] == "courier"
-steps = ["Adopted", "Packed", "Shipped" if courier else "Picked up"]
+way = data.harvest_way(a)
+steps = ui.box_steps(way)
 names = {"Adopted": tr("Waiting", "بالانتظار"), "Packed": tr("Packed", "جاهز"), "Shipped": tr("Shipped", "أُرسل"),
-         "Picked up": tr("Collected", "استُلم")}
-box = f'{p["kg"]} {tr("kg", "كغ")}' + (tr(" · gift box", " · صندوق هدية") if p["gift_box"] else "") + \
+         "Picked up": tr("Collected", "استُلم"), "Donated": tr("Donated", "تم التبرع")}
+extra = sum(x["kg"] for x in a.get("extras", []))
+box = f'{data.total_kg(a)} {tr("kg", "كغ")}' + (tr(f" (incl. {extra} kg extra bought)", f" (منها {extra} كغ إضافية)") if extra else "") + \
+      (tr(" · gift box", " · صندوق هدية") if p["gift_box"] else "") + \
       (tr(" · printed certificate", " · شهادة مطبوعة") if a.get("certificate") == "printed" else "")
+how = {"pickup": tr("Pick up at your farm", "استلام من مزرعتك"),
+       "courier": tr("Courier (Thamra handles the address)", "توصيل (ثمرة تتولى العنوان)"),
+       "send": tr("Courier to someone they chose (Thamra handles the address)", "توصيل لشخص اختاره (ثمرة تتولى العنوان)"),
+       "donate": tr("Donated: Thamra collects it for families in Al Dhafra", "تبرّع: تستلمه ثمرة لعائلات في الظفرة")}[way]
 with st.container(key="card_fbox"):
-    ui.html(f'<div class="th-muted">{box} · {tr("Courier (Thamra handles the address)", "توصيل (ثمرة تتولى العنوان)") if courier else tr("Pick up at your farm", "استلام من مزرعتك")}</div>')
+    ui.html(f'<div class="th-muted">{box} · {how}</div>')
     pick = st.segmented_control("box", steps, default=a["status"] if a["status"] in steps else "Adopted",
                                 key=f"fbox_{a['id']}", label_visibility="collapsed", width="stretch",
                                 format_func=lambda s: names[s])

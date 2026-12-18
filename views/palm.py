@@ -118,19 +118,26 @@ with st.container(key="card_msg"):
 
 # ---- exactly what is in this package ----
 ui.section(tr("Your package", "باقتك"))
-courier = p["delivery"] == "courier"
-steps = ["Adopted", "Packed", "Shipped"] if courier else ["Adopted", "Packed", "Picked up"]
-labels = {"Adopted": tr("Waiting for harvest", "بانتظار الحصاد"),
-          "Packed": tr("Packed", "جاهز") if courier else tr("Ready to collect", "جاهز للاستلام"),
-          "Shipped": tr("On its way", "في الطريق"), "Picked up": tr("Collected", "تم الاستلام")}
+way = data.harvest_way(a)
+steps = ui.box_steps(way)
 reached = steps.index(a["status"]) if a["status"] in steps else 0
-bar = "".join(f'<div class="{"on" if j <= reached else ""}"><i></i>{labels[s]}</div>' for j, s in enumerate(steps))
-box = tr(f'{p["kg"]} kg of {a["date_type"]}' + (" in a gift box" if p["gift_box"] else ""),
-         f'{p["kg"]} كغ من {dt["ar"]}' + (" في صندوق هدية" if p["gift_box"] else ""))
+bar = "".join(f'<div class="{"on" if j <= reached else ""}"><i></i>{ui.box_label(s_, way)}</div>' for j, s_ in enumerate(steps))
+extra_kg = sum(x["kg"] for x in a.get("extras", []))
+kg = data.total_kg(a)
+box = tr(f'{kg} kg of {a["date_type"]}' + (f" ({p['kg']} kg + {extra_kg} kg extra)" if extra_kg else "")
+         + (" in a gift box" if p["gift_box"] else ""),
+         f'{kg} كغ من {dt["ar"]}' + (f" ({p['kg']} كغ + {extra_kg} كغ إضافية)" if extra_kg else "")
+         + (" في صندوق هدية" if p["gift_box"] else ""))
+send = a.get("send_to") or {}
+plan = ui.way_label(way)
+if way == "courier" and a.get("address"):
+    plan += " · " + a["address"]
+elif way == "send" and send:
+    plan += f" · {send.get('name', '')}, {send.get('address', '')}"
+elif way == "pickup":
+    plan += " · " + L(f, "name")
 rows = [(tr("Package", "الباقة"), L(p, "name")), (tr("Dates", "الرطب"), box),
-        (tr("Harvest", "الحصاد"), L(dt, "harvest")),
-        (tr("Delivery", "التوصيل"), (tr("To ", "إلى ") + a["address"]) if courier and a.get("address")
-         else (tr("To your door", "إلى بابك") if courier else tr("Collect at ", "الاستلام من ") + L(f, "name"))),
+        (tr("Harvest", "الحصاد"), L(dt, "harvest")), (tr("At harvest", "عند الحصاد"), plan),
         (tr("Certificate", "الشهادة"), tr("Printed, sent with your dates", "مطبوعة، تُرسل مع الرطب")
          if a.get("certificate") == "printed" else tr("Digital", "رقمية"))]
 if p["legacy"]:
@@ -139,8 +146,71 @@ if p["legacy"]:
 table = "".join(f"<tr><td>{k}</td><td>{esc(v)}</td></tr>" for k, v in rows)
 with st.container(key="card_pkg"):
     ui.html(f'<div class="th-between"><p class="th-h">{tr("Your harvest box", "صندوق حصادك")}</p>'
-            f'<span class="th-chip gold">{labels.get(a["status"], a["status"])}</span></div>'
+            f'<span class="th-chip gold">{ui.box_label(a["status"], way)}</span></div>'
             f'<div class="th-box">{bar}</div><table class="th-pkg">{table}</table>')
+
+if a["status"] == "Adopted":
+    # ---- what happens to the dates at harvest ----
+    with st.expander(tr("Change what happens to your dates", "غيّر ما يحدث لرطبك")):
+        ui.html(f'<div class="th-muted" style="margin-bottom:.4rem">'
+                f'{tr("We deliver in the UAE only. Adopting from abroad? Pick up your dates when you visit, send the box to someone in the UAE, or donate it.", "التوصيل داخل الإمارات فقط. تتبنّى من خارج الدولة؟ استلم رطبك عند زيارتك، أو أرسل الصندوق لشخص داخل الإمارات، أو تبرّع به.")}</div>')
+        ways = data.HARVEST_CHOICES
+        pick = st.radio(tr("At harvest", "عند الحصاد"), ways, index=ways.index(way), format_func=ui.way_label,
+                        key=f"way_{a['id']}", label_visibility="collapsed")
+        name = addr = ""
+        if pick == "send":
+            name = st.text_input(tr("Their name", "اسمه"), value=send.get("name", ""), key="send_name")
+            addr = st.text_input(tr("Their address in the UAE", "عنوانه داخل الإمارات"), value=send.get("address", ""),
+                                 key="send_addr")
+        elif pick == "courier":
+            addr = st.text_input(tr("Your address in the UAE", "عنوانك داخل الإمارات"), value=a.get("address", ""),
+                                 key="my_addr")
+        if pick in ("courier", "send") and p["delivery"] == "pickup":
+            st.caption(tr("Delivery adds AED 15, paid at harvest.", "يضاف 15 درهمًا للتوصيل، تُدفع عند الحصاد."))
+        ok = pick not in ("send",) or (name.strip() and addr.strip())
+        ok = ok and (pick != "courier" or addr.strip())
+        if st.button(tr("Save", "حفظ"), key="save_way", type="primary", width="stretch", disabled=not ok):
+            data.set_harvest_choice(a["id"], pick, name, addr)
+            st.toast(tr("Saved", "تم الحفظ"))
+            st.rerun()
+
+    # ---- buy more dates from the same farm ----
+    sh = data.shop()
+    ui.section(tr("Buy more dates", "اشترِ المزيد من الرطب"),
+               info=(f"Add more dates from the same family farm to your harvest box. **AED {sh['price_per_kg']} per kg.** "
+                     "They come in the same box, so there's no extra delivery. Half goes to the family now.",
+                     f"أضف المزيد من رطب المزرعة نفسها إلى صندوق حصادك. **{sh['price_per_kg']} درهمًا للكيلو.** "
+                     "يأتي في الصندوق نفسه، فلا توصيل إضافي. ونصف المبلغ يذهب للعائلة الآن."))
+    with st.container(key="card_shop"):
+        added = tr(f" · already added: {extra_kg} kg", f" · أضفت حتى الآن: {extra_kg} كغ") if extra_kg else ""
+        per_kg = sh["price_per_kg"]
+        fname, fname_ar = esc(f["name"]), esc(f["name_ar"])
+        line = tr(f"From {fname}, in your harvest box · AED {per_kg}/kg", f"من {fname_ar}، في صندوق حصادك · {per_kg} درهم/كغ")
+        ui.html(f'<div class="th-muted">{line}{added}</div>')
+        st.session_state.setdefault("shop_kg", sh["options"][1])
+        kg_pick = st.pills("kg", sh["options"], key="shop_kg", label_visibility="collapsed",
+                           format_func=lambda k: tr(f"+{k} kg", f"+{k} كغ")) or sh["options"][1]
+        cost = kg_pick * sh["price_per_kg"]
+
+        @st.dialog(tr("Checkout", "الدفع"))
+        def buy():
+            what = tr(f"{kg_pick} kg of {a['date_type']}", f"{kg_pick} كغ من {dt['ar']}")
+            ui.html(f'<div class="th-between"><b>{what}</b>'
+                    f'<b style="font-size:1.2rem;color:var(--green)">{ui.money(cost)}</b></div>'
+                    f'<div class="th-muted" style="margin-bottom:.4rem">{esc(L(f, "name"))} · {tr("in your harvest box", "في صندوق حصادك")}</div>'
+                    '<div class="th-testmode">TEST MODE · you won\'t be charged</div>')
+            st.text_input(tr("Card number", "رقم البطاقة"), value="4242 4242 4242 4242")
+            if st.button(tr(f"Pay {ui.money(cost)}", f"ادفع {ui.money(cost)}"), type="primary", width="stretch",
+                         icon=":material/lock:", key="pay_extra"):
+                data.add_extra(a["id"], kg_pick)
+                st.session_state.extra_added = kg_pick
+                st.rerun()
+
+        if st.button(tr(f"Add {kg_pick} kg · {ui.money(cost)}", f"أضف {kg_pick} كغ · {ui.money(cost)}"), key="buy_more",
+                     width="stretch", icon=":material/add_shopping_cart:"):
+            buy()
+    if st.session_state.pop("extra_added", None):
+        st.toast(tr("Added to your harvest box", "أُضيف إلى صندوق حصادك"))
 
 
 @st.dialog(" ", width="large")

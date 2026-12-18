@@ -19,9 +19,12 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 UPLOADS = DATA / "uploads"
 
-STATUSES = ["Adopted", "Packed", "Shipped", "Picked up"]
+STATUSES = ["Adopted", "Packed", "Shipped", "Picked up", "Donated"]
 STATUS_TEXT = {"Adopted": ("Waiting for harvest", "بانتظار الحصاد"), "Packed": ("Packed at the farm", "جاهز في المزرعة"),
-               "Shipped": ("On its way to you", "في الطريق إليك"), "Picked up": ("Collected", "تم الاستلام")}
+               "Shipped": ("On its way", "في الطريق"), "Picked up": ("Collected", "تم الاستلام"),
+               "Donated": ("Donated to families in Al Dhafra", "تم التبرع به لعائلات في الظفرة")}
+# What happens to the dates at harvest. Delivery is in the UAE only.
+HARVEST_CHOICES = ["pickup", "courier", "send", "donate"]
 STORY_TYPES = {"What's new": "جديد المزرعة", "Discovery": "اكتشاف", "Tradition": "من تراثنا",
                "Recipe": "وصفة", "Behind the scenes": "من قلب المزرعة"}
 COLOURS = {"Khalas": ("golden", "الذهبي"), "Barhi": ("yellow", "الأصفر"), "Khenaizi": ("deep red", "الأحمر الداكن"),
@@ -199,6 +202,11 @@ def order_total(package_id, certificate_kind):
     return package(package_id)["price"] + certificate_fee(certificate_kind)
 
 
+def shop():
+    """Buying more dates from the same farm, added to the harvest box."""
+    return _load("packages.json").get("shop", {"price_per_kg": 40, "options": [2, 5, 10]})
+
+
 # ---------- notifications (the Inbox) ----------
 NOTIFY_SETTING = {"update": "updates", "story": "stories", "status": "harvest", "gift": "gifts", "gift_sent": "gifts"}
 
@@ -327,6 +335,46 @@ def set_status(nakhla_id, status):
     _save("adoptions.json", data)
 
 
+def harvest_way(a):
+    """pickup / courier / send / donate: the adopter's choice, or what the package says."""
+    return a.get("harvest_choice") or package(a["package_id"])["delivery"]
+
+
+def total_kg(a):
+    return package(a["package_id"])["kg"] + sum(x["kg"] for x in a.get("extras", []))
+
+
+def set_harvest_choice(nakhla_id, choice, send_name="", send_address=""):
+    """Before the box is packed, the adopter can change what happens to their dates."""
+    data = _load("adoptions.json")
+    for a in data["adoptions"]:
+        if a["id"] == int(nakhla_id) and a["status"] == "Adopted" and choice in HARVEST_CHOICES:
+            a["harvest_choice"] = choice
+            a["send_to"] = {"name": send_name.strip(), "address": send_address.strip()} if choice == "send" else None
+            if choice == "courier" and send_address.strip():
+                a["address"] = send_address.strip()
+            en = {"pickup": "You'll pick up your dates at the farm.", "courier": "Your dates will be delivered to you.",
+                  "send": f"Your dates will be sent to {send_name.strip()}.", "donate": "Your dates will be donated to families in Al Dhafra."}[choice]
+            ar = {"pickup": "ستستلم رطبك من المزرعة.", "courier": "سيُوصَل رطبك إليك.",
+                  "send": f"سيُرسل رطبك إلى {send_name.strip()}.", "donate": "سيُتبرَّع برطبك لعائلات في الظفرة."}[choice]
+            notify(a["owner_contact"], "status", "Harvest plan saved", "تم حفظ خطة الحصاد", en, ar, a["id"])
+    _save("adoptions.json", data)
+
+
+def add_extra(nakhla_id, kg):
+    """Buy more dates from the same farm; they go in the same harvest box."""
+    price = shop()["price_per_kg"] * kg
+    data = _load("adoptions.json")
+    for a in data["adoptions"]:
+        if a["id"] == int(nakhla_id):
+            a.setdefault("extras", []).append({"kg": kg, "price": price, "date": date.today().isoformat()})
+            notify(a["owner_contact"], "status", f"{kg} kg added to your harvest box", f"أُضيف {kg} كغ إلى صندوق حصادك",
+                   f"They will come from {farm(a['farm_id'])['name']} with your palm's dates.",
+                   f"ستأتي من {farm(a['farm_id'])['name_ar']} مع رطب نخلتك.", a["id"])
+    _save("adoptions.json", data)
+    return price
+
+
 # ---------- the season's updates ----------
 # Each palm gets about 28 weekly updates (care, farm life and big moments), written for that palm
 # and matching its package. In the prototype, "Check for new updates" delivers the next one.
@@ -339,17 +387,22 @@ def _palm_values(a, lang):
     ar = lang == "ar"
     farmer = (fu.get("name_ar") if ar else fu["name"]).split()[0]
     colour = COLOURS.get(a["date_type"], ("golden", "الذهبي"))[1 if ar else 0]
+    kg = total_kg(a)
+    way = harvest_way(a)
+    send = a.get("send_to") or {}
     if ar:
-        box = f"{p['kg']} كغ من رطب {t['ar']}" + (" في صندوق هدية" if p["gift_box"] else "")
+        box = f"{kg} كغ من رطب {t['ar']}" + (" في صندوق هدية" if p["gift_box"] else "")
         if a.get("certificate") == "printed":
             box += " مع شهادتك المطبوعة"
     else:
-        box = f"{p['kg']} kg of {a['date_type']} dates" + (", in a gift box" if p["gift_box"] else "")
+        box = f"{kg} kg of {a['date_type']} dates" + (", in a gift box" if p["gift_box"] else "")
         if a.get("certificate") == "printed":
             box += ", with your printed certificate"
     return {"owner": a["owner_name"].split()[0], "farmer": farmer, "n": a["id"],
             "type": t["ar"] if ar else a["date_type"], "colour": colour, "farm": f["name_ar"] if ar else f["name"],
-            "box": box, "address": a.get("address") or ("عنوانك" if ar else "your address"),
+            "box": box,
+            "address": (f"{send.get('name')}, {send.get('address')}" if way == "send" and send
+                        else a.get("address") or ("عنوانك" if ar else "your address")),
             "harvest": t["harvest_ar"] if ar else t["harvest"]}
 
 
@@ -361,11 +414,18 @@ def season_steps(a):
         only = s.get("only")
         if only == "legacy" and not p["legacy"]:
             continue
-        if only in ("courier", "pickup") and p["delivery"] != only:
+        way = harvest_way(a)
+        if only == "courier" and way not in ("courier", "send"):
+            continue
+        if only in ("pickup", "donate") and way != only:
             continue
         en, ar = _palm_values(a, "en"), _palm_values(a, "ar")
-        out.append(dict(s, title=fill(s["title"], en), title_ar=fill(s["title_ar"], ar), text=fill(s["text"], en),
-                        text_ar=fill(s["text_ar"], ar), month=fill(s["month"], en), month_ar=fill(s["month_ar"], ar)))
+        item = dict(s, title=fill(s["title"], en), title_ar=fill(s["title_ar"], ar), text=fill(s["text"], en),
+                    text_ar=fill(s["text_ar"], ar), month=fill(s["month"], en), month_ar=fill(s["month_ar"], ar))
+        if s["key"] == "delivery" and way == "send" and a.get("send_to"):
+            who = a["send_to"]["name"].split()[0] if a["send_to"]["name"] else ""
+            item["title"], item["title_ar"] = f"On its way to {who}", f"في الطريق إلى {who}"
+        out.append(item)
     return out
 
 

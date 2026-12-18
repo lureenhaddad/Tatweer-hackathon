@@ -148,6 +148,16 @@ elif view == "help":
          ("At harvest, usually July or August depending on the date type. Your Inbox tells you when the box is packed "
           "and when it's on its way or ready to collect.",
           "في الحصاد، غالبًا في يوليو أو أغسطس حسب النوع. يخبرك صندوق الرسائل عندما يُجهَّز صندوقك ويُرسل أو يصبح جاهزًا للاستلام.")),
+        (("Do you deliver outside the UAE?", "هل توصلون خارج الإمارات؟"),
+         ("No, delivery is in the UAE only, because fresh dates don't travel well across borders. You can still adopt from "
+          "anywhere and follow your palm online. At harvest, choose to pick up your dates when you visit, send the box to "
+          "someone in the UAE, or donate it to families in Al Dhafra. You can change this on your palm's page.",
+          "لا، التوصيل داخل الإمارات فقط، لأن الرطب الطازج لا يتحمّل السفر بين الدول. يمكنك التبنّي من أي مكان ومتابعة نخلتك "
+          "عبر التطبيق. وفي الحصاد اختر استلام رطبك عند زيارتك، أو إرسال الصندوق لشخص داخل الإمارات، أو التبرع به لعائلات "
+          "في الظفرة. يمكنك تغيير ذلك من صفحة نخلتك.")),
+        (("Can I buy more dates from my farm?", "هل يمكنني شراء المزيد من رطب مزرعتي؟"),
+         ("Yes. On your palm's page, add 2, 5 or 10 kg from the same family farm. They come in the same harvest box.",
+          "نعم. من صفحة نخلتك أضف 2 أو 5 أو 10 كغ من المزرعة نفسها، وتصلك في صندوق الحصاد نفسه.")),
         (("How does the farm get paid?", "كيف تحصل المزرعة على المال؟"),
          ("Half of what you pay goes to the family straight away, before the harvest, when farms need it most. "
           "The other half is paid at harvest.",

@@ -71,6 +71,10 @@ if p["delivery"] == "courier":
     ui.keep("address", "")
     st.text_input(tr("Delivery address for the dates", "عنوان توصيل الرطب"), key="address",
                   placeholder=tr("Villa 12, Al Jimi, Al Ain", "فيلا 12، الجيمي، العين"))
+    st.caption(tr("We deliver in the UAE only. Not in the UAE? You can still adopt: later you can choose to pick up, "
+                  "send the box to someone in the UAE, or donate it.",
+                  "التوصيل داخل الإمارات فقط. لست في الإمارات؟ يمكنك التبنّي، ثم تختار لاحقًا الاستلام أو إرسال الصندوق "
+                  "لشخص داخل الإمارات أو التبرع به."))
     ui.save("address")
     ready = ready and bool(o["address"].strip())
 else:
