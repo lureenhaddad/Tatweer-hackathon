@@ -65,7 +65,7 @@ Thamra earns through a 10% commission on adoption sales, taken per farm, per sea
 
 **Costs:** our estimated farmer budget and Thamra's yearly running costs are in [Thamra_costs.xlsx](Thamra_costs.xlsx).
 
-### Changes since Milestone 3
+## Changes since Milestone 3
 
 * **ADAFSA engineer feedback:** Validated yield (60 kg/year per mature palm) and care assumptions with an ADAFSA agricultural engineer (see Partnership below), separating tree maintenance onto its own `Palm Yield & Care` tab.
 * **Prices & package sizes:** Kept the 17-adoption cap and existing tiers unchanged (5 kg Starter/Gift at AED 260, 10 kg Family at AED 420, 10 kg Legacy at AED 650; avg. AED 370).
