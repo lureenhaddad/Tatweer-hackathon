@@ -1,3 +1,33 @@
+<p align="center">
+  <img src="assets/thamra_banner.png" alt="Thamra: adopt a palm on a Liwa family farm" width="100%">
+</p>
+
+<h1 align="center">Thamra · ثمرة</h1>
+
+<p align="center">
+  <b>Adopt a date palm on a Liwa family farm, follow it through the season and receive its dates.</b><br>
+  A mobile-friendly web app for Al Dhafra, in Arabic and English.
+</p>
+
+<p align="center">
+  <a href="https://thamra.streamlit.app/"><b>Open the live app →</b></a>
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=SjKgwKP3pRA">Video</a> ·
+  <a href="JUDGES.md">For judges</a> ·
+  <a href="#packages">Packages</a> ·
+  <a href="#costs">Costs</a> ·
+  <a href="#partnership">Partnership</a> ·
+  <a href="Thamra_costs.xlsx">Cost model</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/العربية_·_English-RTL-2f5d3a" alt="Arabic and English">
+</p>
+
 # 🌴 Thamra 
 
 **Adopt a palm. Meet a family. Stay connected to Al Dhafra all year.**
