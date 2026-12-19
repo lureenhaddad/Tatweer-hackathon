@@ -75,7 +75,7 @@ flowchart LR
 * ADAFSA agricultural engineer feedback (18 Dec 2026): `Proof_of_partnership.pdf`. It led to our new package sizes, prices and the maintenance costing.
 * Testing notes and screenshots: see the user testing section of the README and `Evidence_of_testing_with_users/`.
 
-## 7. Screenshots
+## 7. User Testing
 We shared the live app with an agricultural engineer at ADAFSA, a Liwa Festival visitor, and an online farming community on Reddit, and asked how easy it was to use and what we could improve.
 
 ### ADAFSA agricultural engineer
