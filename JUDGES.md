@@ -1,5 +1,7 @@
 # Thamra: Judges' guide
 
+Everything you need to check our work. Please check the README for more.
+
 **Live MVP:** https://thamra.streamlit.app/ (opens in any browser, works on phones, English and Arabic)
 
 **Video walkthrough:** [https://www.youtube.com/watch?v=SjKgwKP3pRA](https://youtu.be/bWvxySZfTlI)
