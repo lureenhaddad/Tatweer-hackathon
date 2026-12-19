@@ -86,9 +86,14 @@ We shared the live app with an agricultural engineer at ADAFSA, a Liwa Festival 
 
 <img src="Evidence_of_testing_with_users/Liwa%20festival%20visitor.jpeg" width="400" alt="Feedback from a Liwa Festival visitor">
 
+
 ### Anonymous farmer from Reddit farming community
 
 <img src="Evidence_of_testing_with_users/Reddit%20user.jpeg" width="400" alt="Feedback from a Reddit user">
+
+## 8. User Survey
+
+To keep learning from real users, we created a short bilingual (English and Arabic) feedback survey of 16 questions that takes about three minutes to complete. We are sending it to Liwa Festival visitors, UAE residents, friends and an online farming community, along with the link to the live app. The survey asks how easy the app was to use and whether people could complete an adoption, how appealing the idea of adopting a palm is, which features they liked most and what is missing, how they feel about our package prices, what would make them trust paying online, and how likely they are to recommend Thamra. We will use the answers to decide what to improve first, to check our prices against what users consider fair, and to guide our field pilot with a few Al Dhafra farms. [Add: "So far, X people have responded, and the most common feedback was ..."]
 
 
 
