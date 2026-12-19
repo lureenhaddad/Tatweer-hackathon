@@ -6,7 +6,7 @@ Everything you need to check our work. Please check the README for more.
 
 **Video walkthrough:** [https://www.youtube.com/watch?v=SjKgwKP3pRA](https://youtu.be/bWvxySZfTlI)
 
-**Pitch deck:** 
+**Pitch deck:** [Pitch Deck (PDF)](thamra.pdf)
 
 **Team:** Thamra: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad
 
