@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=SjKgwKP3pRA">Video</a> ·
+  <a href="https://youtu.be/bWvxySZfTlI">Video</a> ·
   <a href="JUDGES.md">For judges</a> ·
   <a href="#packages">Packages</a> ·
   <a href="#costs">Costs</a> ·
