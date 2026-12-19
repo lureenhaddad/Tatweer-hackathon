@@ -109,7 +109,7 @@ python3 -m streamlit run app.py
 
 Try the app: https://thamra.streamlit.app/.
 
-[![Scan to try Thamra](assets/thamra_qr.png)](https://thamra.streamlit.app/)
+[![Scan to try Thamra](assets/thamra_qr.png)]
 
 Poster: [Thamra_poster_A4.pdf](assets/Thamra_poster_A4.pdf)
 
