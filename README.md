@@ -247,7 +247,17 @@ We tested the Thamra prototype (`https://thamra.streamlit.app/`) with three type
 
 ### 4. User Survey
 
-To keep learning from real users, we created a short bilingual (English and Arabic) feedback survey of 16 questions that takes about three minutes to complete. We are sending it to Liwa Festival visitors, UAE residents, friends and an online farming community, along with the link to the live app. The survey asks how easy the app was to use and whether people could complete an adoption, how appealing the idea of adopting a palm is, which features they liked most and what is missing, how they feel about our package prices, what would make them trust paying online, and how likely they are to recommend Thamra. We will use the answers to decide what to improve first, to check our prices against what users consider fair, and to guide our field pilot with a few Al Dhafra farms.
+To keep learning from real users, we created a short bilingual (English and Arabic) feedback survey that takes about three minutes. We sent it with the link to the live app to Liwa Festival visitors, UAE residents, friends and an online farming community. It asks how easy the app was to use, whether people could complete an adoption, how appealing adopting a palm is, how they feel about our prices, what would make them trust paying online, and how likely they are to recommend Thamra.
+
+**So far, 31 people have responded** (22 UAE residents, 5 Liwa Festival visitors, 2 farmers and 2 others). 28 of 31 (90%) completed an adoption from start to finish, ease of use averaged 4.7/5, and the recommend score was 9.0/10 (Net Promoter Score +68). The most common feedback was:
+* **Trust when paying online:** a one-time code (OTP) was the top answer (5 mentions), followed by being backed by an organisation and reviews from earlier adopters.
+* **Prices:** 21 of 31 found them fair, but 9 found them high, including both farmers, so we will test prices with farms in the field pilot.
+* **Photo and video updates:** 28 of 31 said they would make them more likely to adopt.
+
+These are early results from a small group, all collected on 19 December, so we are not treating them as proof of demand. We will use them to decide what to improve first and to guide our field pilot with a few Al Dhafra farms.
+
+[View the charts](assets/survey_charts.png) · [View the responses as a table](Evidence_of_testing_with_users/Thamra_feedback_survey_responses.csv) · [Download the Excel file](Evidence_of_testing_with_users/Thamra_feedback_survey_responses.xlsx)
+
 ## How the files fit together
 
 ```
