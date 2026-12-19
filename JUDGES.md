@@ -1,8 +1,11 @@
 # Thamra: Judges' guide
 
 **Live MVP:** https://thamra.streamlit.app/ (opens in any browser, works on phones, English and Arabic)
-**Video walkthrough:** https://www.youtube.com/watch?v=SjKgwKP3pRA
+
+**Video walkthrough:** [https://www.youtube.com/watch?v=SjKgwKP3pRA](https://youtu.be/bWvxySZfTlI)
+
 **Team:** Thamra: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad
+
 **Track 2, Community:** Al Dhafra, from visitors to opportunity
 
 ## 1. Try it in 2 minutes
