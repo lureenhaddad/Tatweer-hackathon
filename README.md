@@ -254,8 +254,6 @@ To keep learning from real users, we created a short bilingual (English and Arab
 * **Prices:** 21 of 31 found them fair, but 9 found them high, including both farmers, so we will test prices with farms in the field pilot.
 * **Photo and video updates:** 28 of 31 said they would make them more likely to adopt.
 
-These are early results from a small group, all collected on 19 December, so we are not treating them as proof of demand. We will use them to decide what to improve first and to guide our field pilot with a few Al Dhafra farms.
-
 [View the charts](Evidence_of_testing_with_users) · [View the responses as a table](Evidence_of_testing_with_users/Thamra_feedback_survey.csv) 
 
 ## How the files fit together
