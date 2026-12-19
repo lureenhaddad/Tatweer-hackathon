@@ -109,9 +109,7 @@ python3 -m streamlit run app.py
 
 Try the app: https://thamra.streamlit.app/.
 
-[![Scan to try Thamra](assets/thamra_qr.png)]
-
-Poster: [Thamra_poster_A4.pdf](assets/Thamra_poster_A4.pdf)
+Scan to try Thamra: [Thamra_poster_A4.pdf](assets/Thamra_poster_A4.pdf)
 
 Watch the video walkthrough of Thamra here: https://www.youtube.com/watch?v=SjKgwKP3pRA.
 
