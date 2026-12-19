@@ -37,44 +37,60 @@ Team **Thamra**: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Ref
 ---
 
 ## Packages
-
+ 
 Adopters choose a package for themselves or as a gift. The options shown depend on who the palm is for.
-
+ 
 | Package | For me | As a gift | Dates | Delivery | Price (AED) |
 |---|:---:|:---:|:---:|---|---:|
-| **3 kg Starter, Self Pickup** | ✅ | | 3 kg | Collect at the farm | 200 |
-| **3 kg Starter, Courier Delivery** | ✅ | | 3 kg | Courier to your door | 200 |
-| **3 kg Gift Box** | | ✅ | 3 kg | Sent to your loved one in a gift box with a note card | 200 |
-| **6 kg Family / Gift Box** ⭐ *Best value* | ✅ | ✅ | 6 kg | Delivered in a gift box | 450 |
-| **6 kg Legacy** 🌱 | ✅ | ✅ | 6 kg | Delivered, plus a baby palm planted in your name | 700 |
-
+| **5 kg Starter, Self Pickup** | ✅ | | 5 kg | Collect at the farm | 260 |
+| **5 kg Starter, Courier Delivery** | ✅ | | 5 kg | Courier to your door | 260 |
+| **5 kg Gift Box** | | ✅ | 5 kg | Sent to your loved one in a gift box with a note card | 260 |
+| **10 kg Family / Gift Box** ⭐ *Best value* | ✅ | ✅ | 10 kg | Delivered in a gift box | 420 |
+| **10 kg Legacy** 🌱 | ✅ | ✅ | 10 kg | Delivered, plus a baby palm planted in your name | 650 |
+ 
 **Certificate:** every adoption comes with a certificate. A digital one is free and arrives right away, and a printed one costs +AED 20 and comes with the dates.
-
+ 
 Every box carries the family's name, and adopters receive photo and video updates from the farm throughout the season.
-
+ 
 ## Costs
-
-### Farmer Budget
-
-Each adoption is priced by package, from AED 200 (3 kg Starter) to AED 700 (6 kg Legacy with a sister palm planted). From each price we subtract the dates (valued at AED 17/kg), packaging (AED 16 standard, AED 20 gift), care, harvest and youth media (AED 28), courier delivery (AED 15, free for farm pickup) and a ~3% payment fee. What remains is the farmer's profit, from AED 80 to AED 290.25 per adoption. At the cap of 17 adoptions per farm, which keeps updates personal, a farm collects about AED 5,950 in gross revenue against AED 3,145.85 in direct package and delivery costs and a fixed AED 450 for festival setup and farm prep. That leaves a net profit of about AED 2,354.15 per farm before Thamra's 10% commission (AED 595), so the family keeps **about AED 1,759.15 (roughly 30% of revenue)**. Half of the revenue (AED 2,975) is paid upfront after the festival, so families have cash before summer, and the rest is paid at harvest. Even in the worst case, where every adopter buys the cheapest option, the family still keeps about AED 893 after commission.
-
-### Running Costs
-
-Thamra earns through a 10% commission on adoption sales, taken per farm, per season. Our estimated yearly running costs total **AED 7,900**: AED 1,200 for hosting and the database, AED 100 for the domain, AED 600 for emails and notifications, and AED 6,000 for part-time support and farm onboarding. A full farm (17 adoptions) generates AED 595 in commission, so Thamra covers its yearly costs with **14 full farms** (AED 7,900 ÷ AED 595 ≈ 13.3), which keeps the model sustainable at a small scale.
-
-### Milestone 4 update
-After receiving and reviewing feedback in milestone 4, we updated our costs again for Milestone 4. With input from an ADAFSA agricultural engineer on yield and care (about 60 kg of dates per mature palm per year), we moved tree maintenance to its own *Palm Yield & Care* tab and now charge it at AED 60 per palm per year, prorated by each adopter's share of the harvest (AED 5 for 5 kg, AED 10 for 10 kg) instead of charging it in full on every adoption. This lowered our average direct cost per adoption from AED 293.25 to AED 240.25. Our packages are 5 kg Starter/Gift (AED 260), 10 kg Family (AED 420) and 10 kg Legacy (AED 650), averaging AED 370, with the 17-adoption cap kept. We also moved the AED 450 festival setup and QR sign cost from the farmer's budget to Thamra's running costs (now AED 8,350 per year, with break-even at 14 full farms), so farming families profit from the very first adoption: AED 92.75 per adoption after commission, rising to AED 1,576.75 at 17 adoptions, as shown in the new *Case Table (1-17)* tab. The linked spreadsheet reflects these updated figures.
-
-**Costs:** our refined estimated farmer budget and Thamra's yearly running costs are in [Thamra_costs.xlsx](Thamra_costs.xlsx).
-
-
+ 
+Full numbers are in [Thamra_costs.xlsx](Thamra_costs.xlsx) (farmer budget, palm yield and care, and a 1-17 adoption case table).
+ 
+### Farmer budget (current)
+ 
+Each adoption is priced by package: **5 kg Starter/Gift AED 260**, **10 kg Family AED 420** and **10 kg Legacy AED 650** (with a sister palm planted), averaging **AED 370**. From each price we subtract:
+ 
+* the dates (valued at AED 17/kg)
+* packaging (AED 16 standard, AED 20 gift)
+* tree maintenance (AED 60 per palm per year, shared by harvest: AED 5 for 5 kg, AED 10 for 10 kg)
+* harvest and youth media (AED 28)
+* courier delivery (AED 15, free for farm pickup)
+* a ~3% payment fee
+ 
+At the cap of **17 adoptions per farm** (which keeps updates personal), a farm collects about **AED 6,290** in revenue against **AED 4,084.25** in direct costs (AED 240.25 per adoption on average). That leaves **AED 2,205.75** before Thamra's 10% commission (AED 629), so the family keeps **AED 1,576.75**. They profit from the very first adoption (AED 92.75 after commission). Half of the revenue is paid upfront after the festival, so families have cash before summer, and the rest is paid at harvest.
+ 
+### Thamra running costs (current)
+ 
+Thamra earns a 10% commission on adoption sales, per farm, per season. Yearly running costs are **AED 8,350**: AED 1,200 hosting and database, AED 100 domain, AED 600 emails and notifications, AED 6,000 part-time support and farm onboarding, and AED 450 festival setup and QR sign. A full farm (17 adoptions) generates AED 629 in commission, so Thamra breaks even at **14 full farms** (AED 8,350 ÷ AED 629 ≈ 13.3).
+ 
+### What changed since Milestone 3
+ 
+| | Milestone 3 | Now |
+|---|---|---|
+| Packages | 3 kg AED 200 / 6 kg AED 450 / 6 kg AED 700 | 5 kg AED 260 / 10 kg AED 420 / 10 kg AED 650 |
+| Tree maintenance | Charged in full on every adoption | AED 60 per palm per year, shared by harvest share |
+| Avg. direct cost per adoption | AED 293.25 | AED 240.25 |
+| Festival setup and QR sign (AED 450) | Paid by the farmer | Paid by Thamra |
+| Thamra running costs | AED 7,900 per year | AED 8,350 per year |
+| Break-even | 14 full farms | 14 full farms |
+| Family keeps per full farm | AED 1,759.15 | AED 1,576.75, but profitable from adoption #1 |
+ 
 ## Changes since Milestone 3
-
+ 
 * **ADAFSA engineer feedback:** Validated yield (60 kg/year per mature palm) and care assumptions with an ADAFSA agricultural engineer (see Partnership below), separating tree maintenance onto its own `Palm Yield & Care` tab.
-* **Prices & package sizes:** Kept the 17-adoption cap and existing tiers unchanged (5 kg Starter/Gift at AED 260, 10 kg Family at AED 420, 10 kg Legacy at AED 650; avg. AED 370).
+* **Prices & package sizes:** Kept the 17-adoption cap and updated the tiers (5 kg Starter/Gift at AED 260, 10 kg Family at AED 420, 10 kg Legacy at AED 650; avg. AED 370).
 * **Prorated tree maintenance:** Added AED 60/year per palm maintenance, prorated by harvest share (AED 5 for 5 kg, AED 10 for 10 kg) instead of double-charging per adoption—lowering avg. direct cost from AED 293.25 to AED 240.25.
-* **Farmer-first budget & 1–17 case table:** Moved the AED 450 Liwa festival setup/QR sign cost to Thamra’s running costs (AED 8,350/year; break-even at 14 full farms) and added a `Case Table (1-17)` tab. Farmers now profit from adoption #1 (+AED 92.75 net per adoption; +AED 1,576.75 at 17).
-## Partnership
+* **Farmer-first budget & 1–17 case table:** Moved the AED 450 Liwa festival setup/QR sign cost to Thamra’s running costs (AED 8,350/year; break-even at 14 full farms) and added a `Case Table (1-17)` tab. Farmers now profit from adoption #1 (+AED 92.75 net per adoption; +AED 1,576.75 at 17).## Partnership
 We shared Thamra with Eng. Mamoon Haddadin, an agricultural engineer in the Plant Extension and Health Services Division at the Abu Dhabi Agriculture and Food Safety Authority (ADAFSA). He reviewed our proposal and prototype and replied on 18 December 2026 with written recommendations for farms in Al Dhafra: run a limited field pilot, design realistic and transparent packages, include palm-care updates, photos and videos in the price, and test feasibility before scaling. He also offered technical guidance on our packages and field pilot. 
 
 Proof: [ADAFSA Engineer Feedback Email (18 Dec 2026)](Proof_of_partnership.pdf)
