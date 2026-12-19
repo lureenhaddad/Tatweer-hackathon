@@ -256,7 +256,7 @@ To keep learning from real users, we created a short bilingual (English and Arab
 
 These are early results from a small group, all collected on 19 December, so we are not treating them as proof of demand. We will use them to decide what to improve first and to guide our field pilot with a few Al Dhafra farms.
 
-[View the charts](assets/survey_charts.png) · [View the responses as a table](Evidence_of_testing_with_users/Thamra_feedback_survey_responses.csv) · [Download the Excel file](Evidence_of_testing_with_users/Thamra_feedback_survey_responses.xlsx)
+[View the charts](assets/survey_charts.png) · [View the responses as a table](Evidence_of_testing_with_users/Thamra_feedback_survey.csv) 
 
 ## How the files fit together
 
