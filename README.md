@@ -116,7 +116,7 @@ Try the app: https://thamra.streamlit.app/.
 
 | | |
 |---|---|
-| <img src="assets/thamra_poster.png" width="250"> | **Scan to try Thamra**<br>Open the camera on your phone and point it at the code.<br><br>[Printable poster (PDF)](assets/Thamra_poster.pdf) |
+| <img src="assets/thamra_poster.png" width="250"> | **Scan to try Thamra**<br>Open the camera on your phone and point it at the code.<br><br>[Printable poster (PDF)](assets/Thamra_poster.png) |
 
 Watch the video walkthrough of Thamra here: https://www.youtube.com/watch?v=SjKgwKP3pRA.
 
