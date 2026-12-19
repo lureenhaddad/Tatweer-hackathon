@@ -61,6 +61,9 @@ Team **Thamra**: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Ref
 > This is a working prototype for testing and the demo. Payment is pretend, and data is saved in small JSON files on the laptop that runs it.
 
 ---
+## Scalability
+
+Thamra is designed to grow by adding farms, not by overloading the ones we already have. Each farm is capped at 17 adoptions per season, so the workload for any one family (updates, packing, deliveries) stays manageable no matter how many farms join, and the numbers in our budget hold for every new farm. Our costs grow in a predictable way: the AED 8,350 yearly running cost is covered by 14 full farms through our 10% commission, so each farm beyond that adds to Thamra's income while the family keeps its share. Real-world edge cases are built into the model, since tree maintenance is prorated by each adopter's share of the harvest and every adopter takes only 5 or 10 kg of a palm's estimated 60 kg yearly yield, which leaves room for a weaker harvest. Following our ADAFSA engineer's advice, we plan to start with a limited field pilot at a few Al Dhafra farms, then expand once we have seen real costs, participation and adopter satisfaction. Today's prototype stores its data in JSON files, which suits a demo; as users and farms grow, we would move to a hosted database, keeping hosting costs low (about AED 1,200 a year in our estimate).
 
 ## Packages
  
