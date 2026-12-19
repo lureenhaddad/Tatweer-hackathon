@@ -20,8 +20,7 @@ Throughout the year, adopters receive photo and video updates from the farm: fro
 
 ## Explore and Gift
 
-A seasonal calendar shows what is in season in Al Dhafra each month so visitors can keep ordering all year, while those who didn't meet a farm can browse by date variety, taste, location, and story. Palms can also be adopted as gifts for loved ones.
-
+Users can explore participating Al Dhafra farms and browse by date variety, taste, location, and story, whether or not they met the family at the festival. Each farm profile shares the family's story and the dates they grow, so visitors can find a farm that feels right and adopt a palm at any time of year. Palms can also be adopted as gifts for loved ones.
 ## Why It Matters
 
 Thamra is a partnership with the community: farmers earn income before the harvest and gain loyal customers, visitors connect with the people behind their dates, and Al Dhafra's heritage is shared well beyond the festival grounds.
