@@ -28,15 +28,6 @@
   <img src="https://img.shields.io/badge/العربية_·_English-RTL-2f5d3a" alt="Arabic and English">
 </p>
 
-# 🌴 Thamra 
-
-**Adopt a palm. Meet a family. Stay connected to Al Dhafra all year.**
-
-Try the app: https://thamra.streamlit.app/.
-
-Watch the video walkthrough of Thamra here: [https://www.youtube.com/watch?v=SjKgwKP3pRA](https://youtu.be/bWvxySZfTlI).
-
-
 ## About
 
 Thamra (ثمرة, "fruit") is a mobile-friendly web app that turns a single visit to the Liwa Festival into a year-long connection with an Al Dhafra farming family.
