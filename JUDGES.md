@@ -73,5 +73,7 @@ flowchart LR
 
 ## 7. Screenshots
 
-<!-- Add 3-4 screenshots here: home, packages, certificate, farmer app. Example:
-![Packages](assets/packages.png) -->
+(Evidence_of_testing_with_users/Engineer%20feedback.pdf)
+<img src="Evidence_of_testing_with_users/Liwa%20festival%20visitor.jpeg" width="400" alt="Feedback from a Liwa Festival visitor">
+<img src="Evidence_of_testing_with_users/Reddit%20user.jpeg" width="400" alt="Feedback from a Reddit user">
+
