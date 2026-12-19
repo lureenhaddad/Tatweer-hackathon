@@ -242,7 +242,7 @@ We tested the Thamra prototype (`https://thamra.streamlit.app/`) with three type
   * Flagged that food logistics/shipping for small quantities per farm is hard—especially internationally—and questioned whether a 10% fee generates enough revenue per farm compared to wholesale date selling (noting low per-farm margin at small scale).
 * **What we changed / how we addressed it:**
   * **Domestic-only & pickup-first scope:** Kept delivery strictly within the UAE (AED 15 courier flat estimate) and offered a **Self Pickup** option (AED 0 delivery) at Liwa farms to avoid international food shipping complexity.
-  * **Updated unit economics:** Showed exact revenue math in `Thamra_costs_final.xlsx`: at the 17-adoption cap (avg. AED 370), 10% commission equals **AED 629 per farm per season** (not AED 270)—covering Thamra's AED 8,350 yearly operating cost with **14 full farms**.
+  * **Updated unit economics:** Showed exact revenue math in `Thamra_costs.xlsx`: at the 17-adoption cap (avg. AED 370), 10% commission equals **AED 629 per farm per season** (not AED 270)—covering Thamra's AED 8,350 yearly operating cost with **14 full farms**.
   * **Positioning:** Thamra is intentionally *not* a wholesale date broker; it turns seasonal festival visits into recurring, year-round community connections and extra income for Al Dhafra farming families.
 
 ### 4. User Survey
