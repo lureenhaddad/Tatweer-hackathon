@@ -82,7 +82,7 @@ We shared the live app with an agricultural engineer at ADAFSA, a Liwa Festival 
 
 <img src="Evidence_of_testing_with_users/Liwa%20festival%20visitor.jpeg" width="400" alt="Feedback from a Liwa Festival visitor">
 
-### Reddit farming community
+### Anonymous farmer from Reddit farming community
 
 <img src="Evidence_of_testing_with_users/Reddit%20user.jpeg" width="400" alt="Feedback from a Reddit user">
 
