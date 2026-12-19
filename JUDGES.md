@@ -96,17 +96,17 @@ We shared the live app with an agricultural engineer at ADAFSA, a Liwa Festival 
 To keep learning from real users, we created a short bilingual (English and Arabic) feedback survey of 16 questions that takes about three minutes to complete. We sent it to Liwa Festival visitors, UAE residents, friends and an online farming community, along with the link to the live app. The survey asks how easy the app was to use and whether people could complete an adoption, how appealing the idea of adopting a palm is, which features they liked most and what is missing, how they feel about our package prices, what would make them trust paying online, and how likely they are to recommend Thamra. We will use the answers to decide what to improve first, to check our prices against what users consider fair, and to guide our field pilot with a few Al Dhafra farms. THe results are as follows:
 
 
-<img src="Evidence_of_testing_with_users/1.jpeg" width="600" alt="Survey result 1: ease of use">
+<img src="Evidence_of_testing_with_users/Chart_1.jpeg" width="600" alt="Survey result 1: ease of use">
 
-<img src="Evidence_of_testing_with_users/2.jpeg" width="600" alt="Survey result 2: appeal of the idea">
+<img src="Evidence_of_testing_with_users/Chart_2.jpeg" width="600" alt="Survey result 2: appeal of the idea">
 
-<img src="Evidence_of_testing_with_users/3.jpeg" width="600" alt="Survey result 3: price perception">
+<img src="Evidence_of_testing_with_users/Chart_3.jpeg" width="600" alt="Survey result 3: price perception">
 
-<img src="Evidence_of_testing_with_users/4.jpeg" width="600" alt="Survey result 4: gifting and photo updates">
+<img src="Evidence_of_testing_with_users/Chart_4.jpeg" width="600" alt="Survey result 4: gifting and photo updates">
 
-<img src="Evidence_of_testing_with_users/5.jpeg" width="600" alt="Survey result 5: likelihood to recommend">
+<img src="Evidence_of_testing_with_users/Chart_5.jpeg" width="600" alt="Survey result 5: likelihood to recommend">
 
-<img src="Evidence_of_testing_with_users/6.jpeg" width="600" alt="Survey result 6: trust when paying online">
+<img src="Evidence_of_testing_with_users/Chart_6.jpeg" width="600" alt="Survey result 6: trust when paying online">
 
 
 
