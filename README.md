@@ -109,7 +109,9 @@ python3 -m streamlit run app.py
 
 Try the app: https://thamra.streamlit.app/.
 
-![Scan to try Thamra](assets/thamra_poster.png)
+| | |
+|---|---|
+| <img src="assets/thamra_poster.png" width="250"> | **Scan to try Thamra**<br>Open the camera on your phone and point it at the code.<br><br>[Printable poster (PDF)](assets/Thamra_poster_A4.pdf) |
 
 Watch the video walkthrough of Thamra here: https://www.youtube.com/watch?v=SjKgwKP3pRA.
 
