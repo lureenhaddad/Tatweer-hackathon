@@ -72,8 +72,19 @@ flowchart LR
 * Testing notes and screenshots: see the user testing section of the README and `Evidence_of_testing_with_users/`.
 
 ## 7. Screenshots
+We shared the live app with an agricultural engineer at ADAFSA, a Liwa Festival visitor, and an online farming community on Reddit, and asked how easy it was to use and what we could improve.
 
-(Evidence_of_testing_with_users/Engineer%20feedback.pdf)
+### ADAFSA agricultural engineer
+
+Eng. Mamoon Haddadin (Plant Extension and Health Services Division) saw strong potential in Thamra and recommended a limited field pilot, realistic and transparent packages, and a clear financial model that includes care updates and photos and videos in the package price. [Read the full email (PDF)](Evidence_of_testing_with_users/Engineer%20feedback.pdf)
+
+### Liwa Festival visitor
+
 <img src="Evidence_of_testing_with_users/Liwa%20festival%20visitor.jpeg" width="400" alt="Feedback from a Liwa Festival visitor">
+
+### Reddit farming community
+
 <img src="Evidence_of_testing_with_users/Reddit%20user.jpeg" width="400" alt="Feedback from a Reddit user">
+
+
 
