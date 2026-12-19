@@ -8,7 +8,7 @@ Everything you need to check our work. Please check the README for more.
 
 **Pitch deck:** [Pitch Deck (PDF)](Thamra.pdf)
 
-**Team:** Thamra: Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad
+**Team Thamra:** Gomana Mohamed Saleh, Zein Rizk, Hala Saad, Rukhsana Akther Refah, Lureen Haddad
 
 **Track 2, Community:** Al Dhafra, from visitors to opportunity
 
