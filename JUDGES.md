@@ -70,7 +70,7 @@ flowchart LR
 * **Farmer-first economics.** The family earns from the very first adoption, with half of the money paid upfront after the festival (`Thamra_costs.xlsx`).
 * **Bilingual, gift-ready and mobile-first.** Arabic and English, and gifts with a link for the receiver.
 
-## 6. Evidence from real users and partners
+## 6. Evidence from real users
 
 * ADAFSA agricultural engineer feedback (18 Dec 2026): `Proof_of_partnership.pdf`. It led to our new package sizes, prices and the maintenance costing.
 * Testing notes and screenshots: see the user testing section of the README and `Evidence_of_testing_with_users/`.
@@ -91,7 +91,7 @@ We shared the live app with an agricultural engineer at ADAFSA, a Liwa Festival 
 
 <img src="Evidence_of_testing_with_users/Reddit%20user.jpeg" width="400" alt="Feedback from a Reddit user">
 
-## 8. User Survey
+### User Survey
 
 To keep learning from real users, we created a short bilingual (English and Arabic) feedback survey of 16 questions that takes about three minutes to complete. We sent it to Liwa Festival visitors, UAE residents, friends and an online farming community, along with the link to the live app. The survey asks how easy the app was to use and whether people could complete an adoption, how appealing the idea of adopting a palm is, which features they liked most and what is missing, how they feel about our package prices, what would make them trust paying online, and how likely they are to recommend Thamra. We will use the answers to decide what to improve first, to check our prices against what users consider fair, and to guide our field pilot with a few Al Dhafra farms. THe results are as follows:
 
