@@ -34,7 +34,7 @@
 
 Try the app: https://thamra.streamlit.app/.
 
-Watch the video walkthrough of Thamra here: https://www.youtube.com/watch?v=SjKgwKP3pRA.
+Watch the video walkthrough of Thamra here: [https://www.youtube.com/watch?v=SjKgwKP3pRA](https://youtu.be/bWvxySZfTlI).
 
 
 ## About
